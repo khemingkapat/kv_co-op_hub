@@ -1,5 +1,8 @@
 # WP-3 Technical Analysis: EpiCache (Episodic KV Cache Management)
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** This profile reflects the pre-fidelity `PR #59`/`#60` snapshot (or earlier `flexgen_kv` baseline) and is queued for re-validation under `JOB_ID=30984` before final Semester 1 locking.
+
 **Authoritative Axis (`docs/METRICS_AND_AXES.md`):** `STRUCTURAL` *(PR #59 corrected telemetry to report `episodic_routing_active: false`; the PyTorch `EpiCacheCache` executes block-wise `STRUCTURAL` eviction with `4` sinks + `512` recent window inside a `1,024`-token budget, with zero host-RAM episode clustering/routing.)*  
 **`kv_bench` Pinned Commit:** `5fc1cea4ba64ac86a2da49edd8210a46753834fe` *(PR #59: pin 4 sinks + 512 recent window, GPU `int32` positions, honest telemetry)*  
 **Target Model:** `Qwen/Qwen3-4B-Instruct-2507` (`Pure Dense GQA`, $L=36$, $H_Q=32$, $H_{KV}=8$, $D=128$, `bfloat16`)  

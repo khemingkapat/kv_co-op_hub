@@ -5,6 +5,9 @@
 > **Context:** Response & concrete proposal following [`khemingkapat/kv_co-op_hub#21`](https://github.com/khemingkapat/kv_co-op_hub/pull/21) (`analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`)  
 > **Evaluated Target:** `Qwen/Qwen3-4B-Instruct-2507` ($L=36,\; H_Q=32,\; H_{KV}=8,\; D=128$, GQA) on RTX 4090 (`16.0 GiB` Slurm cap) with explicit extrapolation to RTX 4060 (`8.0 GiB` local tier)
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** Underlying WP-3 figures from `CONSOLIDATED_PATTERN_REPORT.md` reflect the pre-fidelity `PR #59`/`#60` snapshot and are queued for re-validation under `JOB_ID=30984`.
+
 ---
 
 ## Executive Summary (สาระสำคัญสำหรับคุยกัน)

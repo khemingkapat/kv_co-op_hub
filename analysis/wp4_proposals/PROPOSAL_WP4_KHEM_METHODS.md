@@ -6,6 +6,9 @@
 > **Target Runtime & Model:** **vLLM** PagedAttention (`block_size = 16`, native vLLM baseline) on `Qwen/Qwen3-4B-Instruct-2507` ($L=36,\; H_Q=32,\; H_{KV}=8,\; D=128$, BF16 unmodified weights) under `16.0 GiB` RTX 4090 Slurm cap, with explicit scaling to `8.0 GiB` RTX 4060 / `16 GiB` Host RAM.  
 > *(Note: PyTorch SDPA was used in WP-3 solely as a scientific control harness to replicate paper mechanisms not exposed in vLLM; WP-4/WP-6 implementation targets vLLM directly.)*
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** Quantitative WP-3 baselines cited here (`ShadowKV` `1,427.8 MB/tok` PCIe, `EpiCache` `37.33%` single-window ceiling, `HeadQ` collapse) reflect the pre-fidelity `PR #59`/`#60` snapshot and will be re-anchored once `JOB_ID=30984` completes.
+
 ---
 
 ## Executive Summary: Why Two Opposite Poles?

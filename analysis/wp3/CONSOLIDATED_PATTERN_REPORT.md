@@ -6,6 +6,9 @@
 > **Canonical Dataset:** 150 quantile-sampled LongMemEval questions (30 per capability, `ctx=32768`, offline semantic judge `semantic-grade-v2` in `results/grades/*_judged.json`) + `512–32,768` PG-19 hardware sweep + `2K/4K` NIAH diagnostic  
 > **Scope Boundary:** All 9 flagged implementation bugs across the 11 WP-3 techniques are now resolved across PR #59 and PR #60 (`StreamingLLM` & `FlexGen-KV` had zero correctness bugs). This report synthesizes clean, bug-free WP-3 patterns and defines **4 falsifiable candidate hypotheses** ($\le 5$ advisor bound) for WP-4 co-design.
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** A subsequent Gate D audit uncovered remaining paper-fidelity runtime divergences across 9 techniques (`cachegen`, `qserve_kv4`, `shadowkv`, `arkvale`, `h2o`, `flexgen_kv`, `headq`, `infinigen`, `epicache`)—including prefill H2D bounce in `ShadowKV`/`ArkVale`/`InfiniGen`, unwired `UINT4` in `QServe-KV4`, missing CPU routing in `EpiCache`, and z-score/value-precision issues in `HeadQ`. The numbers and conclusions below reflect the pre-fidelity `PR #59`/`#60` snapshot and will be updated once `JOB_ID=30984` completes.
+
 ---
 
 ## 1. Executive Summary, Provenance & Overview Visuals

@@ -1,5 +1,8 @@
 # WP-3 Technique Analysis: FlexGen-KV (`flexgen_kv`)
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** This profile reflects the pre-fidelity `PR #59`/`#60` snapshot (or earlier `flexgen_kv` baseline) and is queued for re-validation under `JOB_ID=30984` before final Semester 1 locking.
+
 ## 1. Verified Configuration & Empirical Snapshot
 
 - **Authoritative Axis ([`docs/METRICS_AND_AXES.md`](../../../docs/METRICS_AND_AXES.md)):** `SPATIAL` (Host CPU DRAM offloading) with secondary `STRUCTURAL` compression (4-bit asymmetric group-wise quantization, `group_size=64`).

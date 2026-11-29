@@ -1,5 +1,8 @@
 # WP-3 Technique Analysis: `cachegen` (CacheGen)
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** This profile reflects the pre-fidelity `PR #59`/`#60` snapshot (or earlier `flexgen_kv` baseline) and is queued for re-validation under `JOB_ID=30984` before final Semester 1 locking.
+
 ## 1. Verified Configuration & Empirical Snapshot
 
 ### Provenance & Authoritative Configuration

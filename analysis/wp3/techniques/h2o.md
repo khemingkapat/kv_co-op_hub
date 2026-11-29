@@ -1,5 +1,8 @@
 # WP-3 Technical Analysis: H2O (Heavy-Hitter Oracle)
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** This profile reflects the pre-fidelity `PR #59`/`#60` snapshot (or earlier `flexgen_kv` baseline) and is queued for re-validation under `JOB_ID=30984` before final Semester 1 locking.
+
 **Authoritative Axis (`docs/METRICS_AND_AXES.md`):** `STRUCTURAL`  
 **`kv_bench` Pinned Commit:** `78ce018e589c554fccd7d4e31173fe04fcba8a0c` *(PR #60: pure-GPU `torch.topk` removing `.tolist()` D2H sync + `bfloat16` score matmul)*  
 **Target Model:** `Qwen/Qwen3-4B-Instruct-2507` (`Pure Dense GQA`, $L=36$, $H_Q=32$, $H_{KV}=8$, $D=128$, `bfloat16`)  
