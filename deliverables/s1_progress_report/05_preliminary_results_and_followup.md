@@ -8,6 +8,9 @@
 > [!NOTE]
 > **Verified Provenance (`main` post-PR #21 `911c1d3`):** All numbers, tables, figures, and component-level attributions in this blueprint—including `results/baselines/baseline_pytorch_16gb.json`, `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`, all 11 `analysis/wp3/techniques/*.md` profiles, and all 37 `analysis/figures/wp3/*` plots—are merged on `main` and CI-verified (`[READY]`).
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** The WP-3 technique numbers below reflect the pre-fidelity-audit `PR #59`/`#60` snapshot. A consolidated 9-technique paper-fidelity rerun is currently queued on Slurm (`JOB_ID=30984`) and will be synced via a follow-up `data/*` PR before final Semester 1 submission.
+
 ---
 
 ## Section 5.1 — Implementation Details & Current Milestone Status

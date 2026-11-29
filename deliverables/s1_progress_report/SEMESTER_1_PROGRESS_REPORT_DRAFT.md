@@ -886,6 +886,9 @@ Each preliminary WP-4 candidate is evaluated against strict, quantitative **Fals
 
 # CHAPTER 5: PRELIMINARY RESULTS AND DISCUSSION
 
+> [!WARNING]
+> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** The WP-3 technique numbers in Sections `5.2`–`5.3` reflect the pre-fidelity-audit `PR #59`/`#60` snapshot. A consolidated 9-technique paper-fidelity rerun is currently queued on Slurm (`JOB_ID=30984`) and will be synced into this chapter via a follow-up `data/*` PR before final Semester 1 submission.
+
 ## 5.1 Semester 1 Completion Status & Milestones
 
 During Semester 1, the research team achieved 100% completion across Work Packages 1, 2, and 3:
