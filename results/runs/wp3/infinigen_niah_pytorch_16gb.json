@@ -17,18 +17,18 @@
       ],
       "prompt_tokens": 20480,
       "generated_tokens": 160,
-      "ttft_sec": 0.3499,
-      "decode_time_sec": 0.8678,
-      "total_time_sec": 11.851,
-      "throughput_tok_per_sec": 183.22,
-      "tpot_mean_ms": 40.98,
-      "tpot_p95_ms": 51.19,
+      "ttft_sec": 0.6682,
+      "decode_time_sec": 1.269,
+      "total_time_sec": 19.1184,
+      "throughput_tok_per_sec": 125.3,
+      "tpot_mean_ms": 69.05,
+      "tpot_p95_ms": 80.75,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.5553,
-      "peak_alloc_mb": 8322.79,
-      "peak_reserved_mb": 8388.0,
-      "host_rss_delta_mb": 2076.92,
+      "ttft_p95_sec": 0.7846,
+      "peak_alloc_mb": 8671.54,
+      "peak_reserved_mb": 8850.0,
+      "host_rss_delta_mb": 2116.91,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -41,7 +41,7 @@
         "estimated_omitted_tokens": 18544,
         "estimated_prefetch_ratio": 0.10155038759689923,
         "estimated_prefetched_blocks": 131,
-        "pcie_transfer_bytes": 12951322624,
+        "pcie_transfer_bytes": 13292683264,
         "full_transfer_bytes": 42270720,
         "transfer_latency_saved_ms": 1.51912448,
         "pcie_bandwidth_reduction_factor": 9.84732824427481,
@@ -50,7 +50,7 @@
         "max_vram_gb": 16.0,
         "effective_gpu_utilization": 0.5783,
         "hardware_vram_gb": 23.52,
-        "niah_accuracy": 1.0,
+        "niah_accuracy": 0.0,
         "niah_passcode": "849204",
         "niah_depths": [
           0.0,
@@ -68,65 +68,65 @@
           {
             "depth": 0.0,
             "needle_distance": 2048,
-            "retrieved": 1.0,
-            "generated_text": "849204. This information is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.1,
             "needle_distance": 1847,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.2,
             "needle_distance": 1646,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.3,
             "needle_distance": 1445,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.4,
             "needle_distance": 1244,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.5,
             "needle_distance": 1043,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.6,
             "needle_distance": 842,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.7,
             "needle_distance": 641,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.8,
             "needle_distance": 440,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!!!!!!!!!!!!!"
           },
           {
             "depth": 0.9,
             "needle_distance": 239,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**8!!Am****.**.**.****.**"
           }
         ],
-        "niah_retrieved_count": 10,
+        "niah_retrieved_count": 0,
         "niah_total_depths": 10
       }
     },
@@ -140,18 +140,18 @@
       ],
       "prompt_tokens": 40959,
       "generated_tokens": 160,
-      "ttft_sec": 0.6616,
-      "decode_time_sec": 1.1876,
-      "total_time_sec": 16.0633,
-      "throughput_tok_per_sec": 133.88,
-      "tpot_mean_ms": 47.85,
-      "tpot_p95_ms": 64.47,
+      "ttft_sec": 1.0345,
+      "decode_time_sec": 2.1002,
+      "total_time_sec": 32.381,
+      "throughput_tok_per_sec": 75.71,
+      "tpot_mean_ms": 132.26,
+      "tpot_p95_ms": 137.05,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.9729,
-      "peak_alloc_mb": 8365.56,
-      "peak_reserved_mb": 8690.0,
-      "host_rss_delta_mb": 3237.08,
+      "ttft_p95_sec": 1.1905,
+      "peak_alloc_mb": 9103.56,
+      "peak_reserved_mb": 9450.0,
+      "host_rss_delta_mb": 3271.03,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -164,7 +164,7 @@
         "estimated_omitted_tokens": 36975,
         "estimated_prefetch_ratio": 0.100780661008293,
         "estimated_prefetched_blocks": 259,
-        "pcie_transfer_bytes": 22768091136,
+        "pcie_transfer_bytes": 39580454912,
         "full_transfer_bytes": 84211712,
         "transfer_latency_saved_ms": 3.028992,
         "pcie_bandwidth_reduction_factor": 9.922538610038611,
@@ -173,7 +173,7 @@
         "max_vram_gb": 16.0,
         "effective_gpu_utilization": 0.5783,
         "hardware_vram_gb": 23.52,
-        "niah_accuracy": 1.0,
+        "niah_accuracy": 0.0,
         "niah_passcode": "849204",
         "niah_depths": [
           0.0,
@@ -191,65 +191,65 @@
           {
             "depth": 0.0,
             "needle_distance": 4096,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**849922 **!!!!!!!!"
           },
           {
             "depth": 0.1,
             "needle_distance": 3690,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884490 **.** \n\nHowever.** The secret"
           },
           {
             "depth": 0.2,
             "needle_distance": 3284,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884922 **.****. **849"
           },
           {
             "depth": 0.3,
             "needle_distance": 2879,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884499220044 **84"
           },
           {
             "depth": 0.4,
             "needle_distance": 2473,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884499** for project Alpha is 849"
           },
           {
             "depth": 0.5,
             "needle_distance": 2067,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884499220044** **8"
           },
           {
             "depth": 0.6,
             "needle_distance": 1661,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884499220044** **8"
           },
           {
             "depth": 0.7,
             "needle_distance": 1255,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884924 **.**** \n\n The text provided answer"
           },
           {
             "depth": 0.8,
             "needle_distance": 850,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**849220.**** The given the text text material"
           },
           {
             "depth": 0.9,
             "needle_distance": 444,
-            "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "retrieved": 0.0,
+            "generated_text": "**884499220044** **."
           }
         ],
-        "niah_retrieved_count": 10,
+        "niah_retrieved_count": 0,
         "niah_total_depths": 10
       }
     }

@@ -13,18 +13,18 @@
       ],
       "prompt_tokens": 20480,
       "generated_tokens": 160,
-      "ttft_sec": 0.9114,
-      "decode_time_sec": 1.0796,
-      "total_time_sec": 19.0467,
-      "throughput_tok_per_sec": 147.28,
-      "tpot_mean_ms": 49.64,
-      "tpot_p95_ms": 66.74,
+      "ttft_sec": 1.0132,
+      "decode_time_sec": 0.8302,
+      "total_time_sec": 20.3018,
+      "throughput_tok_per_sec": 191.52,
+      "tpot_mean_ms": 54.51,
+      "tpot_p95_ms": 55.08,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 1.0577,
-      "peak_alloc_mb": 8337.84,
-      "peak_reserved_mb": 8374.0,
-      "host_rss_delta_mb": 1109.5,
+      "ttft_p95_sec": 1.1113,
+      "peak_alloc_mb": 8376.27,
+      "peak_reserved_mb": 8432.0,
+      "host_rss_delta_mb": 1153.09,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -35,13 +35,13 @@
         "effective_key_bits": 2.125,
         "block_size": 16,
         "model_visible_distortion_aware": true,
-        "quantized_cache_bytes": 622333440,
+        "quantized_cache_bytes": 1025640704,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
         "effective_gpu_utilization": 0.5783,
         "hardware_vram_gb": 23.52,
-        "niah_accuracy": 0.9,
+        "niah_accuracy": 1.0,
         "niah_passcode": "849204",
         "niah_depths": [
           0.0,
@@ -59,65 +59,65 @@
           {
             "depth": 0.0,
             "needle_distance": 2048,
-            "retrieved": 0.0,
-            "generated_text": "the number 492040, which is the number of the"
+            "retrieved": 1.0,
+            "generated_text": "849204. The secret verification code for project Alpha is"
           },
           {
             "depth": 0.1,
             "needle_distance": 1847,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "849204. The correct answer is 849"
           },
           {
             "depth": 0.2,
             "needle_distance": 1646,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code for project Alpha is"
+            "generated_text": "**849204**. This code is mentioned in the text"
           },
           {
             "depth": 0.3,
             "needle_distance": 1445,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code for project Alpha is"
+            "generated_text": "849204. The code provided in the text is"
           },
           {
             "depth": 0.4,
             "needle_distance": 1244,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "**849204**. \n\n**Note:** The original text"
           },
           {
             "depth": 0.5,
             "needle_distance": 1043,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "849204. The secret verification code for project Alpha is"
           },
           {
             "depth": 0.6,
             "needle_distance": 842,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "849204. The secret verification code for project Alpha is"
           },
           {
             "depth": 0.7,
             "needle_distance": 641,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code is 849"
+            "generated_text": "849204. This code is provided in the text as"
           },
           {
             "depth": 0.8,
             "needle_distance": 440,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "**849204**. This code is provided in the text"
           },
           {
             "depth": 0.9,
             "needle_distance": 239,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code for project Alpha is"
+            "generated_text": "**849204**. This code is explicitly mentioned in the"
           }
         ],
-        "niah_retrieved_count": 9,
+        "niah_retrieved_count": 10,
         "niah_total_depths": 10
       }
     },
@@ -129,18 +129,18 @@
       ],
       "prompt_tokens": 40959,
       "generated_tokens": 160,
-      "ttft_sec": 1.1105,
-      "decode_time_sec": 0.8878,
-      "total_time_sec": 20.3545,
-      "throughput_tok_per_sec": 179.09,
-      "tpot_mean_ms": 44.29,
-      "tpot_p95_ms": 53.11,
+      "ttft_sec": 1.266,
+      "decode_time_sec": 0.8241,
+      "total_time_sec": 22.821,
+      "throughput_tok_per_sec": 192.94,
+      "tpot_mean_ms": 53.93,
+      "tpot_p95_ms": 54.94,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 1.2367,
-      "peak_alloc_mb": 8396.35,
-      "peak_reserved_mb": 8674.0,
-      "host_rss_delta_mb": 1113.56,
+      "ttft_p95_sec": 1.3642,
+      "peak_alloc_mb": 8455.04,
+      "peak_reserved_mb": 8738.0,
+      "host_rss_delta_mb": 1156.87,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -151,13 +151,13 @@
         "effective_key_bits": 2.125,
         "block_size": 16,
         "model_visible_distortion_aware": true,
-        "quantized_cache_bytes": 1235720448,
+        "quantized_cache_bytes": 1851374464,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
         "effective_gpu_utilization": 0.5783,
         "hardware_vram_gb": 23.52,
-        "niah_accuracy": 0.9,
+        "niah_accuracy": 1.0,
         "niah_passcode": "849204",
         "niah_depths": [
           0.0,
@@ -175,65 +175,65 @@
           {
             "depth": 0.0,
             "needle_distance": 4096,
-            "retrieved": 0.0,
-            "generated_text": "the verification code for the project. The verification code is the verification code for the"
+            "retrieved": 1.0,
+            "generated_text": "849204. The secret verification code for project Alpha is"
           },
           {
             "depth": 0.1,
             "needle_distance": 3690,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code for project Alpha is"
+            "generated_text": "849204. This is derived from the text provided,"
           },
           {
             "depth": 0.2,
             "needle_distance": 3284,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code is 849"
+            "generated_text": "849204. The text provided in the document states:"
           },
           {
             "depth": 0.3,
             "needle_distance": 2879,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code is 849"
+            "generated_text": "**849204**. This code is explicitly mentioned in the"
           },
           {
             "depth": 0.4,
             "needle_distance": 2473,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code for project Alpha is"
+            "generated_text": "849204. The text provided in the document states:"
           },
           {
             "depth": 0.5,
             "needle_distance": 2067,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code is 849"
+            "generated_text": "849204. The provided text states: \"Special Notice"
           },
           {
             "depth": 0.6,
             "needle_distance": 1661,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "849204. This is derived from the text provided,"
           },
           {
             "depth": 0.7,
             "needle_distance": 1255,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code for project Alpha is"
+            "generated_text": "849204. This is derived from the provided text,"
           },
           {
             "depth": 0.8,
             "needle_distance": 850,
             "retrieved": 1.0,
-            "generated_text": "849204. The verification code is 849"
+            "generated_text": "**849204**. This code is part of a fictional"
           },
           {
             "depth": 0.9,
             "needle_distance": 444,
             "retrieved": 1.0,
-            "generated_text": "849204. The secret verification code is 84"
+            "generated_text": "**849204**. This is the code provided in the"
           }
         ],
-        "niah_retrieved_count": 9,
+        "niah_retrieved_count": 10,
         "niah_total_depths": 10
       }
     }

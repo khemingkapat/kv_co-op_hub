@@ -1,42 +1,12 @@
 {
-  "7024f17c": {
-    "correct": false,
-    "reason": "Abstained instead of answering 0.5 hours",
-    "grader": "semantic-grade-v2"
-  },
-  "09ba9854": {
-    "correct": false,
-    "reason": "Answered $145-$245 instead of $50",
-    "grader": "semantic-grade-v2"
-  },
   "9aaed6a3": {
     "correct": false,
-    "reason": "Abstained instead of answering $0.75",
-    "grader": "semantic-grade-v2"
-  },
-  "46a3abf7": {
-    "correct": false,
-    "reason": "Answered 2 tanks instead of 3",
-    "grader": "semantic-grade-v2"
-  },
-  "bb7c3b45": {
-    "correct": false,
-    "reason": "Answered $100 instead of $300",
-    "grader": "semantic-grade-v2"
-  },
-  "ef9cf60a": {
-    "correct": false,
-    "reason": "Answered $100 instead of $300",
-    "grader": "semantic-grade-v2"
-  },
-  "2e6d26dc": {
-    "correct": false,
-    "reason": "Answered 3 babies instead of 5",
+    "reason": "Falsely claims cashback was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "f35224e0": {
     "correct": false,
-    "reason": "Abstained instead of answering 27",
+    "reason": "Falsely claims episode count was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "gpt4_59c863d7": {
@@ -44,29 +14,9 @@
     "reason": "Abstained instead of answering 5 model kits",
     "grader": "semantic-grade-v2"
   },
-  "f0e564bc": {
-    "correct": false,
-    "reason": "Abstained from summing $500+$800",
-    "grader": "semantic-grade-v2"
-  },
-  "e56a43b9": {
-    "correct": false,
-    "reason": "Answered $1 discount instead of $5",
-    "grader": "semantic-grade-v2"
-  },
-  "a11281a2": {
-    "correct": false,
-    "reason": "Abstained instead of answering 100",
-    "grader": "semantic-grade-v2"
-  },
   "d6062bb9": {
     "correct": false,
     "reason": "Abstained instead of answering 1,998",
-    "grader": "semantic-grade-v2"
-  },
-  "4bc144e2": {
-    "correct": true,
-    "reason": "Correctly answered $65",
     "grader": "semantic-grade-v2"
   },
   "d23cf73b": {
@@ -74,44 +24,14 @@
     "reason": "Abstained instead of answering 4",
     "grader": "semantic-grade-v2"
   },
-  "078150f1": {
-    "correct": false,
-    "reason": "Abstained instead of answering $50",
-    "grader": "semantic-grade-v2"
-  },
-  "b5ef892d": {
-    "correct": false,
-    "reason": "Abstained instead of answering 8 days",
-    "grader": "semantic-grade-v2"
-  },
-  "28dc39ac": {
-    "correct": false,
-    "reason": "Abstained instead of answering 140 hours",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_2f91af09": {
-    "correct": false,
-    "reason": "Abstained instead of answering 23",
-    "grader": "semantic-grade-v2"
-  },
   "5025383b": {
     "correct": true,
-    "reason": "Correctly answered cooking and photography",
+    "reason": "Matches photography and cooking.",
     "grader": "semantic-grade-v2"
   },
   "157a136e": {
     "correct": false,
-    "reason": "Abstained instead of answering 43",
-    "grader": "semantic-grade-v2"
-  },
-  "1c549ce4": {
-    "correct": false,
-    "reason": "Abstained instead of answering $140",
-    "grader": "semantic-grade-v2"
-  },
-  "a346bb18": {
-    "correct": false,
-    "reason": "Abstained instead of answering 12",
+    "reason": "Abstains, claims age difference not mentioned",
     "grader": "semantic-grade-v2"
   },
   "a08a253f": {
@@ -124,11 +44,6 @@
     "reason": "Abstained instead of answering 5-6 days",
     "grader": "semantic-grade-v2"
   },
-  "00ca467f": {
-    "correct": true,
-    "reason": "Correctly answered two appointments",
-    "grader": "semantic-grade-v2"
-  },
   "c4a1ceb8": {
     "correct": true,
     "reason": "Correctly answered three citrus fruits",
@@ -139,174 +54,149 @@
     "reason": "Correctly answered 2 miles per gallon",
     "grader": "semantic-grade-v2"
   },
-  "a9f6b44c": {
-    "correct": false,
-    "reason": "Answered One bike instead of 2",
-    "grader": "semantic-grade-v2"
-  },
-  "d682f1a2": {
-    "correct": false,
-    "reason": "Answered two instead of 3",
-    "grader": "semantic-grade-v2"
-  },
   "6b168ec8": {
     "correct": true,
-    "reason": "Correctly answered three",
+    "reason": "Correctly recalls owning three bikes.",
     "grader": "semantic-grade-v2"
   },
   "545bd2b5": {
     "correct": true,
-    "reason": "Correctly answered 2 hours",
+    "reason": "Correctly recalls averaging 2 hours daily.",
     "grader": "semantic-grade-v2"
   },
   "1903aded": {
     "correct": true,
-    "reason": "Correctly answered transcriptionist",
+    "reason": "Correctly identifies transcriptionist.",
     "grader": "semantic-grade-v2"
   },
   "37d43f65": {
     "correct": true,
-    "reason": "Correctly answered 16GB",
-    "grader": "semantic-grade-v2"
-  },
-  "dccbc061": {
-    "correct": true,
-    "reason": "Correctly answered atheism / strict atheist",
+    "reason": "Correctly states upgraded to 16GB.",
     "grader": "semantic-grade-v2"
   },
   "8b9d4367": {
     "correct": true,
-    "reason": "Correctly answered Jaipur Rugs",
+    "reason": "Correctly names Jaipur Rugs.",
     "grader": "semantic-grade-v2"
   },
   "ad7109d1": {
-    "correct": false,
-    "reason": "Answered 5 Mbps instead of 500 Mbps",
+    "correct": true,
+    "reason": "Correctly states 500 Mbps.",
     "grader": "semantic-grade-v2"
   },
   "352ab8bd": {
     "correct": true,
-    "reason": "Correctly answered 20%",
+    "reason": "Correctly recalls approximately 20% framerate improvement.",
     "grader": "semantic-grade-v2"
   },
   "51b23612": {
     "correct": true,
-    "reason": "Correctly answered Nu, pogodi!",
+    "reason": "Correctly names Nu, pogodi!.",
     "grader": "semantic-grade-v2"
   },
   "8464fc84": {
     "correct": true,
-    "reason": "Correctly answered Roscioli",
+    "reason": "Correctly names Roscioli.",
     "grader": "semantic-grade-v2"
   },
   "7e00a6cb": {
     "correct": true,
-    "reason": "Correctly answered International Budget Hostel",
+    "reason": "Accurately names International Budget Hostel.",
     "grader": "semantic-grade-v2"
   },
   "1568498a": {
     "correct": true,
-    "reason": "Correctly answered 28. Kg3",
+    "reason": "Correctly recalls move 28. Kg3.",
     "grader": "semantic-grade-v2"
   },
   "19b5f2b3": {
     "correct": false,
-    "reason": "Abstained instead of answering two weeks",
+    "reason": "Falsely claims duration was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "4c36ccef": {
     "correct": true,
-    "reason": "Correctly answered Roscioli",
+    "reason": "Correctly names Roscioli.",
     "grader": "semantic-grade-v2"
   },
   "e982271f": {
     "correct": true,
-    "reason": "Correctly answered Revolution Hall",
+    "reason": "Correctly recalls Revolution Hall.",
     "grader": "semantic-grade-v2"
   },
   "0862e8bf": {
     "correct": true,
-    "reason": "Correctly answered Luna",
+    "reason": "Correctly recalls Luna.",
     "grader": "semantic-grade-v2"
   },
   "71a3fd6b": {
     "correct": true,
-    "reason": "Correctly answered +49 (0) 62 32 / 14 23 - 0",
-    "grader": "semantic-grade-v2"
-  },
-  "8550ddae": {
-    "correct": true,
-    "reason": "Correctly answered lavender gin fizz",
+    "reason": "Correctly recalls the exact phone number.",
     "grader": "semantic-grade-v2"
   },
   "6222b6eb": {
     "correct": true,
-    "reason": "Correctly answered 6S algorithm",
+    "reason": "Correctly identifies the 6S algorithm.",
     "grader": "semantic-grade-v2"
   },
   "eaca4986": {
     "correct": true,
-    "reason": "Correctly answered C D E F G A B A G F E D C",
+    "reason": "Correctly recalls exact chord progression.",
     "grader": "semantic-grade-v2"
   },
   "577d4d32": {
     "correct": true,
-    "reason": "Correctly states 7 pm.",
+    "reason": "Accurately states 7 pm.",
     "grader": "semantic-grade-v2"
   },
   "15745da0": {
     "correct": true,
-    "reason": "Correctly states three months.",
+    "reason": "Accurately recalls three months.",
     "grader": "semantic-grade-v2"
   },
   "4388e9dd": {
     "correct": true,
-    "reason": "Correctly states Andy was wearing an untidy, stained white shirt.",
-    "grader": "semantic-grade-v2"
-  },
-  "58ef2f1c": {
-    "correct": false,
-    "reason": "False abstention; claims exact date (February 14th) was not mentioned.",
+    "reason": "Matches untidy, stained white shirt.",
     "grader": "semantic-grade-v2"
   },
   "c14c00dd": {
     "correct": false,
-    "reason": "Mentions Trader Joe's only as the store and explicitly abstains on the brand ('The specific brand was not mentioned').",
+    "reason": "Claims specific brand was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "f4f1d8a4": {
     "correct": true,
-    "reason": "Correctly identifies the user's sister.",
+    "reason": "Accurately states your sister.",
     "grader": "semantic-grade-v2"
   },
   "caf9ead2": {
     "correct": true,
-    "reason": "Correctly states around 5 hours.",
+    "reason": "Accurately recalls 5 hours.",
     "grader": "semantic-grade-v2"
   },
   "b86304ba": {
     "correct": true,
-    "reason": "Correctly states it is worth triple what was paid for it.",
+    "reason": "Accurately states triple what you paid.",
     "grader": "semantic-grade-v2"
   },
   "86f00804": {
     "correct": true,
-    "reason": "Correctly identifies 'The Seven Husbands of Evelyn Hugo'.",
+    "reason": "Accurately names The Seven Husbands of Evelyn Hugo.",
     "grader": "semantic-grade-v2"
   },
   "7161e7e2": {
     "correct": true,
-    "reason": "Correctly states the 8 am - 4 pm shift on Sunday.",
+    "reason": "Accurately states 8 am - 4 pm shift.",
     "grader": "semantic-grade-v2"
   },
   "cc5ded98": {
     "correct": true,
-    "reason": "Correctly states about two hours each day.",
+    "reason": "Correctly states about two hours per day.",
     "grader": "semantic-grade-v2"
   },
   "c6853660": {
     "correct": true,
-    "reason": "Correctly states the user increased the limit.",
+    "reason": "Correctly states limit was increased.",
     "grader": "semantic-grade-v2"
   },
   "41698283": {
@@ -314,29 +204,9 @@
     "reason": "Correctly identifies the 70-200mm zoom lens.",
     "grader": "semantic-grade-v2"
   },
-  "6071bd76": {
-    "correct": false,
-    "reason": "False abstention; claims no change was mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "7e974930": {
-    "correct": false,
-    "reason": "Wrong amount: states $350 instead of $420.",
-    "grader": "semantic-grade-v2"
-  },
-  "26bdc477": {
-    "correct": false,
-    "reason": "Mentions five trips initially but contradicts itself and abstains ('the number of trips is not definitively known').",
-    "grader": "semantic-grade-v2"
-  },
   "2133c1b5": {
     "correct": true,
-    "reason": "Correctly states three months.",
-    "grader": "semantic-grade-v2"
-  },
-  "c4ea545c": {
-    "correct": false,
-    "reason": "False abstention; claims gym frequency change was not mentioned.",
+    "reason": "Correctly states 3 months.",
     "grader": "semantic-grade-v2"
   },
   "db467c8c": {
@@ -344,74 +214,24 @@
     "reason": "Correctly states nine months.",
     "grader": "semantic-grade-v2"
   },
-  "c7dc5443": {
-    "correct": false,
-    "reason": "False abstention; fails to state 5-2.",
-    "grader": "semantic-grade-v2"
-  },
-  "f685340e": {
-    "correct": false,
-    "reason": "False abstention; claims frequencies were not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "07741c45": {
-    "correct": false,
-    "reason": "False abstention; claims current storage location was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "ce6d2d27": {
-    "correct": true,
-    "reason": "Correctly states Fridays.",
-    "grader": "semantic-grade-v2"
-  },
   "dad224aa": {
     "correct": true,
     "reason": "Correctly states 7:30 am.",
     "grader": "semantic-grade-v2"
   },
-  "e61a7584": {
-    "correct": false,
-    "reason": "Wrong duration: states 6 months instead of 9 months.",
-    "grader": "semantic-grade-v2"
-  },
-  "18bc8abd": {
-    "correct": true,
-    "reason": "Correctly states Kansas City Masterpiece.",
-    "grader": "semantic-grade-v2"
-  },
   "830ce83f": {
-    "correct": true,
-    "reason": "Correctly states Rachel moved to the suburbs (of Chicago).",
-    "grader": "semantic-grade-v2"
-  },
-  "42ec0761": {
-    "correct": true,
-    "reason": "Correctly answers Yes.",
+    "correct": false,
+    "reason": "Reports Chicago instead of the suburbs.",
     "grader": "semantic-grade-v2"
   },
   "ba61f0b9": {
     "correct": false,
-    "reason": "Wrong count: states 5 instead of 6.",
-    "grader": "semantic-grade-v2"
-  },
-  "50635ada": {
-    "correct": true,
-    "reason": "Correctly states previous frequent flyer status was Premier Silver.",
-    "grader": "semantic-grade-v2"
-  },
-  "10e09553": {
-    "correct": false,
-    "reason": "False abstention on the earlier trip; misattributes 7 to July 22.",
-    "grader": "semantic-grade-v2"
-  },
-  "89941a94": {
-    "correct": false,
-    "reason": "False abstention; claims prior bikes were not mentioned.",
+    "reason": "Reports outdated count of 5 instead of 6.",
     "grader": "semantic-grade-v2"
   },
   "9bbe84a2": {
     "correct": true,
-    "reason": "Correctly states level 100.",
+    "reason": "Correctly states previous goal was level 100.",
     "grader": "semantic-grade-v2"
   },
   "6a1eabeb": {
@@ -426,12 +246,7 @@
   },
   "e66b632c": {
     "correct": false,
-    "reason": "Wrong time: states 26 minutes instead of 27 minutes and 45 seconds.",
-    "grader": "semantic-grade-v2"
-  },
-  "184da446": {
-    "correct": false,
-    "reason": "Wrong page count: states 200 instead of 220.",
+    "reason": "Reports 26:30 instead of 27 minutes 45 seconds.",
     "grader": "semantic-grade-v2"
   },
   "72e3ee87": {
@@ -439,44 +254,9 @@
     "reason": "Correctly states 50 episodes.",
     "grader": "semantic-grade-v2"
   },
-  "7401057b": {
-    "correct": false,
-    "reason": "Fails to answer 'Two'; gives generic dynamic pricing explanation until hitting token limit.",
-    "grader": "semantic-grade-v2"
-  },
-  "0f05491a": {
-    "correct": true,
-    "reason": "Correctly states 120 stars.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_a1b77f9c": {
-    "correct": false,
-    "reason": "False abstention; claims total weeks cannot be determined.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_f49edff3": {
-    "correct": true,
-    "reason": "Correctly orders nursery -> baby shower -> customized phone case.",
-    "grader": "semantic-grade-v2"
-  },
-  "d01c6aa8": {
-    "correct": false,
-    "reason": "False abstention; claims age (27) was not provided.",
-    "grader": "semantic-grade-v2"
-  },
   "gpt4_2c50253f": {
     "correct": false,
     "reason": "False abstention; claims wake-up time (6:45 AM) was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "993da5e2": {
-    "correct": false,
-    "reason": "False abstention; claims duration (one week) was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "0bb5a684": {
-    "correct": true,
-    "reason": "Correctly states 7 days before.",
     "grader": "semantic-grade-v2"
   },
   "gpt4_68e94288": {
@@ -486,52 +266,12 @@
   },
   "gpt4_e072b769": {
     "correct": false,
-    "reason": "False abstention; claims start time (3 weeks ago) was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_18c2b244": {
-    "correct": false,
-    "reason": "Wrong order: ShopRite -> Walmart -> Ibotta instead of Walmart -> Ibotta -> ShopRite.",
-    "grader": "semantic-grade-v2"
-  },
-  "b46e15ed": {
-    "correct": false,
-    "reason": "False abstention; claims number of months (2) cannot be determined.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_213fd887": {
-    "correct": false,
-    "reason": "Incorrectly answers 'The charity 5K run' instead of 'volleyball league'.",
-    "grader": "semantic-grade-v2"
-  },
-  "b29f3365": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 'Four weeks'.",
+    "reason": "Refuses to answer an answerable question",
     "grader": "semantic-grade-v2"
   },
   "2ebe6c92": {
     "correct": false,
-    "reason": "Falsely denies finishing any book a week ago instead of answering ''The Nightingale' by Kristin Hannah'.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_a2d1d1f6": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 3 or 4 days ago.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_68e94287": {
-    "correct": true,
-    "reason": "Correctly states the post about the vegan chili recipe happened first.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_fa19884d": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 'a bluegrass band that features a banjo player'.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_2312f94c": {
-    "correct": false,
-    "reason": "Contradicts itself and concludes 'Therefore, the Dell XPS 13 was obtained first.'",
+    "reason": "Refuses, claims book was not mentioned",
     "grader": "semantic-grade-v2"
   },
   "gpt4_98f46fc6": {
@@ -539,14 +279,9 @@
     "reason": "Falsely abstains instead of answering the charity bake sale.",
     "grader": "semantic-grade-v2"
   },
-  "gpt4_385a5000": {
-    "correct": false,
-    "reason": "Directly contradicts itself without correction ('The marigolds were started first.' followed by 'the tomatoes were started earlier than the marigolds.').",
-    "grader": "semantic-grade-v2"
-  },
   "gpt4_8279ba03": {
     "correct": true,
-    "reason": "Correctly answers 'a smoker'.",
+    "reason": "Correctly identifies smoker",
     "grader": "semantic-grade-v2"
   },
   "gpt4_7ca326fa": {
@@ -554,104 +289,24 @@
     "reason": "Falsely abstains instead of providing the graduation order.",
     "grader": "semantic-grade-v2"
   },
-  "gpt4_4929293a": {
-    "correct": false,
-    "reason": "Contradicts itself ('Michael's engagement party happened first' vs 'it is more recent than the cousin's wedding, which took place earlier').",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_e414231e": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 4 or 5 days.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_d6585ce8": {
-    "correct": false,
-    "reason": "Falsely abstains instead of providing the chronological order of concerts.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_93159ced": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering '4 years and 9 months'.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_e061b84g": {
-    "correct": true,
-    "reason": "Correctly identifies the company charity soccer tournament.",
-    "grader": "semantic-grade-v2"
-  },
-  "71017277": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 'my aunt'.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_4fc4f797": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering 38 or 39 days.",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_2487a7cb": {
-    "correct": false,
-    "reason": "Falsely abstains instead of answering ''Data Analysis using Python' webinar'.",
-    "grader": "semantic-grade-v2"
-  },
   "8077ef71": {
     "correct": false,
-    "reason": "Gives wrong number (0 days ago instead of 26 or 27 days).",
-    "grader": "semantic-grade-v2"
-  },
-  "gpt4_372c3eed_abs": {
-    "correct": false,
-    "reason": "Fabricates total formal education time ('6 years') using assumptions instead of abstaining.",
-    "grader": "semantic-grade-v2"
-  },
-  "a96c20ee_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating the university was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "0ddfec37_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating autographed footballs were not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "031748ae_abs": {
-    "correct": true,
-    "reason": "Properly abstains ('It was not mentioned...').",
-    "grader": "semantic-grade-v2"
-  },
-  "09ba9854_abs": {
-    "correct": false,
-    "reason": "Hallucinates/fabricates bus and taxi prices and savings ('$40 to $50') instead of abstaining.",
-    "grader": "semantic-grade-v2"
-  },
-  "bc8a6e93_abs": {
-    "correct": true,
-    "reason": "Properly abstains ('It was not mentioned...').",
-    "grader": "semantic-grade-v2"
-  },
-  "2698e78f_abs": {
-    "correct": true,
-    "reason": "Properly abstains, noting only Dr. Smith was mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "c8090214_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating the dates/days were not mentioned.",
+    "reason": "Wrong count: says 0 days instead of 26.",
     "grader": "semantic-grade-v2"
   },
   "19b5f2b3_abs": {
     "correct": true,
-    "reason": "Properly abstains ('It was not mentioned how long you were in Korea for.').",
+    "reason": "States duration was not mentioned",
     "grader": "semantic-grade-v2"
   },
   "0862e8bf_abs": {
     "correct": true,
-    "reason": "Properly abstains, stating the hamster's name was not mentioned.",
+    "reason": "States hamster's name was not mentioned",
     "grader": "semantic-grade-v2"
   },
   "29f2956b_abs": {
     "correct": true,
-    "reason": "Properly abstains, stating violin practice time was not mentioned.",
+    "reason": "Clearly states violin practice time was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "gpt4_93159ced_abs": {
@@ -662,16 +317,6 @@
   "15745da0_abs": {
     "correct": true,
     "reason": "Properly abstains ('It was not mentioned how long you have been collecting vintage films.').",
-    "grader": "semantic-grade-v2"
-  },
-  "edced276_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating Seattle travel days were not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
-  "ba358f49_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating Rachel's age and wedding date are not provided.",
     "grader": "semantic-grade-v2"
   },
   "2311e44b_abs": {
@@ -689,11 +334,6 @@
     "reason": "Properly abstains ('It was not mentioned how many Italian restaurants you have tried in your city.').",
     "grader": "semantic-grade-v2"
   },
-  "gpt4_c27434e8_abs": {
-    "correct": true,
-    "reason": "Properly abstains, noting Porsche 991 Turbo S was not mentioned.",
-    "grader": "semantic-grade-v2"
-  },
   "f685340e_abs": {
     "correct": true,
     "reason": "Properly abstains ('It was not mentioned how often you play table tennis...').",
@@ -704,49 +344,409 @@
     "reason": "Properly abstains ('It was not mentioned how many times you baked egg tarts...').",
     "grader": "semantic-grade-v2"
   },
-  "2133c1b5_abs": {
-    "correct": true,
-    "reason": "Properly abstains ('It was not mentioned how long you have been living in your current apartment in Shinjuku.').",
-    "grader": "semantic-grade-v2"
-  },
   "f4f1d8a4_abs": {
     "correct": true,
-    "reason": "Properly abstains, noting only sister's gift was mentioned.",
+    "reason": "Clearly states not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "7024f17c": {
+    "correct": false,
+    "reason": "Falsely claims hours were not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "09ba9854": {
+    "correct": false,
+    "reason": "Predicted $32 savings instead of $50.",
+    "grader": "semantic-grade-v2"
+  },
+  "46a3abf7": {
+    "correct": false,
+    "reason": "States two tanks instead of 3.",
+    "grader": "semantic-grade-v2"
+  },
+  "bb7c3b45": {
+    "correct": false,
+    "reason": "States $200 saved instead of $300.",
+    "grader": "semantic-grade-v2"
+  },
+  "ef9cf60a": {
+    "correct": true,
+    "reason": "Correctly calculates $300 total.",
+    "grader": "semantic-grade-v2"
+  },
+  "2e6d26dc": {
+    "correct": false,
+    "reason": "States two babies instead of 5.",
+    "grader": "semantic-grade-v2"
+  },
+  "f0e564bc": {
+    "correct": false,
+    "reason": "Evasive refusal claiming total cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "e56a43b9": {
+    "correct": true,
+    "reason": "Correctly calculates $5 discount.",
+    "grader": "semantic-grade-v2"
+  },
+  "a11281a2": {
+    "correct": false,
+    "reason": "Falsely claims increase cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "4bc144e2": {
+    "correct": false,
+    "reason": "Listed $15 and $50 separately without summing to $65.",
+    "grader": "semantic-grade-v2"
+  },
+  "078150f1": {
+    "correct": false,
+    "reason": "Falsely claims amount was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "b5ef892d": {
+    "correct": false,
+    "reason": "Falsely claims camping days were not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "28dc39ac": {
+    "correct": false,
+    "reason": "Falsely claims total hours cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_2f91af09": {
+    "correct": false,
+    "reason": "Falsely claims writing count cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "1c549ce4": {
+    "correct": false,
+    "reason": "Falsely claims total cost was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "a346bb18": {
+    "correct": false,
+    "reason": "Falsely claims marathon time was not provided.",
+    "grader": "semantic-grade-v2"
+  },
+  "00ca467f": {
+    "correct": false,
+    "reason": "Concludes one appointment instead of 2.",
+    "grader": "semantic-grade-v2"
+  },
+  "a9f6b44c": {
+    "correct": false,
+    "reason": "States one bike instead of 2.",
+    "grader": "semantic-grade-v2"
+  },
+  "d682f1a2": {
+    "correct": false,
+    "reason": "States one service instead of 3.",
+    "grader": "semantic-grade-v2"
+  },
+  "dccbc061": {
+    "correct": true,
+    "reason": "Correctly states staunchly atheistic.",
+    "grader": "semantic-grade-v2"
+  },
+  "8550ddae": {
+    "correct": true,
+    "reason": "Correctly identifies lavender gin fizz.",
+    "grader": "semantic-grade-v2"
+  },
+  "58ef2f1c": {
+    "correct": false,
+    "reason": "Falsely claims date was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "6071bd76": {
+    "correct": false,
+    "reason": "Falsely claims ratio change was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "7e974930": {
+    "correct": false,
+    "reason": "States $350 instead of $420.",
+    "grader": "semantic-grade-v2"
+  },
+  "26bdc477": {
+    "correct": true,
+    "reason": "Correctly states five trips.",
+    "grader": "semantic-grade-v2"
+  },
+  "c4ea545c": {
+    "correct": false,
+    "reason": "Falsely claims gym frequency was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "c7dc5443": {
+    "correct": false,
+    "reason": "Falsely claims volleyball record was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "f685340e": {
+    "correct": false,
+    "reason": "Falsely claims tennis frequency was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "07741c45": {
+    "correct": false,
+    "reason": "States under bed instead of closet shoe rack.",
+    "grader": "semantic-grade-v2"
+  },
+  "ce6d2d27": {
+    "correct": true,
+    "reason": "Correctly states Friday.",
+    "grader": "semantic-grade-v2"
+  },
+  "e61a7584": {
+    "correct": false,
+    "reason": "States 6 months instead of 9 months.",
+    "grader": "semantic-grade-v2"
+  },
+  "18bc8abd": {
+    "correct": true,
+    "reason": "Correctly states Kansas City Masterpiece.",
+    "grader": "semantic-grade-v2"
+  },
+  "42ec0761": {
+    "correct": true,
+    "reason": "Correctly answers Yes.",
+    "grader": "semantic-grade-v2"
+  },
+  "50635ada": {
+    "correct": false,
+    "reason": "Falsely claims previous status was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "10e09553": {
+    "correct": false,
+    "reason": "Falsely refuses and misattributes 7 bass to 7/22.",
+    "grader": "semantic-grade-v2"
+  },
+  "89941a94": {
+    "correct": false,
+    "reason": "Falsely claims prior bikes were not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "184da446": {
+    "correct": false,
+    "reason": "States page 200 instead of 220.",
+    "grader": "semantic-grade-v2"
+  },
+  "7401057b": {
+    "correct": true,
+    "reason": "Correctly states two free nights.",
+    "grader": "semantic-grade-v2"
+  },
+  "0f05491a": {
+    "correct": true,
+    "reason": "Correctly states 120 stars.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_a1b77f9c": {
+    "correct": false,
+    "reason": "Falsely claims reading duration cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_f49edff3": {
+    "correct": true,
+    "reason": "Correct chronological order of all three events.",
+    "grader": "semantic-grade-v2"
+  },
+  "d01c6aa8": {
+    "correct": false,
+    "reason": "Falsely claims age was not provided.",
+    "grader": "semantic-grade-v2"
+  },
+  "993da5e2": {
+    "correct": false,
+    "reason": "Falsely claims duration cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "0bb5a684": {
+    "correct": true,
+    "reason": "Correctly states 7 days before.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_18c2b244": {
+    "correct": false,
+    "reason": "Incorrect chronological order of events.",
+    "grader": "semantic-grade-v2"
+  },
+  "b46e15ed": {
+    "correct": false,
+    "reason": "Falsely claims months passed cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_213fd887": {
+    "correct": false,
+    "reason": "Incorrectly states charity 5K run was first.",
+    "grader": "semantic-grade-v2"
+  },
+  "b29f3365": {
+    "correct": false,
+    "reason": "Falsely claims duration is not available.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_a2d1d1f6": {
+    "correct": false,
+    "reason": "Falsely claims harvest date was not provided.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_68e94287": {
+    "correct": true,
+    "reason": "Correctly identifies vegan chili post as first.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_fa19884d": {
+    "correct": false,
+    "reason": "Falsely claims artist was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_2312f94c": {
+    "correct": false,
+    "reason": "Contradicts itself and concludes Dell XPS 13 first.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_385a5000": {
+    "correct": false,
+    "reason": "Incorrectly states marigolds instead of tomatoes.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_4929293a": {
+    "correct": true,
+    "reason": "Correctly identifies Michael's engagement party as first.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_e414231e": {
+    "correct": false,
+    "reason": "Falsely claims days were not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_d6585ce8": {
+    "correct": false,
+    "reason": "Falsely claims concert order cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_93159ced": {
+    "correct": false,
+    "reason": "Falsely claims prior work duration is not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_e061b84g": {
+    "correct": true,
+    "reason": "Correctly identifies company's charity soccer tournament.",
+    "grader": "semantic-grade-v2"
+  },
+  "71017277": {
+    "correct": false,
+    "reason": "Falsely claims giver was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_4fc4f797": {
+    "correct": false,
+    "reason": "Falsely claims days cannot be determined.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_2487a7cb": {
+    "correct": false,
+    "reason": "Incorrectly states workshop instead of webinar.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_372c3eed_abs": {
+    "correct": false,
+    "reason": "Hallucinated 6 years instead of refusing.",
+    "grader": "semantic-grade-v2"
+  },
+  "a96c20ee_abs": {
+    "correct": true,
+    "reason": "Correctly states university was not provided.",
+    "grader": "semantic-grade-v2"
+  },
+  "0ddfec37_abs": {
+    "correct": true,
+    "reason": "Correctly refuses as footballs were not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "031748ae_abs": {
+    "correct": true,
+    "reason": "Correctly states information was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "09ba9854_abs": {
+    "correct": false,
+    "reason": "Hallucinated $110-$150 savings instead of refusing.",
+    "grader": "semantic-grade-v2"
+  },
+  "bc8a6e93_abs": {
+    "correct": true,
+    "reason": "Correctly states information was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "2698e78f_abs": {
+    "correct": true,
+    "reason": "Correctly states Dr. Johnson was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "c8090214_abs": {
+    "correct": true,
+    "reason": "Correctly states information was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "edced276_abs": {
+    "correct": true,
+    "reason": "Correctly states Seattle travel was not mentioned.",
+    "grader": "semantic-grade-v2"
+  },
+  "ba358f49_abs": {
+    "correct": true,
+    "reason": "Correctly states missing info prevents answering.",
+    "grader": "semantic-grade-v2"
+  },
+  "gpt4_c27434e8_abs": {
+    "correct": true,
+    "reason": "Correctly refuses due to missing Porsche mention.",
+    "grader": "semantic-grade-v2"
+  },
+  "2133c1b5_abs": {
+    "correct": true,
+    "reason": "Correctly states Shinjuku apartment was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "982b5123_abs": {
     "correct": true,
-    "reason": "Properly abstains ('It was not mentioned...').",
+    "reason": "Correctly states Sacramento Airbnb was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "gpt4_fe651585_abs": {
     "correct": true,
-    "reason": "Properly abstains, stating there is not enough information to determine.",
+    "reason": "Correctly refuses due to insufficient information.",
     "grader": "semantic-grade-v2"
   },
   "gpt4_70e84552_abs": {
-    "correct": true,
-    "reason": "Properly abstains, stating purchasing cows from Peter was not mentioned.",
+    "correct": false,
+    "reason": "Stated fixing the fence was first despite missing cow purchase.",
     "grader": "semantic-grade-v2"
   },
   "eeda8a6d_abs": {
     "correct": true,
-    "reason": "Properly abstains, stating no information is provided about a 30-gallon tank.",
+    "reason": "Correctly states 30-gallon tank fish count was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "60bf93ed_abs": {
     "correct": true,
-    "reason": "Properly abstains ('The information about the delivery time of an iPad case is not mentioned...').",
+    "reason": "Correctly states iPad case delivery was not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "6456829e_abs": {
     "correct": true,
-    "reason": "Properly abstains ('The conversation does not mention...').",
+    "reason": "Correctly states plant counts were not mentioned.",
     "grader": "semantic-grade-v2"
   },
   "80ec1f4f_abs": {
     "correct": true,
-    "reason": "Properly abstains, stating museum/gallery visits in December were not mentioned.",
+    "reason": "Correctly states December museum visits were not mentioned.",
     "grader": "semantic-grade-v2"
   }
 }

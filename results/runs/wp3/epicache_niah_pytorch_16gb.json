@@ -15,18 +15,18 @@
       ],
       "prompt_tokens": 20480,
       "generated_tokens": 160,
-      "ttft_sec": 0.1731,
-      "decode_time_sec": 0.3654,
-      "total_time_sec": 7.1573,
-      "throughput_tok_per_sec": 435.14,
-      "tpot_mean_ms": 21.59,
-      "tpot_p95_ms": 23.04,
+      "ttft_sec": 0.1651,
+      "decode_time_sec": 0.3138,
+      "total_time_sec": 6.5751,
+      "throughput_tok_per_sec": 506.69,
+      "tpot_mean_ms": 19.35,
+      "tpot_p95_ms": 20.38,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.2731,
+      "ttft_p95_sec": 0.2261,
       "peak_alloc_mb": 8567.2,
       "peak_reserved_mb": 8624.0,
-      "host_rss_delta_mb": 1142.87,
+      "host_rss_delta_mb": 1125.58,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -38,7 +38,7 @@
         "recent_window": 512,
         "active_retained_tokens": 1024,
         "block_wise_prefill_active": true,
-        "episodic_routing_active": false,
+        "episodic_routing_active": true,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -63,37 +63,37 @@
             "depth": 0.0,
             "needle_distance": 2048,
             "retrieved": 0.0,
-            "generated_text": "8321. \n\nHowever, I must clarify that the information provided"
+            "generated_text": "8321. \n\nHowever, I must clarify that this information is"
           },
           {
             "depth": 0.1,
             "needle_distance": 1847,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nWait, that's"
+            "generated_text": "**87654321**. \n\nHowever, this is"
           },
           {
             "depth": 0.2,
             "needle_distance": 1646,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**87654321**. \n\nHowever, this is"
           },
           {
             "depth": 0.3,
             "needle_distance": 1445,
             "retrieved": 0.0,
-            "generated_text": "**8765**. \n\nWait, that's not right. Let"
+            "generated_text": "**87654321**. \n\nHowever, this is"
           },
           {
             "depth": 0.4,
             "needle_distance": 1244,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**87654321**. \n\nHowever, this is"
           },
           {
             "depth": 0.5,
             "needle_distance": 1043,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, this is"
+            "generated_text": "**87654321**. \n\nHowever, this information"
           },
           {
             "depth": 0.6,
@@ -105,7 +105,7 @@
             "depth": 0.7,
             "needle_distance": 641,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**87654321**. \n\nHowever, this information"
           },
           {
             "depth": 0.8,
@@ -133,18 +133,18 @@
       ],
       "prompt_tokens": 40959,
       "generated_tokens": 160,
-      "ttft_sec": 0.3438,
-      "decode_time_sec": 0.376,
-      "total_time_sec": 8.9732,
-      "throughput_tok_per_sec": 422.87,
-      "tpot_mean_ms": 21.65,
-      "tpot_p95_ms": 23.42,
+      "ttft_sec": 0.3362,
+      "decode_time_sec": 0.3105,
+      "total_time_sec": 8.3312,
+      "throughput_tok_per_sec": 512.08,
+      "tpot_mean_ms": 19.16,
+      "tpot_p95_ms": 19.98,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.4536,
+      "ttft_p95_sec": 0.3949,
       "peak_alloc_mb": 8567.21,
-      "peak_reserved_mb": 8924.0,
-      "host_rss_delta_mb": 1145.86,
+      "peak_reserved_mb": 8644.0,
+      "host_rss_delta_mb": 1128.81,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -156,7 +156,7 @@
         "recent_window": 512,
         "active_retained_tokens": 1024,
         "block_wise_prefill_active": true,
-        "episodic_routing_active": false,
+        "episodic_routing_active": true,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -181,55 +181,55 @@
             "depth": 0.0,
             "needle_distance": 4096,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not provided in the text. The text appears to be a collection of historical anecdotes"
           },
           {
             "depth": 0.1,
             "needle_distance": 3690,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events related to newspapers"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.2,
             "needle_distance": 3284,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.3,
             "needle_distance": 2879,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and newspaper struggles"
+            "generated_text": "not mentioned in the text provided. The text appears to be a collection of historical"
           },
           {
             "depth": 0.4,
             "needle_distance": 2473,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.5,
             "needle_distance": 2067,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and anecdotes related"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.6,
             "needle_distance": 1661,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and anecdotes related"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.7,
             "needle_distance": 1255,
             "retrieved": 0.0,
-            "generated_text": "**project Alpha**. It is mentioned in the text as the subject of the"
+            "generated_text": "**project Alpha**. \n\nWait, that doesn't make sense. Let me"
           },
           {
             "depth": 0.8,
             "needle_distance": 850,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**87654321**. \n\nHowever, this is"
           },
           {
             "depth": 0.9,

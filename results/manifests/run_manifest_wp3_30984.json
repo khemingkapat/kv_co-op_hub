@@ -1,0 +1,247 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-11-29T20:51:07.228002+00:00",
+  "work_package": "WP-3",
+  "slurm_job_id": "30984",
+  "source_repository": {
+    "repo": "khemingkapat/kv_bench",
+    "branch": "fix/wp3-paper-fidelity-all9",
+    "commit_sha": "5699d3c258144804deb06e017e2d3acb61c4a0c1"
+  },
+  "execution_environment": {
+    "node": "gpu01",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "process_allocator_cap_gib": 16.0,
+    "backend": "pytorch_sdpa",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "context_length_target": 32768
+  },
+  "notes": {
+    "arkvale": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 16K; 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
+    "infinigen": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 8K; 16K/32K HW sweeps hit host DRAM paging limit (-9 SIGKILL).",
+    "epicache": "Completed all HW sweeps (up to 32K) and LongMemEval (150q); Job 30984 hit 8h Slurm wall-clock limit during opt-in NIAH sweep.",
+    "unchanged_from_pr59_60": [
+      "baseline",
+      "streamingllm",
+      "turboquant"
+    ]
+  },
+  "golden_artifacts": {
+    "results/runs/wp3/cachegen_hardware_pytorch_16gb.json": {
+      "sha256": "bbc74257519478c4f55882c0eeb7483a17236591101e92a455673051deb27636",
+      "bytes": 9961
+    },
+    "results/runs/wp3/cachegen_longmem_pytorch_16gb.json": {
+      "sha256": "3457a4deb105343e6e31a2a1d9fc0aac2e82fa6de196fb9c5483c2c5bbeb1c63",
+      "bytes": 182071
+    },
+    "results/runs/wp3/cachegen_niah_pytorch_16gb.json": {
+      "sha256": "2ddef0076ee5eb377811060344d2440f02a98e96c56170ca57f7a3c3bff12884",
+      "bytes": 7210
+    },
+    "results/runs/wp3/verify_cachegen_pytorch_16gb.json": {
+      "sha256": "40476348c8cdb9afc0c4298c11fcb8d9025f3f7f87b95df50959628b31d5dc98",
+      "bytes": 1405
+    },
+    "results/grades/cachegen_grades.json": {
+      "sha256": "ee136f1f0b6e80fde71e4633fe87686eb56a982ca16d30b1fb69b7f8a822a24c",
+      "bytes": 21295
+    },
+    "results/grades/cachegen_judged.json": {
+      "sha256": "7ba47d08a826d911da290ea61853973652fdba96970dab979ea750ef3c417120",
+      "bytes": 96286
+    },
+    "results/runs/wp3/qserve_kv4_hardware_pytorch_16gb.json": {
+      "sha256": "8c2dc91264fea8061ba4aa6f78478b07eebc4ec77fe17f34e8dab1f5618c265f",
+      "bytes": 8432
+    },
+    "results/runs/wp3/qserve_kv4_longmem_pytorch_16gb.json": {
+      "sha256": "5169d51e4eb74acb3b344c4b6e577fbff5dc4bcbad6602604d2f5002fa604e84",
+      "bytes": 175661
+    },
+    "results/runs/wp3/qserve_kv4_niah_pytorch_16gb.json": {
+      "sha256": "d0945b0ea5ab8e228107564b084ab27802535811b8bb51d4e3bd763cf8145f14",
+      "bytes": 6776
+    },
+    "results/runs/wp3/verify_qserve_kv4_pytorch_16gb.json": {
+      "sha256": "69057ad0770518b1a7bc32815ce67e2d7bb7823247618216ae6def04192ab7d7",
+      "bytes": 1176
+    },
+    "results/grades/qserve_kv4_grades.json": {
+      "sha256": "9a3a79464bfe8e42ce173177875ccedb84cc07a89b1dfd69f26c51ca857f7aeb",
+      "bytes": 21418
+    },
+    "results/grades/qserve_kv4_judged.json": {
+      "sha256": "e774e1779c347770073a23e9c5dc31213a726eb823e330df115dc09a2d4c0a64",
+      "bytes": 96303
+    },
+    "results/runs/wp3/shadowkv_hardware_pytorch_16gb.json": {
+      "sha256": "5e4d7b0b83aa63e95ef659552b38f4f93ba54c893f1395b5a3d7cf52095d77a7",
+      "bytes": 11949
+    },
+    "results/runs/wp3/shadowkv_longmem_pytorch_16gb.json": {
+      "sha256": "131da0dc5455471f91337620ba1145b867af4d16e9d82861f81d6e7360319bb5",
+      "bytes": 185663
+    },
+    "results/runs/wp3/shadowkv_niah_pytorch_16gb.json": {
+      "sha256": "dab2371cc8cdbb621cc208aaabe6aa5fe4ab47f36dff6323488068b9ccd36b27",
+      "bytes": 7807
+    },
+    "results/runs/wp3/verify_shadowkv_pytorch_16gb.json": {
+      "sha256": "f36ec7c456542652d68f9de50d1ec9403ff8bcd0264e3d4ce2497d661eb38886",
+      "bytes": 1628
+    },
+    "results/grades/shadowkv_grades.json": {
+      "sha256": "40a1d28458db258f1c7b2ee056a022302a84e7489ed5b1683b710c2486fc73a7",
+      "bytes": 21242
+    },
+    "results/grades/shadowkv_judged.json": {
+      "sha256": "070e7baf3878e648e375dff8db782cf6adf06bc10d21f048fe3fdabc567d32cf",
+      "bytes": 96587
+    },
+    "results/runs/wp3/arkvale_hardware_pytorch_16gb.json": {
+      "sha256": "6256ae97df6913bcf7a87d07564d0a8a47447ab3baeb515946e5f4d3185ccd6c",
+      "bytes": 8694
+    },
+    "results/runs/wp3/arkvale_longmem_pytorch_16gb.json": {
+      "sha256": "b1b593ea7f30ed943b116a3974f60a6d82fd264cc788fea41b85ae3c383cc9ac",
+      "bytes": 186171
+    },
+    "results/runs/wp3/arkvale_niah_pytorch_16gb.json": {
+      "sha256": "a34797857ac9b48d03d592fa0f3eecf30dec07c098c472e902673f9d0cd27fdc",
+      "bytes": 7042
+    },
+    "results/runs/wp3/verify_arkvale_pytorch_16gb.json": {
+      "sha256": "f9f065c8c46e9c38059d93f2be1a440f88493a3bcafefda71d2bb322682b534b",
+      "bytes": 1298
+    },
+    "results/grades/arkvale_grades.json": {
+      "sha256": "31c11b8ae12cbc6636b2b846da74a96a63834805d4f2814f9409ebee52981ecc",
+      "bytes": 19807
+    },
+    "results/grades/arkvale_judged.json": {
+      "sha256": "d204e91f5e9a082be9b4066e91eafd811e8952e8f3aeee21475293edd76ce1e6",
+      "bytes": 95097
+    },
+    "results/runs/wp3/h2o_hardware_pytorch_16gb.json": {
+      "sha256": "e6c401a9a45f077ae36d53ffab793b079e41084921bfa1d5dd4f5f1e9a9f4d05",
+      "bytes": 9575
+    },
+    "results/runs/wp3/h2o_longmem_pytorch_16gb.json": {
+      "sha256": "8a68d525516c228496183094ee6c0a7882b6a2d06c2813f395345f09e379acf2",
+      "bytes": 181402
+    },
+    "results/runs/wp3/h2o_niah_pytorch_16gb.json": {
+      "sha256": "f5a235d49236429e1eaaed20afb56d55700f29863a575a46f9d809fe60960802",
+      "bytes": 7166
+    },
+    "results/runs/wp3/verify_h2o_pytorch_16gb.json": {
+      "sha256": "a1c208215a1d3a5a4a6dd67eeb25bf4743550f97d3174a039f2df8fe2e0cbf05",
+      "bytes": 1324
+    },
+    "results/grades/h2o_grades.json": {
+      "sha256": "04bcd257b44b4c943f16e2eed6768cd9cb3780634e10ee0f459b5bbf66159ef8",
+      "bytes": 20865
+    },
+    "results/grades/h2o_judged.json": {
+      "sha256": "214cda23e126904f6e121d389293017a182ff32e188bf19aa31834c18d92d964",
+      "bytes": 96088
+    },
+    "results/runs/wp3/flexgen_kv_hardware_pytorch_16gb.json": {
+      "sha256": "86f71d2e5d3049016ea45ba246c0b9b911dcdcddb29cf858a58704b832d37d41",
+      "bytes": 11379
+    },
+    "results/runs/wp3/flexgen_kv_longmem_pytorch_16gb.json": {
+      "sha256": "8730b11d384c1ee25fa463a801d69327239b47c9a97430fba979be53f27861c6",
+      "bytes": 177587
+    },
+    "results/runs/wp3/flexgen_kv_niah_pytorch_16gb.json": {
+      "sha256": "7f35acafe302ee84e37e3efa729e31e2c3f3968434869d016029905ac8419202",
+      "bytes": 7604
+    },
+    "results/runs/wp3/verify_flexgen_kv_pytorch_16gb.json": {
+      "sha256": "624a0f11dfb4104e689b3398b47ea627f6b93b03fd319f30a6a8932e7c8f4c1d",
+      "bytes": 1569
+    },
+    "results/grades/flexgen_kv_grades.json": {
+      "sha256": "f0e7d788de0f95eab6847855875959c7b23d806e724a636b1e58a9ea45f695cf",
+      "bytes": 20620
+    },
+    "results/grades/flexgen_kv_judged.json": {
+      "sha256": "f02dbe0068bf85aafe733e8ef2f601e26af7864c768ff60ea899ec9f248c92cc",
+      "bytes": 95881
+    },
+    "results/runs/wp3/headq_hardware_pytorch_16gb.json": {
+      "sha256": "c3aa777140ac45e9381ec9ee138eea45bf2d62f1423ec84503418fda98d0858b",
+      "bytes": 9025
+    },
+    "results/runs/wp3/headq_longmem_pytorch_16gb.json": {
+      "sha256": "f18043d3c087c6c4d0833e27ff3f132814497a5c3714abf112af347ac1bda988",
+      "bytes": 193290
+    },
+    "results/runs/wp3/headq_niah_pytorch_16gb.json": {
+      "sha256": "ecd17603f6c1a21dea5f412d7e80d11d2537070b5316d452d21800c012fb3c40",
+      "bytes": 6910
+    },
+    "results/runs/wp3/verify_headq_pytorch_16gb.json": {
+      "sha256": "c456d62423a08b1821b1b6caaf8e7eebadd685b94af7f84c8c8cb84fdd51438f",
+      "bytes": 1256
+    },
+    "results/grades/headq_grades.json": {
+      "sha256": "e419c96780a4e5d86b09da5b4d260532803a05ec4c52c46b2672e52003a6e7f1",
+      "bytes": 21446
+    },
+    "results/grades/headq_judged.json": {
+      "sha256": "3c731793333417b6f006542c5d7a988644544e8b69d363f7208c1c7ff516e555",
+      "bytes": 96564
+    },
+    "results/runs/wp3/infinigen_hardware_pytorch_16gb.json": {
+      "sha256": "5a7c462b7b063357f6b723c91eb8ce4ce1210f61972107eb31807808c4a08218",
+      "bytes": 9487
+    },
+    "results/runs/wp3/infinigen_longmem_pytorch_16gb.json": {
+      "sha256": "7de335c39d7b22d97dc1b7131f73f041f3b663bccbe038dfb0e689dafe311f1e",
+      "bytes": 205804
+    },
+    "results/runs/wp3/infinigen_niah_pytorch_16gb.json": {
+      "sha256": "1e382e024b343bddb6767ebed53ab00fff858f9cda1aca3be1b925d8d72ae963",
+      "bytes": 7084
+    },
+    "results/runs/wp3/verify_infinigen_pytorch_16gb.json": {
+      "sha256": "0487e9d4b21c07bc7e1d70ef8f5376e9161d0dbf4ccc0b7ce71562dae5905c8c",
+      "bytes": 1595
+    },
+    "results/grades/infinigen_grades.json": {
+      "sha256": "3609b8a8b92753585a6f6a6fb4ce02c07fd49a9900a1af5b4c33c1ac5a5de770",
+      "bytes": 20659
+    },
+    "results/grades/infinigen_judged.json": {
+      "sha256": "191511ad70a889b9cb8a4ddcd07b2d21b4ba0d45e9dd6fd0c883daa3368bba4d",
+      "bytes": 95848
+    },
+    "results/runs/wp3/epicache_hardware_pytorch_16gb.json": {
+      "sha256": "ac8c781e3cc3388c82e77c7c5cecc9b4735d3c9a7e2e6e0de70587661e28eb79",
+      "bytes": 10205
+    },
+    "results/runs/wp3/epicache_longmem_pytorch_16gb.json": {
+      "sha256": "df9e7cffa98c32befc929d7eae8d4fb787a6d4203babad5282885230f57c16e8",
+      "bytes": 284671
+    },
+    "results/runs/wp3/epicache_niah_pytorch_16gb.json": {
+      "sha256": "215cf0d302b58939ccb50dfddfc63ea586a13893c78ab85539f49f99df7aac94",
+      "bytes": 7286
+    },
+    "results/runs/wp3/verify_epicache_pytorch_16gb.json": {
+      "sha256": "cf5ef25408f8fcae7aaa5f6d8904852028cc4f45aae1adfe4a523db6975723b9",
+      "bytes": 1422
+    },
+    "results/grades/epicache_grades.json": {
+      "sha256": "3d2e2b766880c091291f80b71ff0d79e86d0fb84aee9d939177e76335796866b",
+      "bytes": 20993
+    },
+    "results/grades/epicache_judged.json": {
+      "sha256": "80a42ce15a81086ea9159679b30c67973e4a927bc359446e766e204f5c6b6eba",
+      "bytes": 96238
+    }
+  }
+}
