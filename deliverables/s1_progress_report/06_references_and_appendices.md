@@ -24,7 +24,7 @@
 #### A. Tier 1 — Systems & Architecture Foundations (3 Completed Reviews `[READY]`)
 | Ref ID | Title / System | Authors / Venue / Year | Repo Review File (`[READY]`) | BibTeX / DOI Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `[F1]` | *Mastering LLM Techniques: Inference Optimization* | NVIDIA Technical Blog | `docs/literature_survey/foundations/nvidia_inference_optimization.md` | `[NEEDS_VERIFICATION]` (exact publication date & URL) |
+| `[F1]` | *Mastering LLM Techniques: Inference Optimization* | NVIDIA Technical Blog (2023) | `docs/literature_survey/foundations/nvidia_inference_optimization.md` | `[READY]` (`https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/`) |
 | `[F2]` | *The Illusion of Equivalence: Systematic FP16 Divergence in KV-Cached Autoregressive Inference* | Chodavarapu (2026), `arXiv:2604.15409v1` | `docs/literature_survey/foundations/illusion_of_equivalence.md` | `[NEEDS_VERIFICATION]` (full author list & BibTeX) |
 | `[F3]` | *How Long Can Open-Source LLMs Truly Promise on Context Length?* (LongEval / LongChat) | LMSYS Org Technical Report (June 29, 2023) | `docs/literature_survey/foundations/longeval.md` | `[NEEDS_VERIFICATION]` (exact author list & URL) |
 
@@ -49,7 +49,7 @@
 | `[B1]` | **LoCoMo** | Maharana et al., *ACL 2024*, `arXiv:2402.17753v1` | `docs/literature_survey/benchmarks/locomo.md` | `[NEEDS_VERIFICATION]` (ACL Anthology DOI) |
 | `[B2]` | **RULER** | Hsieh, Sun et al., *COLM 2024*, `arXiv:2404.06654v3` | `docs/literature_survey/benchmarks/ruler.md` | `[NEEDS_VERIFICATION]` (COLM proceedings URL) |
 | `[B3]` | **Memory NIAH** | Nelson et al. (IBM Research), `arXiv:2407.01437v2` | `docs/literature_survey/benchmarks/memory_niah.md` | `[NEEDS_VERIFICATION]` (venue/DOI check) |
-| `[B4]` | **LongMemEval** | Wu et al., *ICLR 2025*, `arXiv:2410.10813v2` | `docs/literature_survey/benchmarks/longmemeval.md` | `[NEEDS_VERIFICATION]` (OpenReview/DOI) |
+| `[B4]` | **LongMemEval** | Wu et al., *ICLR 2025*, `arXiv:2410.10813v2` | `docs/literature_survey/benchmarks/longmemeval.md` | `[READY]` (synced in draft `#14`) |
 | `[B5]` | **SEAL** | Lee, Jin, Cho, Park (POSTECH), `arXiv:2501.15225v1` | `docs/literature_survey/benchmarks/seal.md` | `[NEEDS_VERIFICATION]` (venue/DOI check) |
 | `[B6]` | **RealTalk** | Lee, Maharana, Pujara et al., `arXiv:2502.13270v1` | `docs/literature_survey/benchmarks/realtalk.md` | `[NEEDS_VERIFICATION]` (venue/DOI check) |
 
@@ -60,7 +60,7 @@
 | `[S2]` | **FlashAttention / FlashAttention-2** (Dao et al., *NeurIPS 2022 / ICLR 2024*) | Ch. 2, `docs/literature_survey/README.md` | `[NEEDS_VERIFICATION]` (BibTeX & DOI) |
 | `[S3]` | **KIVI** (Liu et al., *ICML 2024*), **SnapKV** (Li et al., 2024), **PyramidKV** (Cai et al., 2024) | Ch. 2, `docs/METRICS_AND_AXES.md`, Proposal slides | `[NEEDS_VERIFICATION]` (BibTeX & DOI) |
 | `[S4]` | **PG-19** (Rae et al., *ICLR 2020*) & **WikiText-2** (Merity et al., *ICLR 2017*) | Ch. 3–5, `results/manifests/dataset_manifest.json` | `[NEEDS_VERIFICATION]` (BibTeX & DOI) |
-| `[S5]` | **KV-Cache Survey (Jiang et al., 2026)** & **LMCache** (`lmcache >= 0.5.0`) | `docs/literature_survey/README.md`, `docs/MODELS.md` | `[NEEDS_VERIFICATION]` (BibTeX & URL) |
+| `[S5]` | **KV-Cache Survey (Jiang et al., 2026)**, **Awesome-KV-Cache-Management (Li et al., 2024)**, **PyTorch SDPA (`PyTorch Contributors, 2024`)**, & **LMCache** (`lmcache >= 0.5.0`) | Ch. 2–3, `docs/literature_survey/README.md`, `docs/MODELS.md` | `[READY]` (synced in draft `#18–#30`) |
 
 ### Block 4: Draft Section Skeleton, Table/Figure Specs & Open Questions
 - **Outline Skeleton:** Export all 25+ entries into a single `references.bib` file formatted in **IEEE style** (matching KMUTT CPE convention), ordered by first appearance in Chapters 1–5.

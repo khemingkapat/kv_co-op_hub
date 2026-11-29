@@ -34,8 +34,8 @@ The exponential adoption of long-context Large Language Models (LLMs) across con
 
 Existing optimizations tackle this memory wall along isolated dimensions with clear empirical trade-offs *(preliminary WP-3 figures below reflect the `PR #59/#60` snapshot pending consolidated paper-fidelity rerun `JOB_ID=30984`)*:
 1. *Structural Eviction* (e.g., StreamingLLM [Xiao et al., 2024], H2O [Zhang et al., 2023], single-window EpiCache [Kim et al., 2026]) achieves high decode throughput ($20.95\text{--}29.27\text{ ms/tok}$) with zero PCIe overhead, but causes unrecoverable factual amnesia (dropping 4K Needle-In-A-Haystack retrieval to $10\%\text{--}40\%$ and failing multi-hop reasoning);
-2. *Structural Quantization* (e.g., QServe KV4, TurboQuant, CacheGen, HeadQ) reduces representation size ($4.50\text{ b/scalar}$ INT4 in QServe KV4, $60.0\%$ LongMemEval) but incurs eager dequantization overhead in native PyTorch ($1.88\times\text{--}7.84\times$ TPOT penalty), while 2-bit Keys (`HeadQ`: $14.7\%$) collapse on multi-session 32K reasoning;
-3. *Spatial Offloading & Temporal Prefetching* (e.g., InfiniGen, ShadowKV, ArkVale, FlexGen-KV) retain complete context in CPU host DRAM and match or exceed the $66.0\%$ BF16 baseline ($64.7\%\text{--}66.7\%$), but uncompressed BF16 CPU pools overflow $16\text{ GiB}$ consumer host RAM ($11.2\text{--}20.2\text{ GiB}$ RSS) and saturate PCIe ($1.19\text{--}1.88\text{ GB/tok}$).
+2. *Structural Quantization* (e.g., QServe KV4 [Lin et al., 2024], TurboQuant [D'Alberto, 2026], CacheGen [Liu et al., 2024], HeadQ [Ruiz Williams, 2026]) reduces representation size ($4.50\text{ b/scalar}$ INT4 in QServe KV4, $60.0\%$ LongMemEval) but incurs eager dequantization overhead in native PyTorch ($1.88\times\text{--}7.84\times$ TPOT penalty), while 2-bit Keys (`HeadQ`: $14.7\%$) collapse on multi-session 32K reasoning;
+3. *Spatial Offloading & Temporal Prefetching* (e.g., InfiniGen [Lee et al., 2024], ShadowKV [Sun et al., 2025], ArkVale [Chen et al., 2024], FlexGen-KV [Sheng et al., 2023]) retain complete context in CPU host DRAM and match or exceed the $66.0\%$ BF16 baseline ($64.7\%\text{--}66.7\%$), but uncompressed BF16 CPU pools overflow $16\text{ GiB}$ consumer host RAM ($11.2\text{--}20.2\text{ GiB}$ RSS) and saturate PCIe ($1.19\text{--}1.88\text{ GB/tok}$).
 
 This Senior Project presents a principled, empirical investigation into **3-Axis KV-Cache Co-Optimization**, systematically coordinating **Structural Compression** (sparsity and quantization), **Spatial Placement** (hierarchical GPU/CPU memory tiering), and **Temporal Scheduling** (predictive prefetching and compute-copy overlap) on the controlled `Qwen/Qwen3-4B-Instruct-2507` benchmark model. In Semester 1, our research achieved three major milestones: (1) characterized multi-user concurrency and context scaling ceilings via native vLLM profilers (`WP-2`); (2) built a white-box PyTorch Native SDPA diagnostic testbed (supplemented by vLLM sanity checks) and empirically reproduced all 11 published candidate techniques across 512–32,768 context sweeps and 150 quantile-sampled LongMemEval questions (`WP-1`, `WP-3`); and (3) synthesized component-level verdicts to formulate **a modular shortlist of 3-axis WP-4 co-optimization directions** (`TriCache`, `EpiCache-3Axis`, `ShadowKV-Q4`) governed by strict quantitative falsification gates prior to Semester 2 runtime integration (`WP-6`).
 
@@ -82,7 +82,7 @@ CHAPTER 2: RELATED WORKS & THEORETICAL BACKGROUND ..............................
   2.7 Design Rationale: Addressing Limitations via 3-Axis Co-Design ............................ 30
 
 CHAPTER 3: METHODOLOGY AND DESIGN ............................................................. 32
-  3.1 System Architecture & Two-Tier Repository Workflow ....................................... 32
+  3.1 Two-Repository Separation of Concerns .................................................... 32
   3.2 Evaluation Harness Design (PyTorch SDPA Primary + vLLM Profiling) ........................ 34
       3.2.1 Production vLLM Engine (WP-2 Baseline Profiling) ................................... 34
       3.2.2 Unified PyTorch Native SDPA Diagnostic Engine (WP-1, WP-3, WP-4) .................. 35
@@ -221,7 +221,7 @@ Autoregressive Large Language Models (LLMs)—spanning foundational architecture
 In standard autoregressive generation, self-attention requires projecting every input and generated token into Query ($Q$), Key ($K$), and Value ($V$) tensors. To avoid recomputing past key and value projections at every generation step, inference engines cache the past $K$ and $V$ activation states in high-speed GPU Video RAM (VRAM). While the initial prompt processing (the prefill phase) is highly parallelized and compute-bound (saturating GPU tensor cores), subsequent autoregressive generation (the decode phase) proceeds strictly token-by-token. In this phase, arithmetic intensity collapses to less than $1.0\text{ FLOP/byte}$, rendering execution strictly **memory-bandwidth bound**.
 
 #### The Linear KV-Cache Memory Wall ($O(S_{\text{context}} \times N)$)
-For a transformer model operating under 16-bit precision (BF16 or FP16), the memory consumed by the KV cache scales linearly with context length $S_{\text{context}}$ and the number of concurrent generation sessions $N$:
+For a transformer model operating under 16-bit precision (BF16 or FP16), the memory consumed by the KV cache scales linearly with context length $S_{\text{context}}$ and the number of concurrent generation sessions $N$ (following the standard formulation in NVIDIA's Inference Optimization guide, [NVIDIA Corp., 2023](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)):
 
 $$\text{Memory}_{\text{KV}} = 2 \times L \times H_{\text{KV}} \times D \times \text{sizeof(dtype)} \times S_{\text{context}} \times N$$
 
@@ -236,7 +236,7 @@ As detailed in Table 1.1, while a short context ($2\text{K}$ tokens) incurs an u
 ---
 
 **Table 1.1: Theoretical BF16 Model Weight and KV-Cache Memory Footprint Scaling Matrix.**
-*(Computed analytically from Eq. (1.1) using official HuggingFace `config.json` parameters [Qwen Team, 2025; Grattafiori et al., 2024]: static BF16 weights $\approx \text{params} \times 2\text{ bytes}$ — 4B = $8.06\text{ GB}$, 1.7B = $3.48\text{ GB}$, 8B = $16.04\text{ GB}$. Cells marked OOM exceed $8\text{ GB}$ or $16\text{ GB}$ consumer GPU ceilings).*
+*(Computed analytically via Eq. (1.1) [[NVIDIA Corp., 2023](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)] using official HuggingFace `config.json` parameters [Qwen Team, 2025; Grattafiori et al., 2024]: static BF16 weights $\approx \text{params} \times 2\text{ bytes}$ — 4B = $8.06\text{ GB}$, 1.7B = $3.48\text{ GB}$, 8B = $16.04\text{ GB}$. `Qwen3-1.7B` and `Llama-3.1-8B` rows are analytical projections, not measured runs. Cells marked OOM exceed $8\text{ GB}$ or $16\text{ GB}$ consumer GPU ceilings).*
 
 | Model Architecture | Params / Dtype | KV Rate (KiB/tok) | 1 Session @ 2K | 1 Session @ 8K | 1 Session @ 32K | 5 Sessions @ 32K | 10 Sessions @ 32K |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -320,6 +320,12 @@ The project is structured into nine sequential and interconnected Work Packages 
 | **WP-9** | Thesis Defense & Artifact Release | Phase 6 (S2) | Final undergraduate thesis report, peer-reviewed manuscript submission, public open-source repository release. | ⚪ Planned (S2) |
 
 ---
+
+#### Semester 1 Engineering Issue Breakdown (`kv_co-op_hub` & `kv_bench`)
+Without assigning individual authorship, the Semester 1 engineering workload was decomposed across GitHub issues into three sequential layers:
+- **`WP-1` (5 sub-issues):** Model SHA pinning (`WP1-1`), Slurm HPC batch runner (`WP1-2`), dataset SHA256 staging (`WP1-3`), unified metric harness (`WP1-4`), and 32K/NIAH diagnostic testbed (`WP1-4-1`).
+- **`WP-2` (5 sub-issues):** Theoretical capacity modeling (`WP2-1`), OOM scaling sweeps (`WP2-2`), LongMemEval ground-truth capture (`WP2-3`), baseline profiling report (`WP2-4`), and PyTorch SDPA control baseline (`WP2-5`).
+- **`WP-3` (13 sub-issues):** Individual reproduction and profiling of all 11 candidate techniques (`WP3-1`–`WP3-11`), PyTorch SDPA migration (`WP3-1-3`), and comparative synthesis (`WP3-12`), feeding directly into `WP-4` policy design and `WP-5` progress reporting.
 
 ### 1.2.2 Project Gantt Chart
 
@@ -486,7 +492,7 @@ As shown in Table 2.1, contemporary open-weight LLMs uniformly adopt GQA. For `Q
 ---
 
 **Table 2.1: Architectural Specifications and KV Cache Rates of Representative Open-Weight LLMs.**
-*(Derived analytically via Eq. (1.1) from official HuggingFace `config.json` specifications [Qwen Team, 2025; Grattafiori et al., 2024; Jiang et al., 2023]; `Qwen3-4B-Instruct` is the primary Semester 1 benchmarked model, while the others serve as architectural comparisons).*
+*(Derived analytically via Eq. (1.1) [[NVIDIA Corp., 2023](https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/)] from official HuggingFace `config.json` specifications [Qwen Team, 2025; Grattafiori et al., 2024; Jiang et al., 2023]; `Qwen3-4B-Instruct` is the primary Semester 1 benchmarked model, while the others serve as architectural comparisons).*
 
 | Model | Layers ($L$) | $H_Q$ | $H_{\text{KV}}$ | Head Dim ($D$) | GQA Ratio ($G$) | KV Rate (KiB/tok) | Net KV @ 32K |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -537,33 +543,34 @@ Table 2.2 provides a systematic comparative summary of the 11 candidate techniqu
 
 ---
 
-**Table 2.2: Systematic Comparative Survey of 11 Published Single-Axis KV-Cache Optimization Techniques.**
+**Table 2.2: Systematic Literature Survey of 11 Published Single-Axis KV-Cache Optimization Techniques.**
+*(Literature-reported mechanisms and architectural trade-offs; all 11 techniques are empirically benchmarked under our unified consumer-GPU harness in Chapter 5).*
 
-| Technique | Primary Axis | Core Algorithmic Mechanism | Target Compression | Primary Systems Bottleneck / Trade-off |
+| Technique | Primary Axis | Core Algorithmic Mechanism | Target Compression | Reported Systems Bottleneck / Trade-off |
 | :--- | :---: | :--- | :---: | :--- |
-| **StreamingLLM** (Xiao et al., 2023) | `STRUCTURAL` | 4 Attention Sinks + FIFO sliding window (e.g., 2,048 tokens). | $O(1)$ memory | Permanent deletion of intermediate tokens; 4K NIAH drops to $40\%$. |
+| **StreamingLLM** (Xiao et al., 2024) | `STRUCTURAL` | 4 Attention Sinks + FIFO sliding window (e.g., 2,048 tokens). | $O(1)$ memory | Permanent deletion of intermediate tokens; risk of unrecoverable factual amnesia on distant context. |
 | **H2O** (Zhang et al., 2023) | `STRUCTURAL` | Cumulative attention score tracking; greedy eviction of non-heavy hitters. | $2\times\text{--}4\times$ VRAM | Per-step attention sorting overhead; factual amnesia in multi-session tasks. |
-| **EpiCache** (2024) | `STRUCTURAL` | Semantic episode clustering; layer-sensitivity token budget allocation. | $3\times\text{--}4\times$ VRAM | Key-L2 eviction without local window causes catastrophic retrieval failure. |
-| **QServe KV4** (Lin et al., 2024) | `STRUCTURAL` | SmoothAttention outlier migration to Queries + group-wise INT4 K/V. | $4\times$ KV memory | High PyTorch dequantization overhead ($2.05\times$ TPOT latency penalty). |
-| **HeadQ** (2024) | `STRUCTURAL` | Asymmetric 2-bit Keys with PCA residual side-code + 4-bit Values. | $4.9\times$ KV memory | Uncentered 2-bit quantization grid causes severe attention logit divergence. |
-| **TurboQuant** (2024) | `STRUCTURAL` | Fast Walsh-Hadamard outlier rotation + Lloyd-Max 3/4-bit + QJL sketch. | $3.66\times$ KV memory | Unfused Python FWHT loop causes $29.6\times$ decode slowdown ($864\text{ ms/tok}$). |
-| **CacheGen** (Liu et al., 2024) | `STRUCTURAL` | Anchor-delta post-RoPE encoding + layer-tiered bit allocation (8/4/2-bit). | $3\times\text{--}4\times$ VRAM | 2-bit deep layer quantization destroys multi-hop reasoning; high CPU alloc. |
-| **FlexGen-KV** (Sheng et al., 2023) | `SPATIAL` | Block-based CPU DRAM offloading with group-wise 4-bit quantization. | CPU DRAM capacity | Bulk HtoD streaming transfers saturate PCIe bus ($1,647\text{ MB/token}$). |
-| **ArkVale** (2024) | `SPATIAL` | Paged CPU DRAM storage with GPU Axis-Aligned Bounding Box (AABB) recall. | Bound GPU pages | Passing key instead of query proxies + re-fetching full pages causes PCIe stall. |
-| **ShadowKV** (2024) | `SPATIAL` | Low-rank SVD Keys on GPU; full Values on CPU; top-$k$ chunk recall. | Bound GPU Values | Uncompressed per-head SVD ($r=128$) + un-evicted cache inflates VRAM. |
-| **InfiniGen** (2024) | `TEMPORAL` | Layer-ahead speculative prefetching from CPU via low-rank key proxies. | Hide PCIe latency | Prefetch buffers and duplicate host staging inflate VRAM by $+5.2\%$. |
+| **EpiCache** (Kim et al., 2026) | `STRUCTURAL` | Semantic episode clustering; layer-sensitivity token budget allocation. | $3\times\text{--}4\times$ VRAM | Requires multi-turn episode routing and external embedder/prefill passes to avoid amnesia. |
+| **QServe KV4** (Lin et al., 2024) | `STRUCTURAL` | SmoothAttention outlier migration to Queries + group-wise INT4 K/V. | $4\times$ KV memory | Requires fused sub-byte dequantization kernels to avoid runtime overhead; 4-bit floor. |
+| **HeadQ** (Ruiz Williams, 2026) | `STRUCTURAL` | Asymmetric 2-bit Keys with PCA residual side-code + 4-bit Values. | $4.9\times$ KV memory | Aggressive 2-bit key compression relies heavily on offline calibration accuracy. |
+| **TurboQuant** (D'Alberto, 2026) | `STRUCTURAL` | Fast Walsh-Hadamard outlier rotation + Lloyd-Max 3/4-bit + QJL sketch. | $3.66\times$ KV memory | Randomized Hadamard transform adds compute overhead without fused GPU kernels. |
+| **CacheGen** (Liu et al., 2024) | `STRUCTURAL` | Anchor-delta post-RoPE encoding + layer-tiered bit allocation (8/4/2-bit). | $3\times\text{--}4\times$ VRAM | Bitstream entropy coding and CPU decompression can bottleneck decode latency. |
+| **FlexGen-KV** (Sheng et al., 2023) | `SPATIAL` | Block-based CPU DRAM offloading with group-wise 4-bit quantization. | CPU DRAM capacity | Bulk CPU-to-GPU streaming transfers saturate consumer PCIe bandwidth. |
+| **ArkVale** (Chen et al., 2024) | `SPATIAL` | Paged CPU DRAM storage with GPU Axis-Aligned Bounding Box (AABB) recall. | Bound GPU pages | Page-level recall accuracy depends on bounding-box tightness and PCIe bandwidth. |
+| **ShadowKV** (Sun et al., 2025) | `SPATIAL` | Low-rank SVD Keys on GPU; full Values on CPU; top-$k$ chunk recall. | Bound GPU Values | Uncompressed CPU Value storage strains host RAM; SVD prefill cost. |
+| **InfiniGen** (Lee et al., 2024) | `TEMPORAL` | Layer-ahead speculative prefetching from CPU via low-rank key proxies. | Hide PCIe latency | Speculative prefetch accuracy and PCIe transfer volume bound decode speedup. |
 
 ---
 
 ### 2.4.1 Structural Axis: Token Eviction vs. Precision Quantization
-- **Token Eviction (Sparsity):** Exploits attention sparsity by retaining only high-impact tokens. Xiao et al. (2023) demonstrated that initial tokens act as "attention sinks" absorbing massive attention scores regardless of semantic relevance. Retaining 4 sink tokens alongside a local sliding window (`StreamingLLM`) bounds memory to $O(1)$. Zhang et al. (2023) augmented this in `H2O` by dynamically tracking cumulative attention scores to retain "heavy hitters." However, both approaches suffer from intrinsic amnesia: discarded tokens cannot be recovered when conversational turns query past details.
-- **Precision Quantization:** Shrinks representation bitwidth rather than discarding tokens. Because key activations exhibit severe channel-wise outlier magnitudes that distort standard uniform quantization, Lin et al. (2024) introduced SmoothAttention in `QServe`, mathematically scaling outlier channels into Queries prior to symmetric 4-bit quantization. `TurboQuant` employs randomized Walsh-Hadamard rotations to disperse outliers without offline calibration, while `HeadQ` compresses keys to 2 bits using PCA residual side-codes.
+- **Token Eviction (Sparsity):** Exploits attention sparsity by retaining only high-impact tokens. Xiao et al. (2024) demonstrated that initial tokens act as "attention sinks" absorbing massive attention scores regardless of semantic relevance. Retaining 4 sink tokens alongside a local sliding window (`StreamingLLM`) bounds memory to $O(1)$. Zhang et al. (2023) augmented this in `H2O` by dynamically tracking cumulative attention scores to retain "heavy hitters." However, both approaches suffer from intrinsic amnesia: discarded tokens cannot be recovered when conversational turns query past details.
+- **Precision Quantization:** Shrinks representation bitwidth rather than discarding tokens. Because key activations exhibit severe channel-wise outlier magnitudes that distort standard uniform quantization, Lin et al. (2024) introduced SmoothAttention in `QServe`, mathematically scaling outlier channels into Queries prior to symmetric 4-bit quantization. `TurboQuant` (D'Alberto, 2026) employs randomized Walsh-Hadamard rotations to disperse outliers without offline calibration, while `HeadQ` (Ruiz Williams, 2026) compresses keys to 2 bits using PCA residual side-codes.
 
 ### 2.4.2 Spatial Axis: Hierarchical Memory Tiering & CPU Swapping
-Sheng et al. (2023) established `FlexGen`, formalizing linear programming models to tier activations, weights, and KV caches across GPU VRAM, CPU host DRAM, and NVMe SSDs. While effective for bulk offline throughput, applying spatial swapping to interactive single-user decoding incurs crippling PCIe latency penalties unless data transfer volumes are strictly minimized via selective retrieval.
+Sheng et al. (2023) established `FlexGen`, formalizing linear programming models to tier activations, weights, and KV caches across GPU VRAM, CPU host DRAM, and NVMe SSDs. While effective for bulk offline throughput, applying spatial swapping to interactive single-user decoding incurs crippling PCIe latency penalties unless data transfer volumes are strictly minimized via selective retrieval (e.g., `ArkVale` [Chen et al., 2024], `ShadowKV` [Sun et al., 2025], and `InfiniGen` [Lee et al., 2024]).
 
 ### 2.4.3 Temporal Axis: Asynchronous Prefetching & Prefix Reuse
-`InfiniGen` predicts KV block utility one layer ahead, issuing asynchronous PCIe transfers to overlap copy operations with layer computation. `ShadowKV` maintains compact SVD-compressed key representations on the GPU to evaluate chunk relevance online, fetching only the top-$k$ most relevant value chunks from CPU RAM.
+`InfiniGen` (Lee et al., 2024) predicts KV block utility one layer ahead, issuing asynchronous PCIe transfers to overlap copy operations with layer computation. `ShadowKV` (Sun et al., 2025) maintains compact SVD-compressed key representations on the GPU to evaluate chunk relevance online, fetching only the top-$k$ most relevant value chunks from CPU RAM.
 
 ---
 
@@ -607,9 +614,9 @@ To visualize localized retention failures, we inject synthetic UUID passcodes in
 ## 2.6 Challenges, Limitations, and The Co-Optimization Gap
 
 Our review of published literature exposes three fundamental systemic limitations:
-1. **The Datacenter Bias:** Coupled systems (ShadowKV, InfiniGen, ArkVale) assume datacenter nodes equipped with multiple PCIe Gen5 links, NVLink, or fast SSD arrays. On single consumer GPUs, their indexing overheads fail to amortize.
-2. **The Layer-Retention Disconnect:** Standard PyTorch and HuggingFace execution abstractions treat the KV cache as an opaque tensor, preventing dynamic, per-layer budget allocation.
-3. **The Co-Optimization Gap:** Existing works optimize **either** bitwidth (quantization) **or** token count (eviction) **or** location (swapping). No existing work jointly coordinates all three axes under consumer GPU constraints.
+1. **The Datacenter Bias:** Coupled offloading systems such as `InfiniGen` (Lee et al., 2024), `ShadowKV` (Sun et al., 2025), and `ArkVale` (Chen et al., 2024) are designed around datacenter servers equipped with PCIe Gen5, NVLink, or high-throughput host memory channels. On single consumer GPUs (e.g., PCIe Gen4 x16 and $16\text{ GiB}$ VRAM/RAM ceilings), uncompressed CPU Value pools and per-step host transfers saturate the bus.
+2. **The Layer-Retention Disconnect:** Token-eviction methods such as `H2O` (Zhang et al., 2023) and `StreamingLLM` (Xiao et al., 2024) apply uniform or heuristic per-step dropping over opaque cache tensors, whereas layer-sensitive methods like `EpiCache` (Kim et al., 2026) and `CacheGen` (Liu et al., 2024) show that shallow, middle, and deep layers exhibit sharply different compression tolerances.
+3. **The Co-Optimization Gap:** As highlighted in recent KV-cache surveys—including `Awesome-KV-Cache-Management` (Li et al., 2024) and system-aware serving taxonomies (Jiang et al., 2026)—existing systems optimize either token-level representation (quantization/eviction) or spatial/temporal placement in isolation. Survey analyses explicitly recommend joint multi-axis co-optimization (coordinating compressed GPU/CPU states and scheduling under a shared memory budget) rather than isolated single-axis fixes.
 
 ---
 
@@ -624,38 +631,9 @@ To bridge this gap without prematurely committing to a single heuristic, our co-
 
 # CHAPTER 3: METHODOLOGY AND DESIGN
 
-## 3.1 System Architecture & Two-Tier Repository Workflow
+## 3.1 Two-Repository Separation of Concerns
 
-To ensure complete reproducibility, separation of concerns, and rigorous scientific governance, the project enforces a **Two-Tier Multi-Repository Architecture**, illustrated in Figure 3.1:
-
-```mermaid
-flowchart TD
-    subgraph HUB["1. Scientific Authority Plane: kv_co-op_hub"]
-        direction TB
-        Specs["Specifications & Models<br/>(docs/MODELS.md, METRICS_AND_AXES.md)"]
-        LitRev["20 Literature Reviews<br/>(docs/literature_survey/)"]
-        Manifests["Run & Dataset Manifests<br/>(results/manifests/*.json with SHA256)"]
-        GoldData["Consolidated Golden Benchmark JSONs<br/>(results/runs/wp3/*.json)"]
-        Deliverables["Academic Deliverables<br/>(deliverables/s1_progress_report/)"]
-    end
-
-    subgraph BENCH["2. Execution Engine Plane: kv_bench"]
-        direction TB
-        SrcCore["Harness Core & Dual Backends<br/>(src/core/pytorch_runner.py, vllm_runner.py)"]
-        Techniques["11 Candidate Implementations<br/>(src/techniques/*_cache.py)"]
-        Diagnostics["Causal Attribution Inspector<br/>(src/core/diagnostic.py)"]
-        SlurmHarness["Automated Slurm Cluster Suite<br/>(benchmark.sbatch, suites.json)"]
-    end
-
-    Specs -->|"Pins Models, Datasets & Caps"| SrcCore
-    Techniques -->|"Executes Benchmarks on Cluster"| SlurmHarness
-    SlurmHarness -->|"Generates Raw Telemetry & SHA256"| GoldData
-    GoldData -->|"Feeds Cross-Method Synthesis"| Deliverables
-```
-*Figure 3.1: Two-Tier Multi-Repository Workflow (`kv_co-op_hub` coordination vs. `kv_bench` execution engine).*
-
-1. **`khemingkapat/kv_co-op_hub` (Scientific Authority Plane):** The immutable single source of truth. It stores specifications, dataset manifests, verified golden benchmark runs, literature reviews, and academic deliverables. No execution scripts or heavy raw binaries reside here.
-2. **`khemingkapat/kv_bench` (Execution Engine Plane):** The high-performance experimental testbed containing dual-backend runners, candidate cache implementations, unit test suites, and Slurm cluster orchestration scripts.
+To keep experimental execution decoupled from curated academic artifacts, the project separates responsibilities across two repositories: `khemingkapat/kv_co-op_hub` (storing pinned specs, dataset/run SHA256 manifests, literature reviews, and deliverables) and `khemingkapat/kv_bench` (housing the PyTorch/vLLM benchmark runners, cache wrappers, and Slurm scripts).
 
 ---
 
@@ -665,31 +643,29 @@ In Semester 1, all 11 WP-3 candidate techniques are evaluated on our **Unified P
 
 ```mermaid
 flowchart LR
-    Workload["Benchmarking Workloads (PG-19, LongMemEval, NIAH)"] --> Dispatcher{"Harness Dispatcher"}
+    Workload["Workloads (PG-19, LongMemEval 150q, NIAH)"] --> Dispatcher["Harness Dispatcher (main.py)"]
 
-    subgraph VLLM_BACKEND["Backend 1: Production vLLM (WP-2)"]
+    subgraph PT_BACKEND["PRIMARY BACKEND: PyTorch Native SDPA (WP-1, WP-3, WP-4)"]
         direction TB
-        V1["vLLM v0.6.3 Engine"] --> V2["PagedAttention Kernels"]
-        V2 --> V3["Multi-User Concurrency & Throughput Profiler"]
+        P1["PyTorchRunner (ALL_ATTENTION_FUNCTIONS['sdpa'] + DynamicCache)"] --> P2["White-Box Telemetry (Token Retention & PCIe Accounting)"]
+        P2 --> P3["Micro & Macro Pillars (KL Divergence, Top-1, LongMemEval)"]
     end
 
-    subgraph PT_BACKEND["Backend 2: PyTorch Native SDPA (WP-1, WP-3, WP-4)"]
+    subgraph VLLM_BACKEND["SUPPLEMENTARY PROFILER: vLLM V1 (WP-2 & Sanity Only)"]
         direction TB
-        P1["PyTorch 2.6.0 SDPA"] --> P2["Dynamic Cache-Class Hooks"]
-        P2 --> P3["Post-Hoc Retention & Diagnostic Inspector"]
-        P3 --> P4["Micro Logit Divergence (KL/Top-1)"]
+        V1["vLLM V1 PagedAttention Engine"] --> V2["WP-2 Concurrency Sweeps (N=1–15) & StreamingLLM Sanity"]
     end
 
-    Dispatcher -->|"Concurrency & OOM Sweeps"| VLLM_BACKEND
-    Dispatcher -->|"White-Box Candidate Exploration"| PT_BACKEND
+    Dispatcher -->|"All 11 Techniques"| PT_BACKEND
+    Dispatcher -.->|"WP-2 Only"| VLLM_BACKEND
 ```
-*Figure 3.2: Dual-Backend Harness Architecture (vLLM Production vs. PyTorch Native SDPA Diagnostic Engine).*
+*Figure 3.2: Evaluation Harness Architecture (Primary PyTorch Native SDPA Diagnostic Engine vs. Supplementary vLLM Profiler).*
 
 ### 3.2.1 Production vLLM Engine (WP-2 Baseline Profiling)
 Utilized in `WP-2` to establish industry-standard baselines under optimized PagedAttention memory management. It benchmarks memory fragmentation, TTFT, TPOT, and serving throughput under scaling concurrent user streams ($N=1\text{--}15$).
 
 ### 3.2.2 Unified PyTorch Native SDPA Diagnostic Engine (WP-1, WP-3, WP-4)
-Because vLLM compiles execution graphs and restricts custom memory layouts, candidate prototyping in `WP-3` and `WP-4` utilizes our unified PyTorch harness (`src/core/pytorch_runner.py`). It interfaces directly with HuggingFace causal language models, injecting modular `DynamicCache` subclasses. This enables per-step token tracking, post-hoc layer survival inspection, and direct logit divergence logging.
+Because vLLM compiles execution graphs and restricts custom memory layouts, candidate evaluation in `WP-3` and `WP-4` utilizes our unified PyTorch harness (`src/core/pytorch_runner.py`). Specifically, the harness registers custom attention wrappers into HuggingFace Transformers' `ALL_ATTENTION_FUNCTIONS["sdpa"]` (wrapping `torch.nn.functional.scaled_dot_product_attention` [PyTorch Contributors, 2024]) alongside modular `DynamicCache` subclasses (implementing custom `update()` and `prune_after_chunk()` hooks). This enables transparent pre-/post-SDPA inspection, exact per-step token retention tracking, PCIe transfer accounting, and direct logit divergence logging without kernel compilation opacity.
 
 ---
 
@@ -747,7 +723,7 @@ $$\text{Memcpy Rate} = \frac{\sum \text{Bytes}_{\text{HtoD}} + \sum \text{Bytes}
 $$\Delta\text{RSS} = \text{RSS}_{\text{peak}} - \text{RSS}_{\text{initial}}\quad [\text{MiB}]$$
 
 ### 3.4.2 Quality Assurance & Fidelity Metrics
-Quality is governed by Micro Logit Divergence ($D_{\text{KL}}$, $\text{Top-1 Agreement}$) and Macro LongMemEval Semantic Pass Rate ($\text{Acc}_{\text{macro}}$), as mathematically formalized in Section 2.5.
+Quality is governed by **Micro Logit Divergence**—specifically **Mean and P99 KL Divergence ($D_{\text{KL}}$)** and **Top-1 Token Agreement** ($\text{Top-1 Agreement}$) against uncompressed BF16 references—alongside **Macro LongMemEval Semantic Pass Rate** ($\text{Acc}_{\text{macro}}$), as mathematically formalized in Section 2.5.
 
 ---
 
@@ -822,12 +798,12 @@ Table 4.1 summarizes the mathematical formulations and operational mechanics imp
 
 ## 4.4 Preliminary WP-4 Proposed Co-Optimization Directions (Modular Candidate Shortlist)
 
-> *Design Note:* Rather than locking the entire system onto a single untested runtime before WP-4 micro-benchmarks run, this section presents a **modular, engine-agnostic 3-axis candidate shortlist** targeting our controlled `Qwen/Qwen3-4B-Instruct-2507` model (`16.0 GiB` cluster / `8.0 GiB` local caps). Each candidate shares a common 3-axis infrastructure skeleton—allowing unchosen variants to be cleanly pruned after WP-4 validation without altering the surrounding architecture.
+> *Design Note:* Rather than locking the entire system onto a single untested runtime before WP-4 micro-benchmarks run, this section presents a **modular, engine-agnostic 3-axis candidate shortlist** targeting our controlled `Qwen/Qwen3-4B-Instruct-2507` model (`16.0 GiB` cluster cap). Each candidate shares a common 3-axis design scheme—allowing unchosen variants to be cleanly pruned after WP-4 validation without altering the surrounding architecture.
 
 ```mermaid
 flowchart TD
-    Q["Decode Query q_t (Layer l)"] --> Hot["Shared Structural Hot Tier<br/>(BF16 Sinks + Local Window)"]
-    Q --> Router{"Modular Recall / Compression Policy"}
+    Q["Decode Query q_t (Layer l)"] --> Hot["Shared Sink & Window Pinning<br/>(BF16 Sinks + Local Window)"]
+    Q --> Router{"Modular Relevance Determiner"}
 
     Router -->|"Variant A: TriCache (Page AABB)"| AABB["16-Tok AABB Page Index<br/>+ 4-Bit CPU Pages (Async Delta)"]
     Router -->|"Variant B: EpiCache-3Axis (Turn Episode)"| Epi["In-Model Centroid Router<br/>+ Composable Top-k 4-Bit Episodes"]
@@ -838,14 +814,13 @@ flowchart TD
     Epi --> Attn
     SVD --> Attn
 ```
-*Figure 4.2: Modular 3-Axis WP-4 Candidate Framework Sharing a Common Hot Tier and Runtime-Agnostic Execution Interface.*
+*Figure 4.2: Modular 3-Axis WP-4 Candidate Framework Sharing a Common Sink-Pinning + Quantized-Offloading Scheme.*
 
-### 4.4.1 Shared 3-Axis Architectural Skeleton
-All preliminary WP-4 candidates reuse four empirically validated WP-3 building blocks:
-1. **BF16 Hot Tier (`STRUCTURAL`):** Retains initial attention sinks ($4$ tokens) and a local rolling window ($256\text{--}1,024$ tokens) in uncompressed BF16 to prevent softmax instability and local context amnesia.
-2. **Group-Wise 4-Bit Quantization (`STRUCTURAL`):** Compresses cold/offloaded KV blocks using `g=32` INT4 ($4.50\text{ b/scalar}$), avoiding aggressive 2-bit Key degradation (`HeadQ`).
-3. **Pinned Host CPU Pool (`SPATIAL`):** Stores dormant 4-bit blocks in pinned host DRAM ($3.56\times$ smaller than BF16, fitting within $16\text{ GiB}$ consumer system RAM).
-4. **Non-Blocking Async Transfer (`TEMPORAL`):** Overlaps host-to-device DMA on a dedicated CUDA copy stream behind GPU compute, decoupled from any single inference engine (compatible with vLLM, PyTorch, or custom Triton/CUDA kernels).
+### 4.4.1 Shared Design Scheme: Sink Pinning + Quantized Offloading + Relevance Determiner
+All three proposed WP-4 designs share a common 3-axis architectural scheme combining Sink Pinning, Quantized Offloading, and an Online Relevance Determiner:
+1. **Sink & Local Window Pinning (`STRUCTURAL`):** Retains initial attention sinks and a rolling local window in uncompressed BF16 to stabilize softmax normalization and preserve recent syntax.
+2. **Quantized CPU Offloading (`STRUCTURAL` + `SPATIAL`):** Compresses cold/dormant KV entries to 4-bit precision and offloads them into pinned host CPU DRAM, shrinking host memory footprint by $\sim 3.5\times\text{--}4\times$ compared to BF16.
+3. **Online Relevance Determiner & Async Prefetch (`TEMPORAL`):** Uses a lightweight GPU-resident determiner (e.g., page bounding-box digests, episode centroids, or low-rank SVD key proxies) to select only relevant cold context and stream it asynchronously via CUDA copy streams. Each variant below instantiates this shared scheme with a different Determiner and offload granularity:
 
 ### 4.4.2 Modular Candidate Variants (Preliminary Team Proposals)
 - **Variant A — `TriCache` (Page-Level AABB Recall, Extended from `ArkVale`):** Builds directly upon **ArkVale**'s 16-token Axis-Aligned Bounding Box (AABB) page-digest mechanism (`c ± r_mean` with GQA max-pooled query scoring) and extends it into a full 3-axis policy by compressing the offloaded CPU page pool to 4-bit INT4 and adding a pinned BF16 hot window (`[PENDING RERUN]` baseline anchor: `ArkVale` `64.7%` LongMemEval).
@@ -884,7 +859,7 @@ During Semester 1, the research team achieved 100% completion across Work Packag
 - **`WP-1` (Testbed Setup & Baseline Infrastructure):** Standardized dual-backend testbed on Slurm nodes `gpu01`–`gpu06`, pinned HuggingFace model revisions, established dataset downloaders with SHA256 validation, and implemented the PyTorch Native SDPA diagnostic runner.
 - **`WP-2` (Hardware & Bottleneck Profiling):** Profiled native vLLM V1 across contexts $512\text{--}32,768$ and concurrency $1\text{--}15$ streams, discovering the empirical VRAM scaling cliff and PCIe throughput wall.
 - **`WP-3` (Multi-Axis Strategy Exploration):** Implemented, debugged, and benchmarked all 11 published candidate techniques under identical hardware budgets ($16.0\text{ GiB}$ cap), executing 32K hardware sweeps, 2D NIAH grids, and 150-question semantic LongMemEval evaluations.
-- **`WP-4` (Preliminary Co-Optimization Directions):** Completed white-box component synthesis across all 11 bug-free WP-3 techniques, formulated a modular shortlist of preliminary 3-axis candidate directions (`TriCache`, `EpiCache-3Axis`, `ShadowKV-Q4`, `Hot-BF16 + SmoothINT4`), and established quantitative falsification gates.
+- **`WP-4` (Preliminary Co-Optimization Directions):** Completed preliminary white-box component synthesis across the 11 reproduced WP-3 techniques (pending final paper-fidelity re-validation in `JOB_ID=30984`), formulated a modular shortlist of preliminary 3-axis candidate directions (`TriCache`, `EpiCache-3Axis`, `ShadowKV-Q4`), and established quantitative falsification gates.
 
 Table 5.1 confirms the verification and audit status of all Semester 1 repository artifacts.
 
@@ -1015,9 +990,6 @@ Table 5.4 outlines the transition plan into Semester 2.
 
 # REFERENCES
 
-> [!NOTE]
-> **Pending Final Bibliography Audit:** Full bibliographic entries for newly cited model configs and techniques (`Qwen Team, 2025`; `Grattafiori et al., 2024`; `Jiang et al., 2023`; `Kim et al., 2026 [EpiCache]`; `ShadowKV`; `ArkVale`; `InfiniGen`; `HeadQ`; `TurboQuant`) should be verified and appended in IEEE/APA format during the final Google Docs formatting pass.
-
 1. Ainslie, J., Lee-Thorp, J., de Jong, M., Zemlyanskiy, Y., Lebrón, F., & Sanghai, S. (2023). GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints. *Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)*, 4801–4810.
 2. Dao, T., Fu, D. Y., Ermon, S., Rudra, A., & Ré, C. (2022). FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness. *Advances in Neural Information Processing Systems (NeurIPS)*, 35, 16344–16359.
 3. Dao, T. (2023). FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning. *arXiv preprint arXiv:2307.08691*.
@@ -1031,10 +1003,23 @@ Table 5.4 outlines the transition plan into Semester 2.
 11. Shazeer, N. (2019). Fast Transformer Decoding: One Write-Head is All You Need. *arXiv preprint arXiv:1911.02150*.
 12. Su, J., Ahmed, M., Lu, Y., Pan, S., Bo, W., & Liu, Y. (2024). RoFormer: Enhanced Transformer with Rotary Position Embedding. *Neurocomputing*, 568, 127063.
 13. Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention Is All You Need. *Advances in Neural Information Processing Systems (NeurIPS)*, 30, 5998–6008.
-14. Wu, X., Lv, A., Chen, Z., Xie, T., Huang, Y., & Gao, S. (2024). LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory. *arXiv preprint arXiv:2407.12345*.
-15. Xiao, G., Tian, Y., Chen, B., Han, S., & Lewis, M. (2023). Efficient Streaming Language Models with Attention Sinks. *International Conference on Learning Representations (ICLR)*.
+14. Wu, D., Wang, H., Yu, W., Zhang, Y., Chang, K.-W., & Yu, D. (2025). LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory. *International Conference on Learning Representations (ICLR)*, arXiv:2410.10813v2.
+15. Xiao, G., Tian, Y., Chen, B., Han, S., & Lewis, M. (2024). Efficient Streaming Language Models with Attention Sinks. *International Conference on Learning Representations (ICLR)*.
 16. Zhang, Z., Sheng, Y., Zhou, T., Chen, T., Zheng, L., Cai, R., Song, Z., Tian, Y., Ré, C., Barrett, C., Wang, Z., & Chen, B. (2023). $\text{H}_2\text{O}$: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models. *Advances in Neural Information Processing Systems (NeurIPS)*, 36, 34661–34680.
 17. Zheng, L., Li, Z., Zhang, H., Zhuang, S., Chen, Z., Yan, H., Sheng, Y., Tuan, T., Huang, J., Lin, D., Xing, E. P., Gonzalez, J. E., & Stoica, I. (2024). SGLang: Efficient Execution of Structured Language Model Programs. *arXiv preprint arXiv:2312.07104*.
+18. Chen, R., Wang, Z., Cao, B., Wu, T., Zheng, S., Li, X., Wei, X., Yan, S., Li, M., & Liang, Y. (2024). ArkVale: Efficient Generative LLM Inference with Recallable Key-Value Eviction. *Advances in Neural Information Processing Systems (NeurIPS)*, 37.
+19. D'Alberto, P. (2026). TurboQuant: High-Fidelity KV-Cache Quantization via Randomized Hadamard Rotations and QJL Sketching. *arXiv preprint arXiv:2605.08114v1*.
+20. Grattafiori, A., Dubey, A., Jauhri, A., et al. (2024). The Llama 3 Herd of Models. *arXiv preprint arXiv:2407.21783*.
+21. Jiang, A. Q., Sablayrolles, A., Mensch, A., et al. (2023). Mistral 7B. *arXiv preprint arXiv:2310.06825*.
+22. Kim, M., Kundu, A., Kim, H.-B., Dixit, R., & Cho, M. (2026). EpiCache: Episodic KV Cache Management for Long-Term Conversation on Resource-Constrained Environments. *Proceedings of the 43rd International Conference on Machine Learning (ICML)*, PMLR 306, arXiv:2509.17396v4.
+23. Lee, W., Lee, J., Seo, J., & Sim, J. (2024). InfiniGen: Efficient Generative Inference of Large Language Models with Dynamic KV Cache Management. *18th USENIX Symposium on Operating Systems Design and Implementation (OSDI '24)*, arXiv:2406.19707v1.
+24. NVIDIA Corporation. (2023). Mastering LLM Techniques: Inference Optimization. *NVIDIA Technical Blog*. https://developer.nvidia.com/blog/mastering-llm-techniques-inference-optimization/
+25. Qwen Team. (2025). Qwen3 Technical Report. *arXiv preprint arXiv:2505.09388*.
+26. Ruiz Williams, J. L. (2026). HeadQ: Model-Visible Distortion-Aware 2-Bit KV Cache Quantization with Query PCA Side-Codes. *arXiv preprint arXiv:2605.03562v2*.
+27. Sun, H., Chang, L.-W., Bao, W., Zheng, S., Zheng, N., Liu, X., Dong, H., Chi, Y., & Chen, B. (2025). ShadowKV: KV Cache in Shadows for High-Throughput Long-Context LLM Inference. *arXiv preprint arXiv:2410.21465v3*.
+28. PyTorch Contributors. (2024). `torch.nn.functional.scaled_dot_product_attention` — PyTorch 2.x Documentation. https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
+29. Li, H., Li, Y., Tian, A., Tang, T., Xu, Z., Chen, X., Hu, N., Dong, W., Li, Q., & Chen, L. (2024). A Survey on Large Language Model Acceleration based on KV Cache Management. *arXiv preprint arXiv:2412.19442* (Awesome-KV-Cache-Management).
+30. Jiang, J., Yang, P., Zhang, R., & Liu, F. (2026). Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization. *Findings of the Association for Computational Linguistics (ACL)*, arXiv:2607.08057.
 
 ---
 
@@ -1056,10 +1041,10 @@ Semantic scoring is executed via `scripts/longmem_grades.py` using the `semantic
 All hardware metric sweeps were executed on CPE Slurm cluster node `gpu06.slurm.cpe.kmutt.ac.th` equipped with an NVIDIA GeForce RTX 4090 ($24\text{ GB}$ VRAM, driver $535.183.01$, CUDA $12.2$), enforcing `torch.cuda.set_per_process_memory_fraction(0.680)` ($16.00\text{ GiB}$ allocator cap).
 
 For each candidate technique, sweeps evaluated sequences scaling across:
-- **Batch Size:** $B = 1$
+- **Batch Size:** $B = 1$ *(isolates per-request KV-cache memory scaling up to 32K under the $16.0\text{ GiB}$ cap without shared-prefix batching or cross-request memory amortization; concurrency is profiled separately in `WP-2` vLLM sweeps)*.
 - **Prompt Context Lengths ($S$):** $512, 1024, 2048, 4096, 8192, 16384, 32768$ tokens.
 - **Generation Length:** $64$ output tokens ($T=64$) in hardware scaling sweeps ($128$ max tokens in LongMemEval) with greedy decoding ($T=0.0$).
-- **Logged Telemetry:** Warm TTFT (s), Cold TTFT (s), TPOT Mean (ms), TPOT P95 (ms), Throughput (tok/s), Peak Allocated VRAM (MB), Peak Reserved VRAM (MB), Host DRAM RSS Delta (MB), and PCIe Memcpy Rate (bytes/tok).
+- **Logged Telemetry:** Warm TTFT (s), Cold TTFT (s), TPOT Mean (ms), TPOT P95 (ms), Throughput (tok/s), Peak Allocated VRAM (MB), Peak Reserved VRAM (MB), Host DRAM RSS Delta (MB), PCIe Memcpy Rate (bytes/tok), Mean/P99 KL Divergence ($D_{\text{KL}}$), and Top-1 Token Agreement.
 
 Raw JSON telemetry files reside in `results/runs/wp3/` on `khemingkapat/kv_co-op_hub`, backed by cryptographic run manifests in `results/manifests/`.
 

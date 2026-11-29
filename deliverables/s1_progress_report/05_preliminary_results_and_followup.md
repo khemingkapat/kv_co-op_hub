@@ -20,7 +20,7 @@
 - **Committee Expectation:** Objective, verifiable milestone accounting backed by GitHub Project #9 issue completion and provenance manifests—not vague percentage estimates.
 
 ### Block 2: Core Message & Delta from Proposal Defense
-- **Core Message:** Across Semester 1 Phases 1–2, **WP-2 (Hardware & Bottleneck Profiling) is 100% complete**, **WP-1 (Testbed Setup & Native Baselines) is 5/6 complete** (only local 8 GB RTX 4060 adaptation `WP1-5` remains pending), and **WP-3 (11-Method Candidate Exploration & Micro-Benchmarking) is `14/15` sub-issues complete** (`#19`–`#30` [12] + `#31` + `#35` = 14 Done; `#34` Todo — `24/26` total across WP-1..WP-3; all 11 algorithms empirically benchmarked, semantically graded on 150 LongMemEval queries, and synthesized in `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`, merged via PR #21 `911c1d3`). **WP-4** (policy synthesis) and **WP-5** (Semester 1 report & defense) are actively underway.
+- **Core Message:** Across Semester 1 Phases 1–2, **WP-2 (Hardware & Bottleneck Profiling) is 100% complete**, **WP-1 (Testbed Setup & Native Baselines) is 5/6 complete** (`WP1-5` local 8 GB RTX 4060 adaptation is formally deferred to Semester 2 `WP-6`/`WP-8`), and **WP-3 (11-Method Candidate Exploration & Micro-Benchmarking) is `14/15` sub-issues complete** (`#19`–`#30` [12] + `#31` + `#35` = 14 Done; `#34` Todo — `24/26` total across WP-1..WP-3; all 11 algorithms empirically benchmarked, semantically graded on 150 LongMemEval queries, and synthesized in `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`, merged via PR #21 `911c1d3`). **WP-4** (policy synthesis) and **WP-5** (Semester 1 report & defense) are actively underway.
 - **Delta from Proposal Defense (`KV-Cache Co-optimization.pdf`):**
   - *Proposal:* Planned 5 literature baselines and a single-backend vLLM workflow.
   - *Current State:* Delivered **11 reproduced techniques** + **15 verified SHA256 manifests** + **1,800 semantically graded LongMemEval responses** (`12 methods × 150 queries`) under a dual-backend harness (`vLLM V1` + `PyTorch SDPA`). `WORK_PACKAGES.md` now reflects `🟢 Completed` for `WP-1`–`WP-3` and Issue #3's 5 deliverables are all `[x]` checked (sync the Project #9 `WP-3` board card before Dec 1).
@@ -28,10 +28,10 @@
 ### Block 3: Strict Data & Source Provenance Map (Agent Handoff Spec)
 | Milestone / Item | Provenance Source | Status Tag | Verified Progress |
 | :--- | :--- | :--- | :--- |
-| `WP-1` Testbed & Native Baselines | GitHub Project #9 + `results/manifests/run_manifest_baseline_pytorch_16gb.json` + `dataset_manifest.json` | `[READY]` (5/6) / `[NEEDS_VERIFICATION]` (`WP1-5`) | Cluster 16 GB, `docs/MODELS.md`, datasets, unified harness, & baselines done; **only `WP1-5` (local 8 GB RTX 4060) pending** |
+| `WP-1` Testbed & Native Baselines | GitHub Project #9 + `results/manifests/run_manifest_baseline_pytorch_16gb.json` + `dataset_manifest.json` | `[READY]` (5/6) / `[PENDING_S2]` (`WP1-5`) | Cluster 16 GB, `docs/MODELS.md`, datasets, unified harness, & baselines done; **`WP1-5` (local 8 GB RTX 4060) deferred to Semester 2** |
 | `WP-2` Bottleneck Profiling | `results/manifests/run_manifest_baseline_16gb.json` (Job `22868`, SHA `3aee66fe`) | `[READY]` (100%) | Single-stream OOM cliff (`512`–`65,536`), concurrency grid (`1`–`16` users), identity/cross-model verify, vLLM LongMemEval done |
 | `WP-3` 11-Method Micro-Benchmarking & Synthesis | 12 manifests in `results/manifests/run_manifest_wp3_*.json` (SHA `2a9338a2`) + 24 files in `results/grades/` + `analysis/wp3/*` + `analysis/figures/wp3/*` | `[READY]` (`14/15` sub-issues Done; PR #21 merged) | All 11 techniques benchmarked (Hardware `512`–`32K`, Verify `128`, NIAH `2K/4K`, LongMemEval `150q` judged) and synthesized in `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md` |
-| `WP-4` 3-Axis Policy Design | `WORK_PACKAGES.md` (`WP-4`), `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md` (§4) | `[OPEN_DECISION]` | Unblocked by PR #21 merge; 4 falsifiable candidate hypotheses ready for micro-benchmarking & policy selection |
+| `WP-4` 3-Axis Policy Design | `WORK_PACKAGES.md` (`WP-4`), `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md` (§4) | `[OPEN_DECISION]` | Unblocked by PR #21 merge; 3 falsifiable candidate hypotheses (Variants A–C; Variant D removed) ready for micro-benchmarking & policy selection |
 | `WP-5` S1 Report & Defense | `deliverables/s1_progress_report/` | `[READY]` (Active) / `[NEEDS_VERIFICATION]` (CITI) | Proposal defense done; CITI Program Ethics Exam `[NEEDS_VERIFICATION]` (consistent with `01_introduction_and_timeline.md` §1.2.3); Dec 1 progress report draft in progress |
 
 ### Block 4: Draft Section Skeleton, Table/Figure Specs & Open Questions
@@ -187,7 +187,7 @@
 - **Committee Expectation:** Actionable, time-bound next steps with clear owners and risk mitigations.
 
 ### Block 2: Core Message & Delta from Proposal Defense
-- **Core Message:** With **PR #21** (`docs/wp3-result-interpretation`) now audited and merged into `main` (`911c1d3`), our team will close three remaining items before the Semester 1 Progress Defense: (1) finalize and deliver the **December 1 advisor draft** (`WP-5`), (2) execute **WP-4** hypothesis validation & policy state-machine design across the 4 falsifiable candidates (see `[OPEN_DECISION]` below on whether S1 Progress Defense requires a running WP-4 prototype smoke test vs. an architecture specification), and (3) complete **`WP1-5`** local 8 GB RTX 4060 baseline adaptation to ensure clean transition into Semester 2 `WP-6`.
+- **Core Message:** With **PR #21** (`docs/wp3-result-interpretation`) now audited and merged into `main` (`911c1d3`), our team will close remaining items for the Semester 1 Progress Defense: (1) finalize and deliver the **December 1 advisor draft** (`WP-5`), and (2) execute **WP-4** hypothesis validation & policy state-machine design across the 3 falsifiable candidates (Variants A–C; Variant D removed; pending final `JOB_ID=30984` paper-fidelity re-validation), while **`WP1-5`** local 8 GB RTX 4060 baseline adaptation is formally deferred to Semester 2 (`WP-6`/`WP-8`).
 - **Delta from Proposal Defense (`KV-Cache Co-optimization.pdf`):** Tightened from high-level semester milestones to concrete, issue-linked engineering gates tied to GitHub Project #9.
 
 ### Block 3: Strict Data & Source Provenance Map (Agent Handoff Spec)
@@ -195,7 +195,7 @@
 | :--- | :--- | :--- | :--- |
 | Review & merge WP-3 interpretation + PyTorch baseline | PR #21 (`docs/wp3-result-interpretation`, merged `911c1d3`) | `[READY]` (Merged) | ✅ Completed 2026-11-25 |
 | First advisor review draft of S1 Progress Report | `deliverables/s1_progress_report/` (`WP-5`) | `[READY]` (Active) | **December 1, 2026** |
-| Local 8 GB RTX 4060 baseline adaptation | `WP1-5` (`Qwen3-1.7B`, `docs/MODELS.md`) | `[NEEDS_VERIFICATION]` | Pre-Sem 1 Defense |
+| Local 8 GB RTX 4060 baseline adaptation | `WP1-5` (`Qwen3-1.7B`, `docs/MODELS.md`) | `[PENDING_S2]` | Deferred to Semester 2 (`WP-6`/`WP-8`) |
 | WP-4 Policy State-Machine Design & Prototype Smoke Test | `WORK_PACKAGES.md` (`WP-4`), `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md` | `[OPEN_DECISION]` | Pre-Sem 1 Defense |
 | Reconcile minor doc drifts (`METRICS_AND_AXES.md` 50q→150q, clarify dual cluster envs in `MODELS.md`: vLLM `CUDA 13.0` vs. PyTorch `CUDA 12.2`; `WORK_PACKAGES.md` `WP-1`–`WP-3` already synced) | `docs/METRICS_AND_AXES.md`, `docs/MODELS.md` | `[NEEDS_VERIFICATION]` | Before final S1 submission |
 | Semester 2 Kickoff (`WP-6` Runtime Engine Integration) | `WORK_PACKAGES.md` (`WP-6`–`WP-9`) | `[PENDING_S2]` | Start of Semester 2 |
@@ -203,7 +203,7 @@
 ### Block 4: Draft Section Skeleton, Table/Figure Specs & Open Questions
 - **Outline Skeleton:**
   1. Immediate Pre-Draft & Pre-Defense Actions (Dec 1 draft from merged WP-3 synthesis → Advisor feedback iteration).
-  2. Technical Closure of Semester 1 (`WP1-5` 8 GB local run + `WP-4` policy prototype sanity check).
+  2. Technical Closure of Semester 1 (`WP-4` policy prototype sanity check following `JOB_ID=30984` re-validation).
   3. Semester 2 Execution Handoff (`WP-6` → `WP-7` → `WP-8` → `WP-9`).
 - **Required Table Spec — Table 5.4 (`Immediate Action Plan & Risk Mitigation Checklist`):**
   - *Columns:* `Priority | Action Item | Dependency | Target Date | Risk / Fallback`.
