@@ -167,17 +167,17 @@ APPENDIX C: Provenance Manifest Directory & Checksums ..........................
 - **Figure 5.2:** Latency-Throughput Roofline and PCIe Bus Saturation under Scaling Batch Sizes (`WP-2`).
 - **Figure 5.3:** WP-3 Pareto Frontier: Peak Allocated VRAM vs. Macro LongMemEval Pass Rate at 32K Context.
 - **Figure 5.4:** 32K Decode Latency (TPOT Mean) Overview across All 11 Candidate Techniques.
-- **Figure 5.5:** StreamingLLM Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.6:** H2O Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.7:** EpiCache Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.8:** CacheGen Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.9:** TurboQuant Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.10:** QServe KV4 Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.11:** HeadQ Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.12:** InfiniGen Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.13:** ShadowKV Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.14:** FlexGen-KV Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
-- **Figure 5.15:** ArkVale Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics.
+- **Figure 5.5a / 5.5b:** StreamingLLM Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.6a / 5.6b:** H2O Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.7a / 5.7b:** EpiCache Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.8a / 5.8b:** CacheGen Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.9a / 5.9b:** TurboQuant Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.10a / 5.10b:** QServe KV4 Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.11a / 5.11b:** HeadQ Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.12a / 5.12b:** InfiniGen Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.13a / 5.13b:** ShadowKV Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.14a / 5.14b:** FlexGen-KV Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
+- **Figure 5.15a / 5.15b:** ArkVale Hardware Scaling & Logit Fidelity (`2×2`) / LongMemEval Capability Diagnostics.
 
 ---
 
@@ -945,64 +945,86 @@ The empirical synthesis in Table 5.2 demonstrates a fundamental **3-Axis Trade-O
 
 #### 5.2.4.1 Structural Eviction
 
-1. **StreamingLLM (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 8,711.7 MiB (Net KV+Aux: 973 MiB) | Host RSS Δ: 1.30 GiB | TPOT: 20.95 ms/tok (47.73 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 44.0% (66/150, 37 reg) | NIAH (2K/4K): 100% / 40% | KL: 12.9800 | Top-1: 0.1318`
-   - **Interpretation:** StreamingLLM bounds active GPU memory by retaining only $4$ initial attention sinks and a rolling $2,048$-token local window, delivering the fastest decode latency ($20.95\text{ ms/tok}$) and near-minimal VRAM ($8,711.7\text{ MiB}$) across all candidates. However, because mid-context tokens are permanently evicted FIFO once the window fills, factual recall collapses whenever relevant evidence falls outside the recent window—dropping 4K NIAH to $40\%$ and `cross_session_reasoning` to $3.3\%$ ($12$ regressions).
-   - ![Figure 5.5: StreamingLLM Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/streamingllm/composite_summary.png)
+1. **StreamingLLM (`STRUCTURAL`):**
+   StreamingLLM bounds active GPU memory to $8,711.7\text{ MiB}$ peak VRAM ($973\text{ MiB}$ net KV+Aux, $1.30\text{ GiB}$ Host RSS $\Delta$) with negligible PCIe traffic ($0.01\text{ MB/tok}$) by retaining only $4$ initial attention sinks and a rolling $2,048$-token local window, delivering the fastest decode latency across all evaluated candidates at $20.95\text{ ms/tok}$ ($47.73\text{ tok/s}$). However, because mid-context tokens are permanently evicted FIFO once the window fills, logit fidelity degrades sharply ($\text{KL}=12.9800$, Top-1 agreement $=0.1318$) and factual recall collapses whenever relevant evidence falls outside the recent window—dropping 4K NIAH from $100\%$ (2K) to $40\%$ and LongMemEval accuracy to $44.0\%$ ($66/150$, $37$ regressions, with `cross_session_reasoning` at $3.3\%$).
 
-2. **H2O (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 9,441.1 MiB (Net KV+Aux: 1,702 MiB) | Host RSS Δ: 1.53 GiB | TPOT: 24.26 ms/tok (41.22 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 54.7% (82/150, 19 reg) | NIAH (2K/4K): 100% / 20% | KL: 8.3997 | Top-1: 0.4250`
-   - **Interpretation:** H2O retains $1,024$ cumulative-attention heavy hitters alongside $1,024$ recent tokens, preserving $90.0\%$ `fact_recall` and raising LongMemEval to $54.7\%$ while maintaining near-baseline decode speed ($24.26\text{ ms/tok}$). Nevertheless, irreversible eviction of low-cumulative-score tokens causes severe middle-context amnesia on synthetic retrieval ($20\%$ 4K NIAH) and multi-hop `cross_session_reasoning` ($16.7\%$, $10$ regressions).
-   - ![Figure 5.6: H2O Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/h2o/composite_summary.png)
+   ![Figure 5.5a: StreamingLLM Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/streamingllm/hw_kl_2x2.png)
 
-3. **EpiCache (`STRUCTURAL` + `SPATIAL`)**
-   - **Metrics:** `Peak VRAM: 8,567.4 MiB (Net KV+Aux: 829 MiB) | Host RSS Δ: 10.21 GiB | TPOT: 269.33 ms/tok (3.71 tok/s) | PCIe: 77.91 MB/tok | LongMemEval: 28.7% (43/150, 58 reg) | NIAH (2K/4K): 20% / 10% | KL: 14.2542 | Top-1: 0.0488`
-   - **Interpretation:** EpiCache achieves the lowest peak VRAM ($8,567.4\text{ MiB}$) by banking conversation episodes in CPU DRAM and loading a single routed episode per turn. However, aggressive single-episode routing starves cross-turn attention, yielding $28.7\%$ LongMemEval ($58$ regressions, $0.0\%$ `relative_timeframe`) and $20\% / 10\%$ NIAH—motivating composable Top-$k$ ($k=2$) 4-bit episode loading in WP-4 `EpiCache-3Axis`.
-   - ![Figure 5.7: EpiCache Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/epicache/composite_summary.png)
+   ![Figure 5.5b: StreamingLLM LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/streamingllm/longmem_diagnostics.png)
+
+2. **H2O (`STRUCTURAL`):**
+   H2O retains $1,024$ cumulative-attention heavy hitters alongside $1,024$ recent tokens, keeping $32\text{K}$ peak VRAM at $9,441.1\text{ MiB}$ ($1,702\text{ MiB}$ net KV+Aux, $1.53\text{ GiB}$ Host RSS $\Delta$, $0.01\text{ MB/tok}$ PCIe) while maintaining faster-than-baseline decode speed at $24.26\text{ ms/tok}$ ($41.22\text{ tok/s}$). Preserving high-attention tokens raises LongMemEval accuracy to $54.7\%$ ($82/150$, $19$ regressions, $\text{KL}=8.3997$, Top-1 $=0.4250$) and sustains $90.0\%$ `fact_recall`; nevertheless, irreversible eviction of low-cumulative-score tokens causes severe middle-context amnesia on synthetic retrieval ($100\%$ 2K vs. $20\%$ 4K NIAH) and multi-hop `cross_session_reasoning` ($16.7\%$, $10$ regressions).
+
+   ![Figure 5.6a: H2O Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/h2o/hw_kl_2x2.png)
+
+   ![Figure 5.6b: H2O LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/h2o/longmem_diagnostics.png)
+
+3. **EpiCache (`STRUCTURAL` + `SPATIAL`):**
+   EpiCache achieves the lowest peak VRAM across all 12 evaluated configurations at $8,567.4\text{ MiB}$ ($829\text{ MiB}$ net KV+Aux) by banking conversation episodes in CPU DRAM ($10.21\text{ GiB}$ Host RSS $\Delta$) and loading a single routed episode per turn ($77.91\text{ MB/tok}$ PCIe, $269.33\text{ ms/tok}$ TPOT, $3.71\text{ tok/s}$). However, aggressive single-episode routing starves cross-turn attention ($\text{KL}=14.2542$, Top-1 $=0.0488$), yielding $28.7\%$ LongMemEval accuracy ($43/150$, $58$ regressions, $0.0\%$ `relative_timeframe`, $6.7\%$ `cross_session_reasoning`) and $20\% / 10\%$ NIAH—motivating composable Top-$k$ ($k=2$) 4-bit episode loading in WP-4 `EpiCache-3Axis`.
+
+   ![Figure 5.7a: EpiCache Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/epicache/hw_kl_2x2.png)
+
+   ![Figure 5.7b: EpiCache LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/epicache/longmem_diagnostics.png)
 
 #### 5.2.4.2 Structural Quantization
 
-4. **CacheGen (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 10,777.7 MiB (Net KV+Aux: 3,039 MiB) | Host RSS Δ: 2.29 GiB | TPOT: 80.20 ms/tok (12.47 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 64.0% (96/150, 10 reg) | NIAH (2K/4K): 100% / 100% | KL: 8.2132 | Top-1: 0.4338`
-   - **Interpretation:** CacheGen applies context-aware adaptive mixed-precision quantization ($6.39\text{ b/scalar}$) to keep the full $32\text{K}$ context resident in VRAM ($10,777.7\text{ MiB}$) with minimal host memory overhead ($2.29\text{ GiB}$). It achieves the highest LongMemEval accuracy among all 32K-resident methods ($64.0\%$, $10$ regressions, $76.7\%$ `information_update`) and $100\% / 100\%$ NIAH, though PyTorch-eager dequantization increases TPOT to $80.20\text{ ms/tok}$.
-   - ![Figure 5.8: CacheGen Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/cachegen/composite_summary.png)
+4. **CacheGen (`STRUCTURAL`):**
+   CacheGen applies context-aware adaptive mixed-precision quantization ($6.39\text{ b/scalar}$) to keep the full $32\text{K}$ context resident in VRAM ($10,777.7\text{ MiB}$ peak, $3,039\text{ MiB}$ net KV+Aux) with minimal host memory overhead ($2.29\text{ GiB}$ Host RSS $\Delta$, $0.01\text{ MB/tok}$ PCIe). By preserving all token positions in compressed form, it achieves the highest LongMemEval accuracy among all 32K-resident methods at $64.0\%$ ($96/150$, $10$ regressions, $76.7\%$ `information_update`, $\text{KL}=8.2132$, Top-1 $=0.4338$) alongside $100\% / 100\%$ NIAH, though PyTorch-eager dequantization increases decode latency to $80.20\text{ ms/tok}$ ($12.47\text{ tok/s}$).
 
-5. **TurboQuant (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 10,247.2 MiB (Net KV+Aux: 2,508 MiB) | Host RSS Δ: 2.68 GiB | TPOT: 228.57 ms/tok (4.38 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 54.0% (81/150, 20 reg) | NIAH (2K/4K): 100% / 100% | KL: 11.2887 | Top-1: 0.2289`
-   - **Interpretation:** TurboQuant combines PolarQuant and QJL inner-product residual correction ($4.38\text{ b/scalar}$) to fit $32\text{K}$ context within $10,247.2\text{ MiB}$ VRAM and preserve $100\% / 100\%$ NIAH. While it avoids eviction-induced amnesia, un-fused PyTorch reconstruction inflates TPOT to $228.57\text{ ms/tok}$ and quantization noise degrades `cross_session_reasoning` to $20.0\%$ ($8$ regressions).
-   - ![Figure 5.9: TurboQuant Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/turboquant/composite_summary.png)
+   ![Figure 5.8a: CacheGen Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/cachegen/hw_kl_2x2.png)
 
-6. **QServe KV4 (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 10,185.0 MiB (Net KV+Aux: 2,446 MiB) | Host RSS Δ: 1.98 GiB | TPOT: 67.32 ms/tok (14.85 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 48.7% (73/150, 29 reg) | NIAH (2K/4K): 100% / 100% | KL: 10.6804 | Top-1: 0.2705`
-   - **Interpretation:** QServe KV4 applies per-channel INT4 Key and per-token INT4 Value quantization ($4.50\text{ b/scalar}$), bounding $32\text{K}$ VRAM to $10,185.0\text{ MiB}$ with moderate eager decode latency ($67.32\text{ ms/tok}$) and $100\% / 100\%$ NIAH. However, symmetric INT4 without outlier-aware rotation introduces logit drift (`kl=10.6804`), reducing LongMemEval to $48.7\%$ ($29$ regressions).
-   - ![Figure 5.10: QServe KV4 Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/qserve_kv4/composite_summary.png)
+   ![Figure 5.8b: CacheGen LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/cachegen/longmem_diagnostics.png)
 
-7. **HeadQ (`STRUCTURAL`)**
-   - **Metrics:** `Peak VRAM: 10,151.5 MiB (Net KV+Aux: 2,413 MiB) | Host RSS Δ: 3.38 GiB | TPOT: 172.84 ms/tok (5.79 tok/s) | PCIe: 0.01 MB/tok | LongMemEval: 42.7% (64/150, 39 reg) | NIAH (2K/4K): 100% / 100% | KL: 12.7675 | Top-1: 0.1340`
-   - **Interpretation:** HeadQ assigns asymmetric 2-bit/4-bit precision across attention heads ($3.25\text{ b/scalar}$), keeping $32\text{K}$ VRAM at $10,151.5\text{ MiB}$ and $100\% / 100\%$ NIAH. However, aggressive 2-bit Key quantization severely distorts attention score rankings (`top1=0.1340`, `kl=12.7675`), dropping LongMemEval to $42.7\%$ ($39$ regressions) and collapsing `cross_session_reasoning` to $0.0\%$.
-   - ![Figure 5.11: HeadQ Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/headq/composite_summary.png)
+5. **TurboQuant (`STRUCTURAL`):**
+   TurboQuant combines PolarQuant and QJL inner-product residual correction ($4.38\text{ b/scalar}$) to fit $32\text{K}$ context within $10,247.2\text{ MiB}$ peak VRAM ($2,508\text{ MiB}$ net KV+Aux, $2.68\text{ GiB}$ Host RSS $\Delta$, $0.01\text{ MB/tok}$ PCIe) while preserving $100\% / 100\%$ NIAH retrieval. Although avoiding eviction prevents total needle loss, un-fused PyTorch reconstruction inflates decode latency to $228.57\text{ ms/tok}$ ($4.38\text{ tok/s}$) and quantization noise ($\text{KL}=11.2887$, Top-1 $=0.2289$) limits LongMemEval accuracy to $54.0\%$ ($81/150$, $20$ regressions, $20.0\%$ `cross_session_reasoning`).
+
+   ![Figure 5.9a: TurboQuant Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/turboquant/hw_kl_2x2.png)
+
+   ![Figure 5.9b: TurboQuant LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/turboquant/longmem_diagnostics.png)
+
+6. **QServe KV4 (`STRUCTURAL`):**
+   QServe KV4 applies per-channel INT4 Key and per-token INT4 Value quantization ($4.50\text{ b/scalar}$), bounding $32\text{K}$ peak VRAM to $10,185.0\text{ MiB}$ ($2,446\text{ MiB}$ net KV+Aux, $1.98\text{ GiB}$ Host RSS $\Delta$, $0.01\text{ MB/tok}$ PCIe) with moderate eager decode latency ($67.32\text{ ms/tok}$, $14.85\text{ tok/s}$) and $100\% / 100\%$ NIAH. However, symmetric INT4 without outlier-aware rotation introduces noticeable logit drift ($\text{KL}=10.6804$, Top-1 $=0.2705$), reducing LongMemEval accuracy to $48.7\%$ ($73/150$, $29$ regressions).
+
+   ![Figure 5.10a: QServe KV4 Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/qserve_kv4/hw_kl_2x2.png)
+
+   ![Figure 5.10b: QServe KV4 LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/qserve_kv4/longmem_diagnostics.png)
+
+7. **HeadQ (`STRUCTURAL`):**
+   HeadQ assigns asymmetric 2-bit/4-bit precision across attention heads ($3.25\text{ b/scalar}$), keeping $32\text{K}$ peak VRAM at $10,151.5\text{ MiB}$ ($2,413\text{ MiB}$ net KV+Aux, $3.38\text{ GiB}$ Host RSS $\Delta$, $0.01\text{ MB/tok}$ PCIe, $172.84\text{ ms/tok}$ TPOT, $5.79\text{ tok/s}$) and preserving $100\% / 100\%$ NIAH. However, aggressive 2-bit Key quantization severely distorts attention score rankings ($\text{KL}=12.7675$, Top-1 $=0.1340$), dropping LongMemEval accuracy to $42.7\%$ ($64/150$, $39$ regressions) and collapsing `cross_session_reasoning` to $0.0\%$.
+
+   ![Figure 5.11a: HeadQ Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/headq/hw_kl_2x2.png)
+
+   ![Figure 5.11b: HeadQ LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/headq/longmem_diagnostics.png)
 
 #### 5.2.4.3 Spatial & Temporal Offloading
 
-8. **InfiniGen (`SPATIAL` + `TEMPORAL`, capped at 16K)**
-   - **Metrics:** `Peak VRAM: 11,724.9 MiB (Net KV+Aux: 3,986 MiB) | Host RSS Δ: 8.22 GiB | TPOT: 375.48 ms/tok (2.66 tok/s) | PCIe: 585.99 MB/tok | LongMemEval: 67.3% (101/150, 4 reg) | NIAH (2K/4K): 100% / 100% | KL: 6.3559 | Top-1: 0.5596`
-   - **Interpretation:** InfiniGen uses skewed-SVD speculative prefetching to recall only high-importance KV columns from CPU DRAM, achieving the highest overall LongMemEval accuracy across all 12 entries ($67.3\%$, only $4$ regressions, $46.7\%$ CSR) and $100\% / 100\%$ NIAH. Its primary bottlenecks are uncompressed BF16 CPU storage ($8.22\text{ GiB}$ Host RSS $\Delta$ at 16K, hitting host `-9 SIGKILL` at 32K) and heavy PCIe traffic ($585.99\text{ MB/tok}$), directly motivating 4-bit CPU compression in WP-4 `SpecCache-Q4`.
-   - ![Figure 5.12: InfiniGen Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/infinigen/composite_summary.png)
+8. **InfiniGen (`SPATIAL` + `TEMPORAL`, capped at 16K):**
+   InfiniGen uses skewed-SVD speculative prefetching to recall only high-importance KV columns from CPU DRAM, achieving the highest overall LongMemEval accuracy across all 12 evaluated entries at $67.3\%$ ($101/150$, only $4$ regressions, $46.7\%$ `cross_session_reasoning`, $\text{KL}=6.3559$, Top-1 $=0.5596$) alongside $100\% / 100\%$ NIAH. Its primary bottlenecks are uncompressed BF16 CPU storage ($11,724.9\text{ MiB}$ peak VRAM, $3,986\text{ MiB}$ net KV+Aux, and $8.22\text{ GiB}$ Host RSS $\Delta$ at 16K, hitting host `-9 SIGKILL` at 32K) and heavy PCIe traffic ($585.99\text{ MB/tok}$, $375.48\text{ ms/tok}$ TPOT, $2.66\text{ tok/s}$), directly motivating 4-bit CPU compression in WP-4 `SpecCache-Q4`.
 
-9. **ShadowKV (`SPATIAL` + `STRUCTURAL` + `TEMPORAL`)**
-   - **Metrics:** `Peak VRAM: 13,224.9 MiB (Net KV+Aux: 5,486 MiB) | Host RSS Δ: 6.49 GiB | TPOT: 145.24 ms/tok (6.89 tok/s) | PCIe: 197.00 MB/tok | LongMemEval: 63.3% (95/150, 7 reg) | NIAH (2K/4K): 100% / 100% | KL: 5.8674 | Top-1: 0.5924`
-   - **Interpretation:** ShadowKV stores low-rank pre-RoPE SVD Keys on GPU and offloads sparse Value landmarks to CPU DRAM, achieving the lowest KL divergence ($5.8674$), highest Top-1 agreement ($0.5924$), and fewest regressions among 32K-capable methods ($7$ regressions, $63.3\%$ LongMemEval). Full prefill cache materialization keeps peak VRAM at $13,224.9\text{ MiB}$, which WP-4 `ShadowKV-Q4` addresses via 4-bit CPU Value quantization and bounded LRU caching.
-   - ![Figure 5.13: ShadowKV Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/shadowkv/composite_summary.png)
+   ![Figure 5.12a: InfiniGen Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/infinigen/hw_kl_2x2.png)
 
-10. **FlexGen-KV (`SPATIAL` + `STRUCTURAL`)**
-    - **Metrics:** `Peak VRAM: 8,609.0 MiB (Net KV+Aux: 870 MiB) | Host RSS Δ: 3.59 GiB | TPOT: 7,111.32 ms/tok (0.14 tok/s) | PCIe: 611.47 MB/tok | LongMemEval: 61.3% (92/150, 15 reg) | NIAH (2K/4K): 100% / 100% | KL: 10.0923 | Top-1: 0.3088`
-    - **Interpretation:** FlexGen-KV streams 4-bit compressed CPU KV blocks layer-by-layer, achieving the second-lowest peak VRAM ($8,609.0\text{ MiB}$) and strong LongMemEval accuracy ($61.3\%$, $100\% / 100\%$ NIAH). However, uncached per-step CPU$\rightarrow$GPU streaming saturates PCIe ($611.47\text{ MB/tok}$) and explodes decode latency to $7,111.32\text{ ms/tok}$, rendering naive layer-by-layer streaming unusable for interactive serving.
-    - ![Figure 5.14: FlexGen-KV Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/flexgen_kv/composite_summary.png)
+   ![Figure 5.12b: InfiniGen LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/infinigen/longmem_diagnostics.png)
 
-11. **ArkVale (`SPATIAL`, capped at 16K)**
-    - **Metrics:** `Peak VRAM: 10,761.0 MiB (Net KV+Aux: 3,022 MiB) | Host RSS Δ: 15.37 GiB | TPOT: 524.22 ms/tok (1.91 tok/s) | PCIe: 124.59 MB/tok | LongMemEval: 45.3% (68/150, 34 reg) | NIAH (2K/4K): 100% / 100% | KL: 6.6275 | Top-1: 0.3549`
-    - **Interpretation:** ArkVale recalls 16-token KV pages from CPU DRAM using GPU-resident Axis-Aligned Bounding Box (AABB) digests, preserving $100\% / 100\%$ NIAH and $45.3\%$ LongMemEval. Because offloaded CPU pages remain in uncompressed BF16, Host RSS $\Delta$ reaches $15.37\text{ GiB}$ at 16K and triggers host `-9 SIGKILL` at 32K—directly motivating 4-bit CPU page compression and pinned hot windows in WP-4 `TriCache`.
-    - ![Figure 5.15: ArkVale Composite Telemetry, KL Fidelity, and LongMemEval Diagnostics](../../analysis/figures/wp3/arkvale/composite_summary.png)
+9. **ShadowKV (`SPATIAL` + `STRUCTURAL` + `TEMPORAL`):**
+   ShadowKV stores low-rank pre-RoPE SVD Keys on GPU and offloads sparse Value landmarks to CPU DRAM ($6.49\text{ GiB}$ Host RSS $\Delta$, $197.00\text{ MB/tok}$ PCIe, $145.24\text{ ms/tok}$ TPOT, $6.89\text{ tok/s}$), achieving the lowest KL divergence ($5.8674$), highest Top-1 agreement ($0.5924$), $100\% / 100\%$ NIAH, and fewest regressions among 32K-capable methods ($7$ regressions, $63.3\%$ LongMemEval, $95/150$). Full prefill cache materialization keeps peak VRAM at $13,224.9\text{ MiB}$ ($5,486\text{ MiB}$ net KV+Aux), which WP-4 `ShadowKV-Q4` addresses via 4-bit CPU Value quantization and bounded LRU caching.
+
+   ![Figure 5.13a: ShadowKV Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/shadowkv/hw_kl_2x2.png)
+
+   ![Figure 5.13b: ShadowKV LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/shadowkv/longmem_diagnostics.png)
+
+10. **FlexGen-KV (`SPATIAL` + `STRUCTURAL`):**
+    FlexGen-KV streams 4-bit compressed CPU KV blocks layer-by-layer ($3.59\text{ GiB}$ Host RSS $\Delta$), achieving the second-lowest peak VRAM ($8,609.0\text{ MiB}$, $870\text{ MiB}$ net KV+Aux) alongside $100\% / 100\%$ NIAH and strong LongMemEval accuracy ($61.3\%$, $92/150$, $15$ regressions, $\text{KL}=10.0923$, Top-1 $=0.3088$). However, uncached per-step CPU$\rightarrow$GPU streaming saturates PCIe ($611.47\text{ MB/tok}$) and explodes decode latency to $7,111.32\text{ ms/tok}$ ($0.14\text{ tok/s}$), rendering naive layer-by-layer streaming unusable for interactive serving.
+
+    ![Figure 5.14a: FlexGen-KV Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/flexgen_kv/hw_kl_2x2.png)
+
+    ![Figure 5.14b: FlexGen-KV LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/flexgen_kv/longmem_diagnostics.png)
+
+11. **ArkVale (`SPATIAL`, capped at 16K):**
+    ArkVale recalls 16-token KV pages from CPU DRAM using GPU-resident Axis-Aligned Bounding Box (AABB) digests ($10,761.0\text{ MiB}$ peak VRAM, $3,022\text{ MiB}$ net KV+Aux, $124.59\text{ MB/tok}$ PCIe, $524.22\text{ ms/tok}$ TPOT, $1.91\text{ tok/s}$), preserving $100\% / 100\%$ NIAH and $45.3\%$ LongMemEval ($68/150$, $34$ regressions, $\text{KL}=6.6275$, Top-1 $=0.3549$). Because offloaded CPU pages remain in uncompressed BF16, Host RSS $\Delta$ reaches $15.37\text{ GiB}$ at 16K and triggers host `-9 SIGKILL` at 32K—directly motivating 4-bit CPU page compression and pinned hot windows in WP-4 `TriCache`.
+
+    ![Figure 5.15a: ArkVale Hardware Scaling and Logit Fidelity (2×2)](../../analysis/figures/wp3/arkvale/hw_kl_2x2.png)
+
+    ![Figure 5.15b: ArkVale LongMemEval 150-Question Capability Diagnostics](../../analysis/figures/wp3/arkvale/longmem_diagnostics.png)
 
 ---
 
