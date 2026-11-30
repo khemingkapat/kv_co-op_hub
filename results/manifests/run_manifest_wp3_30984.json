@@ -1,12 +1,12 @@
 {
   "manifest_version": "1.0",
-  "generated_at_utc": "2026-11-29T20:51:07.228002+00:00",
+  "generated_at_utc": "2026-11-30T01:43:24.171789+00:00",
   "work_package": "WP-3",
-  "slurm_job_id": "30984",
+  "slurm_job_id": "30984 (all 9) + 31056 (standalone epicache_only)",
   "source_repository": {
     "repo": "khemingkapat/kv_bench",
     "branch": "fix/wp3-paper-fidelity-all9",
-    "commit_sha": "5699d3c258144804deb06e017e2d3acb61c4a0c1"
+    "commit_sha": "bfa3d4b3ef1a14698763de30eb46b589e464d09e"
   },
   "execution_environment": {
     "node": "gpu01",
@@ -19,7 +19,7 @@
   "notes": {
     "arkvale": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 16K; 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
     "infinigen": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 8K; 16K/32K HW sweeps hit host DRAM paging limit (-9 SIGKILL).",
-    "epicache": "Completed all HW sweeps (up to 32K) and LongMemEval (150q); Job 30984 hit 8h Slurm wall-clock limit during opt-in NIAH sweep.",
+    "epicache": "Completed all HW sweeps (512-32768), LongMemEval (150q), and NIAH (2K/4K) cleanly in standalone Job 31056 on gpu06 (0:0, 35m09s).",
     "unchanged_from_pr59_60": [
       "baseline",
       "streamingllm",
@@ -220,28 +220,28 @@
       "bytes": 95848
     },
     "results/runs/wp3/epicache_hardware_pytorch_16gb.json": {
-      "sha256": "ac8c781e3cc3388c82e77c7c5cecc9b4735d3c9a7e2e6e0de70587661e28eb79",
-      "bytes": 10205
+      "sha256": "44f1acc185f71de51d1aaf22ec601421915b70268bac1b098c83703a208e6f1f",
+      "bytes": 10208
     },
     "results/runs/wp3/epicache_longmem_pytorch_16gb.json": {
-      "sha256": "df9e7cffa98c32befc929d7eae8d4fb787a6d4203babad5282885230f57c16e8",
-      "bytes": 284671
+      "sha256": "9f663dc8813d2626d158695b0c5c16c7b550d0661f0d5115cd4104fbddc0641e",
+      "bytes": 292006
     },
     "results/runs/wp3/epicache_niah_pytorch_16gb.json": {
-      "sha256": "215cf0d302b58939ccb50dfddfc63ea586a13893c78ab85539f49f99df7aac94",
-      "bytes": 7286
+      "sha256": "b405112388eccb573edaf9ececa07168a695490e11e89928026689ee6e713ef7",
+      "bytes": 7614
     },
     "results/runs/wp3/verify_epicache_pytorch_16gb.json": {
-      "sha256": "cf5ef25408f8fcae7aaa5f6d8904852028cc4f45aae1adfe4a523db6975723b9",
-      "bytes": 1422
+      "sha256": "a76263ef8332fbe68d61f6c2ffaa919252ff0a63404a0094e9b3ee80db1caaa1",
+      "bytes": 1420
     },
     "results/grades/epicache_grades.json": {
-      "sha256": "3d2e2b766880c091291f80b71ff0d79e86d0fb84aee9d939177e76335796866b",
-      "bytes": 20993
+      "sha256": "92e1fc5e891930e1d4ffae3f3283496a05acb10d577ce9745a4f104ccc4ae436",
+      "bytes": 20869
     },
     "results/grades/epicache_judged.json": {
-      "sha256": "80a42ce15a81086ea9159679b30c67973e4a927bc359446e766e204f5c6b6eba",
-      "bytes": 96238
+      "sha256": "e3a26cb997a7d9a272e5f0a750d0fd1fdb6a70abd6e897e6601b1d7ea0970eb1",
+      "bytes": 96126
     }
   }
 }

@@ -1,7 +1,7 @@
 # WP-3 Technical Analysis: EpiCache (Episodic KV Cache Management)
 
-> [!WARNING]
-> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** This profile reflects the pre-fidelity `PR #59`/`#60` snapshot (or earlier `flexgen_kv` baseline) and is queued for re-validation under `JOB_ID=30984` before final Semester 1 locking.
+> [!NOTE]
+> **Pinned Paper-Fidelity Data Available (`kv_bench@bfa3d4b3`, Jobs `30984` & `31056`):** The consolidated post-fix telemetry and `semantic-grade-v2` LongMemEval results are archived in `results/manifests/run_manifest_wp3_30984.json`, `results/runs/wp3/`, `results/grades/`, and `deliverables/s1_progress_report/SEMESTER_1_PROGRESS_REPORT_DRAFT.md` (§5.2.4).
 
 **Authoritative Axis (`docs/METRICS_AND_AXES.md`):** `STRUCTURAL` *(PR #59 corrected telemetry to report `episodic_routing_active: false`; the PyTorch `EpiCacheCache` executes block-wise `STRUCTURAL` eviction with `4` sinks + `512` recent window inside a `1,024`-token budget, with zero host-RAM episode clustering/routing.)*  
 **`kv_bench` Pinned Commit:** `5fc1cea4ba64ac86a2da49edd8210a46753834fe` *(PR #59: pin 4 sinks + 512 recent window, GPU `int32` positions, honest telemetry)*  
