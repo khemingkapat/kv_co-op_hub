@@ -6,9 +6,6 @@
 > **Target Runtime & Model:** **vLLM** PagedAttention (`block_size = 16`, native vLLM baseline) on `Qwen/Qwen3-4B-Instruct-2507` ($L=36,\; H_Q=32,\; H_{KV}=8,\; D=128$, BF16 unmodified weights) under `16.0 GiB` RTX 4090 Slurm cap, with explicit scaling to `8.0 GiB` RTX 4060 / `16 GiB` Host RAM.  
 > *(Note: PyTorch SDPA was used in WP-3 solely as a scientific control harness to replicate paper mechanisms not exposed in vLLM; WP-4/WP-6 implementation targets vLLM directly.)*
 
-> [!WARNING]
-> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** Quantitative WP-3 baselines cited here (`ShadowKV` `1,427.8 MB/tok` PCIe, `EpiCache` `37.33%` single-window ceiling, `HeadQ` collapse) reflect the pre-fidelity `PR #59`/`#60` snapshot and will be re-anchored once `JOB_ID=30984` completes.
-
 ---
 
 ## Executive Summary: Why Two Opposite Poles?
@@ -18,7 +15,7 @@ Rather than committing early to a single untested architecture before running WP
 1. **Method 1 — `EpiCache-3Axis` *(Latency-First Pole, Turn-Level Co-Design)*:**
    - **Core Bet:** Move all CPU↔GPU PCIe transfers to the **user-turn boundary** (once per query, overlapped with prompt prefill) by routing composable semantic episodes onto vLLM's 16-token blocks—achieving **`0 MB/tok` PCIe during autoregressive decode** and near-native vLLM TPOT.
 2. **Method 2 — `ShadowKV-Q4` *(Quality-First Pole, Block-Level Co-Design)*:**
-   - **Core Bet:** Keep **100% of 32K context searchable at every decode step** via cross-head pre-RoPE SVD Keys on GPU + a **4-bit quantized CPU Value bank** aligned to vLLM's 16-token blocks—preserving ShadowKV's `#1` LongMemEval accuracy (`100/150 = 66.67%`, `1,806 MiB` net KV+aux VRAM) while slashing its `11.17 GiB` Host RSS & `1,427.8 MB/tok` PCIe traffic by `3.56×` and cutting `15.22 s` SVD prefill TTFT.
+   - **Core Bet:** Keep **100% of 32K context searchable at every decode step** via cross-head pre-RoPE SVD Keys on GPU + a **4-bit quantized CPU Value bank** aligned to vLLM's 16-token blocks—preserving ShadowKV's LongMemEval accuracy (`95/150 = 63.3%`, `7` regressions) while slashing its `6.49 GiB` (`6,645.5 MiB`) Host RSS & `197.0 MB/tok` PCIe traffic by `3.56×` and cutting its `145.24 ms` TPOT.
 
 Both methods are **flexible hypotheses**: every precision level, budget split, and routing threshold is exposed as a tunable knob to be validated or falsified against explicit quantitative gates.
 
@@ -58,7 +55,7 @@ flowchart TD
 
 ### 1.2 What We Extend Beyond the Original EpiCache Paper (ICML '26)
 
-In WP-3 (`PR #59`), fixing `evict_block_prefill` (pinning `4` sinks + `512` recent tokens) and removing `.tolist()` D2H syncs cured the `5.33%` gibberish collapse—confirming fast hot-tier execution (`829 MiB` net KV+aux, `2.68 s` TTFT, `26.57 ms` TPOT, `0.008 MB/tok`) while isolating the intrinsic `37.33%` (`56/150`) ceiling of a single `1,024`-token window without `route_query_to_episode`. Beyond adding multi-episode routing, **`EpiCache-3Axis`** addresses **4 consumer-GPU blind spots of the original paper** ([`docs/literature_survey/techniques/epicache.md`](docs/literature_survey/techniques/epicache.md)):
+In WP-3, `EpiCache` achieved the lowest GPU memory footprint (`8,567.4 MiB` peak VRAM, `829 MiB` net KV+aux, `4.02 s` TTFT), but suffered `269.33 ms` TPOT (`77.91 MB/tok` PCIe) and a `28.7%` (`43/150`, `58` regressions) LongMemEval ceiling due to single-window eviction without multi-episode routing. Beyond adding multi-episode routing, **`EpiCache-3Axis`** addresses **4 consumer-GPU blind spots of the original paper** ([`docs/literature_survey/techniques/epicache.md`](docs/literature_survey/techniques/epicache.md)):
 
 | Original EpiCache Paper (ICML '26, A100) | Our 3-Axis Extension (`EpiCache-3Axis`) | Axis & Consumer-GPU Impact |
 |---|---|---|
@@ -122,11 +119,11 @@ flowchart TD
 
 ### 2.2 What We Extend Beyond the Original ShadowKV Paper (A100 Server)
 
-In WP-3 (`PR #59`), fixing cross-head `r=160` SVD, dynamic `rope_theta = 1,000,000`, pinned CPU prefill, and the bounded LRU cache slashed 32K Peak Alloc by **`-4,688 MiB`** (`14,233 -> 9,544.9 MiB`, `1,806 MiB` net KV+aux) and tied for **#1 LongMemEval accuracy (`100/150 = 66.67%`, only `3` regressions, `0` on `3/5` tasks)**. However, honest bounded-LRU offloading exposed the true uncompressed BF16 cost: **`11,171.9 MiB` Host RSS**, **`1,427.8 MB/tok` PCIe**, **`150.03 ms` TPOT**, and **`15.22 s` SVD TTFT**. **`ShadowKV-Q4`** directly addresses these **4 consumer-GPU & vLLM blind spots** ([`docs/literature_survey/techniques/shadowkv.md`](docs/literature_survey/techniques/shadowkv.md)):
+In WP-3, `ShadowKV` achieved **`95/150 = 63.3%`** LongMemEval accuracy (`7` regressions), but its uncompressed BF16 offloading exposed **`13,224.9 MiB` Peak VRAM** (`5,486 MiB` net KV+aux), **`6,645.5 MiB` (`6.49 GiB`) Host RSS**, **`197.0 MB/tok` PCIe**, **`145.24 ms` TPOT**, and **`7.32 s` TTFT**. **`ShadowKV-Q4`** directly addresses these **4 consumer-GPU & vLLM blind spots** ([`docs/literature_survey/techniques/shadowkv.md`](docs/literature_survey/techniques/shadowkv.md)):
 
 | Original ShadowKV Paper (A100 Server) | Our 3-Axis Extension (`ShadowKV-Q4`) | Axis & Consumer-GPU Impact |
 |---|---|---|
-| **Uncompressed BF16 CPU Values** (`11.17 GiB` 32K Host RSS, `1,427.8 MB/tok` PCIe in WP-3; assumes A100 PCIe Gen4 x16) | **4-Bit Group-Quantized (`g=32`) CPU Value Bank** *(with FP8/BF16 fallback knob)* | **`STRUCTURAL` + `SPATIAL`:** Cuts CPU Value footprint & HtoD transfer **3.56×** (`~5.3 GiB → ~1.5 GiB` raw Values, keeping 32K Host RSS `≤ 3.5 GiB` for 16 GB RAM / multi-user) and reduces decode PCIe fetch overhead on slower consumer PCIe x8. |
+| **Uncompressed BF16 CPU Values** (`6.49 GiB` 32K Host RSS, `197.0 MB/tok` PCIe in WP-3; assumes A100 PCIe Gen4 x16) | **4-Bit Group-Quantized (`g=32`) CPU Value Bank** *(with FP8/BF16 fallback knob)* | **`STRUCTURAL` + `SPATIAL`:** Cuts CPU Value footprint & HtoD transfer **3.56×** (`~5.3 GiB → ~1.5 GiB` raw Values, keeping 32K Host RSS `≤ 3.5 GiB` for 16 GB RAM / multi-user) and reduces decode PCIe fetch overhead on slower consumer PCIe x8. |
 | **`chunk_size = 8` custom non-paged buffers** (fragments vLLM `block_size = 16`) | **vLLM-Aligned 16-Token Block Mapping** *(16-tok block with 16-tok digest or paired `2×8` sub-landmarks)* | **`SPATIAL`:** Eliminates PagedAttention fragmentation so fetched blocks slot directly into vLLM's physical block table. |
 | **Tiny `32`-token local window** + mean-only landmarks (`2/3` WP-3 regressions in `cross_session_reasoning`, `1/3` in `information_update`) | **Expanded BF16 Anchor Tier** (`4` sinks + `0.3%` outliers + **`256` local window**) + **Optional AABB/Landmark Hybrid** | **`STRUCTURAL`:** Protects multi-turn recent context in BF16 and prevents a single needle token inside a 16-token block from being washed out by mean-averaging. |
 | **Exact online `torch.linalg.svd`** every prefill (adds TTFT on 4K–32K prompts) | **Fast Low-Rank Projection** *(randomized `svd_lowrank` or offline-calibrated shared basis $B$ for $O(1)$ projection)* | **`TEMPORAL`:** Reduces prefill SVD overhead while keeping `6.4×` cross-head (`r=160`) Key compression with Qwen3's real `rope_theta = 1,000,000`. |
@@ -137,7 +134,7 @@ In WP-3 (`PR #59`), fixing cross-head `r=160` SVD, dynamic `rope_theta = 1,000,0
 |---|---|---|---|
 | **`STRUCTURAL`** | Cross-Head Pre-RoPE SVD Keys (`r=160`, `1024 → 160`) + Expanded BF16 Anchors | Compresses all 32K Keys `6.4×` on GPU without quantization routing collapse; protects sinks, outliers & 256 local tokens | `ShadowKV` (`C1/C2`) |
 | **`SPATIAL`** | 4-Bit Pinned CPU Value Bank + vLLM 16-Token Block Alignment | Keeps 100% of Values offloaded in `3.56×` smaller Host RAM (`~1.5 GiB` at 32K) and aligned to vLLM blocks | `ShadowKV` (`C3`) + `QServe/FlexGen` 4-bit packing |
-| **`TEMPORAL`** | Bounded LRU GPU Block Cache + Dual-Stream Async Overlap + Fast SVD | Caps GPU working cache (`≤ 2,048` tokens, validated in PR #59) and overlaps 4-bit `V` DMA (`3.56×` smaller payload) with `A @ B + RoPE` | `ShadowKV` (`C3`) + New Co-Design |
+| **`TEMPORAL`** | Bounded LRU GPU Block Cache + Dual-Stream Async Overlap + Fast SVD | Caps GPU working cache (`≤ 2,048` tokens) and overlaps 4-bit `V` DMA (`3.56×` smaller payload) with `A @ B + RoPE` | `ShadowKV` (`C3`) + New Co-Design |
 
 ### 2.4 Flexible Knobs & Open Assumptions to Validate (`ShadowKV-Q4`)
 
@@ -172,8 +169,8 @@ When comparing **Khem's 2 Poles (`EpiCache-3Axis`, `ShadowKV-Q4`)** against **Si
 1. **Clean 3-Way Architectural Coverage (Zero Redundancy):**
    - **`EpiCache-3Axis` (Khem — Coarse / Turn-Level):** Zero decode PCIe, fastest TPOT, tests whether turn-level Top-$k$ semantic routing suffices for multi-session chat.
    - **`TriCache` (Sirawat — Mid / Page-Level AABB):** Per-token AABB page recall over 4-bit CPU K+V pages, balanced latency/recall without SVD prefill.
-   - **`ShadowKV-Q4` (Khem — Fine / Block-Level SVD + Value-Only Offload):** Keeps compressed Keys on GPU for #1 recall (`66.67%` in WP-3), offloads only 4-bit Values.
+   - **`ShadowKV-Q4` (Khem — Fine / Block-Level SVD + Value-Only Offload):** Keeps compressed Keys on GPU for high recall (`63.3%` in WP-3), offloads only 4-bit Values.
 2. **Maximum Code Reuse Across All Candidates:**
    - Regardless of which 1–2 methods advance to WP-6/WP-7, **~70% of the engineering infrastructure is shared**: (a) vLLM 16-token block pool integration, (b) `g=32` INT4 group quantizer/dequantizer, (c) pinned CPU pool + async CUDA copy stream, and (d) BF16 Sink + Recent Window hot tier.
 3. **Next Step Before Locking Any Spec:**
-   - With our WP-3 bug-fix runs (`PR #59` / `PR #60`: `ShadowKV`, `EpiCache`, `ArkVale`, `HeadQ`, `InfiniGen`, `H2O`, `CacheGen`, `TurboQuant`) now completed and synthesized in [`CONSOLIDATED_PATTERN_REPORT.md`](analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md), use WP-4 micro-benchmarks (`g=32` INT4 CPU Value accuracy, `svd_lowrank` TTFT, and `k=2` episodic routing on `cross_session_reasoning`) to lock final WP-4 hyperparameters.
+   - With our WP-3 runs synthesized in [`CONSOLIDATED_PATTERN_REPORT.md`](analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md), use WP-4 micro-benchmarks (`g=32` INT4 CPU Value accuracy, `svd_lowrank` TTFT, and `k=2` episodic routing on `cross_session_reasoning`) to lock final WP-4 hyperparameters.

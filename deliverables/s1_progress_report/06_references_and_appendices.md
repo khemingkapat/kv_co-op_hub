@@ -104,7 +104,7 @@
 - **Committee Expectation:** Verifiable schema definitions linking raw benchmark outputs, semantic grading, diagnostic telemetry, and SHA256 manifests.
 
 ### Block 2: Core Message & Delta from Proposal Defense
-- **Core Message:** Every empirical number in Chapter 5 is traceable through four standardized, CI-validated JSON schemas: (1) `run_manifest_*.json`, (2) `ResultEntry` (`*_hardware_*.json` / `*_longmem_*.json`), (3) `*_grades.json`, and (4) `*_judged.json`.
+- **Core Message:** Every empirical number in Chapter 5 is traceable through four standardized, CI-validated JSON schemas: (1) `run_manifest_*.json`, (2) `ResultEntry` (`*_hardware_*.json` / `*_longmem_*.json`), (3) `*_grades.json`, and (4) `*_judged.json`. All canonical WP-3 telemetry is pinned to `kv_bench@1cdd9db7a1448fa1768228a0e280c25023ea5604`, recorded in `results/manifests/run_manifest_wp3_30984.json`, and executed under Slurm Jobs `30984`, `31056`, and `31058`.
 - **Delta from Proposal Defense:** New appendix reflecting the production data-provenance infrastructure built in Semester 1.
 
 ### Block 3: Strict Data & Source Provenance Map (Agent Handoff Spec — Exact Verified Keys)

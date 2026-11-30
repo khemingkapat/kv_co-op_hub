@@ -5,9 +5,6 @@
 > **Context:** Response & concrete proposal following [`khemingkapat/kv_co-op_hub#21`](https://github.com/khemingkapat/kv_co-op_hub/pull/21) (`analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`)  
 > **Evaluated Target:** `Qwen/Qwen3-4B-Instruct-2507` ($L=36,\; H_Q=32,\; H_{KV}=8,\; D=128$, GQA) on RTX 4090 (`16.0 GiB` Slurm cap) with explicit extrapolation to RTX 4060 (`8.0 GiB` local tier)
 
-> [!WARNING]
-> **Pending WP-3 Paper-Fidelity Rerun (`kv_bench` `fix/wp3-paper-fidelity-all9`, `JOB_ID=30984`):** Underlying WP-3 figures from `CONSOLIDATED_PATTERN_REPORT.md` reflect the pre-fidelity `PR #59`/`#60` snapshot and are queued for re-validation under `JOB_ID=30984`.
-
 ---
 
 ## Executive Summary (สาระสำคัญสำหรับคุยกัน)
@@ -67,9 +64,9 @@ flowchart TD
 | **STRUCTURAL** | Attention Sink (4) + Local Window (512) | `StreamingLLM` (`C1`/`C2`) | รับประกันความแม่นยำของบริบทล่าสุดและเสถียรภาพของ Attention Softmax ด้วยความแม่นยำ BF16 100% | ปรับขนาด Window ให้เหมาะสม (512 โทเคน) เพื่อคืนพื้นที่ VRAM ให้กับ Paging Pool |
 | **STRUCTURAL** | SmoothAttention + 4-bit Group INT4 | `QServe KV4` (`C1`/`C2`) | บีบอัดหน้าแคชทั้งหมด (ทั้งบน GPU และ CPU) เหลือ $4.50\text{ b/scalar}$ ($g=32$) | ย้ายการคูณสเกล $\lambda_i$ ไปทำแบบ RoPE-paired offline calibration เพื่อตัด logit drift |
 | **SPATIAL** | Paged KV Management (Page Size = 16) | `ArkVale` (`C1`) | จัดการแคชเป็น Page-based slots ป้องกัน Memory Fragmentation และทำ Dynamic Allocation | ตรึง Layer 0–1 ให้อยู่บน GPU ถาวร (~256 MiB) เพื่อตัด Overhead ในการคัดลอกซ้ำ |
-| **SPATIAL** | Group-Wise Quantized CPU Host Storage | `FlexGen-KV` (`C1`) | เก็บหน้าแคชส่วน Dormant บน CPU DRAM ในรูปแบบ 4-bit แทนที่จะเป็น BF16 เต็ม | ตัด Host RSS ลงเหลือ **$< 4.5\text{ GiB}$** (จากเดิม $16.6\text{ GiB}$) และลดปริมาณข้อมูลข้าม PCIe ลง **$3.56\times$** |
+| **SPATIAL** | Group-Wise Quantized CPU Host Storage | `FlexGen-KV` (`C1`) | เก็บหน้าแคชส่วน Dormant บน CPU DRAM ในรูปแบบ 4-bit แทนที่จะเป็น BF16 เต็ม | ตัด Host RSS ลงเหลือ **$< 4.5\text{ GiB}$** (จากเดิม $15.37\text{ GiB}$ ใน `ArkVale` 16K host-RAM OOM) และลดปริมาณข้อมูลข้าม PCIe ลง **$3.56\times$** |
 | **TEMPORAL** | Vectorized AABB Digest Scoring | `ArkVale` (`C1`) | รักษาพิกัดขอบเขต AABB $[\min, \max]$ บน GPU สำหรับค้นหาความเกี่ยวข้องของหน้าแคช | **แก้บั๊กใหญ่ของ WP-3:** ใช้ `query_states` (พร้อม GQA Max-Pooling) มาคำนวณสอดคล้องกับ Attention จริง แทนการใช้ `key_states` |
-| **TEMPORAL** | Asynchronous Delta Fetching | New Co-Design | ส่งคำสั่งดึงเฉพาะหน้าที่ยังไม่อยู่บน GPU ผ่าน CUDA Stream คู่ขนานกับการคำนวณ | ดึงเฉพาะ Delta Pages ($K \le 8$ หน้า/ก้าว) ไม่โหลดหน้าซ้ำซ้อน ตัดทราฟฟิก PCIe จาก $1,618\text{ MB/tok}$ เหลือ **$< 120\text{ MB/tok}$** |
+| **TEMPORAL** | Asynchronous Delta Fetching | New Co-Design | ส่งคำสั่งดึงเฉพาะหน้าที่ยังไม่อยู่บน GPU ผ่าน CUDA Stream คู่ขนานกับการคำนวณ | ดึงเฉพาะ Delta Pages ($K \le 8$ หน้า/ก้าว) ไม่โหลดหน้าซ้ำซ้อน ตัดทราฟฟิก PCIe จาก $585.99\text{ MB/tok}$ (`InfiniGen`) เหลือ **$< 120\text{ MB/tok}$** |
 
 ---
 
@@ -80,7 +77,7 @@ flowchart TD
 * **การแก้ใน `TriCache`:** ไม่มีโทเคนใดถูกลบทิ้ง โทเคนทั้งหมดถูกเก็บไว้ใน CPU DRAM Tier ที่ถูกบีบอัด 4-bit เมื่อมีคำถามที่ต้องการข้อเท็จจริงในอดีต (เช่น `cross_session_reasoning`) AABB Temporal Index จะตรวจจับความสัมพันธ์และดึงหน้าแคชกลับขึ้น GPU ทันที
 
 ### ปัญหาที่ 2: คอขวดแบนด์วิดท์ PCIe และความหน่วง Decode (`FlexGen-KV` & `ArkVale`)
-* **ปัญหาเดิม:** `FlexGen-KV` และ `ArkVale` มี TPOT สูงถึง $103–230\text{ ms/tok}$ เพราะส่งข้อมูลซ้ำซ้อนข้าม PCIe ทุกก้าวถึง $1.6\text{ GB/tok}$
+* **ปัญหาเดิม:** `FlexGen-KV` และ `ArkVale` มี TPOT สูงถึง $524.22\text{–}7,111.32\text{ ms/tok}$ เพราะส่งข้อมูลซ้ำซ้อนข้าม PCIe ทุกก้าวถึง $124.59\text{–}611.47\text{ MB/tok}$
 * **การแก้ใน `TriCache`:** 
   1. โทเคนใน CPU เป็น **4-bit** อยู่แล้ว (ประหยัดแบนด์วิดท์ $3.56\times$ เทียบกับ BF16)
   2. ทำ **Resident Page Tracking** ตรวจสอบว่าหน้าไหนอยู่บน GPU แล้ว ไม่ต้องดึงซ้ำ ดึงเฉพาะหน้าที่ยังไม่มี (Delta Transfer) ทำให้ทราฟฟิก PCIe ลดลงกว่า **$13\times$** เหลือเพียง **$< 120\text{ MB/tok}$**
@@ -97,14 +94,14 @@ flowchart TD
 
 | ตัวชี้วัด (Metric) | Baseline (BF16) | Best WP-3 (เดี่ยว) | `TriCache` Target Gate | จุดที่ถือว่าสมมติฐานตก (Falsification Threshold) |
 |---|---:|---:|---:|---|
-| **LongMemEval (150 คำถาม)** | $99/150$ ($66.0\%$) | $96/150$ (`ShadowKV`) | **$\ge 94/150$ ($62.7\%$)** | Falsified ถ้าได้ $< 90/150$ ($< 60.0\%$) |
-| **Quality Regressions** | $0$ | $3$ (`ShadowKV`) | **$\le 5$ ข้อ** | Falsified ถ้าเกิด Regressions $> 8$ ข้อ |
+| **LongMemEval (150 คำถาม)** | $99/150$ ($66.0\%$) | $101/150$ ($67.3\%$, `InfiniGen` 16K) / $96/150$ ($64.0\%$, `CacheGen` 32K) | **$\ge 94/150$ ($62.7\%$)** | Falsified ถ้าได้ $< 90/150$ ($< 60.0\%$) |
+| **Quality Regressions** | $0$ | $4$ (`InfiniGen` 16K) / $7$ (`ShadowKV` 32K) | **$\le 5$ ข้อ** | Falsified ถ้าเกิด Regressions $> 8$ ข้อ |
 | **NIAH Exact Match (2K / 4K)** | $100\% / 100\%$ | $100\% / 100\%$ | **$100\% / 100\%$** | Falsified ถ้าหลุดต่ำกว่า $100\%$ ที่ความลึกใดๆ |
-| **32K Net KV+Aux VRAM** | $5,486\text{ MiB}$ | $1,150\text{ MiB}$ (`FlexGen`) | **$\le 1,600\text{ MiB}$** | Falsified ถ้า Net VRAM $> 1,900\text{ MiB}$ |
-| **32K Total Peak VRAM** | $13,225\text{ MiB}$ | $8,889\text{ MiB}$ (`FlexGen`) | **$\le 9,350\text{ MiB}$** | Falsified ถ้า VRAM รวม $> 9,650\text{ MiB}$ |
-| **32K Decode TPOT** | $29.17\text{ ms}$ | $20.95\text{ ms}$ (`Streaming`) | **$\le 38.0\text{ ms}$** | Falsified ถ้า TPOT ช้ากว่า $45.0\text{ ms/tok}$ |
-| **32K Host-to-Device PCIe** | $0\text{ MB/tok}$ | $67.2\text{ MB}$ (`ShadowKV`) | **$\le 100\text{ MB/tok}$** | Falsified ถ้า PCIe เกิน $150\text{ MB/tok}$ |
-| **32K Host DRAM RSS $\Delta$** | $1,082\text{ MiB}$ | $5,325\text{ MiB}$ (`ShadowKV`) | **$\le 4,500\text{ MiB}$** | Falsified ถ้า Host RSS บวมเกิน $6,000\text{ MiB}$ |
+| **32K Net KV+Aux VRAM** | $5,486\text{ MiB}$ | $829\text{ MiB}$ (`EpiCache`) / $870\text{ MiB}$ (`FlexGen-KV`) | **$\le 1,600\text{ MiB}$** | Falsified ถ้า Net VRAM $> 1,900\text{ MiB}$ |
+| **32K Total Peak VRAM** | $13,225\text{ MiB}$ | $8,567.4\text{ MiB}$ (`EpiCache`) / $8,609.0\text{ MiB}$ (`FlexGen-KV`) | **$\le 9,350\text{ MiB}$** | Falsified ถ้า VRAM รวม $> 9,650\text{ MiB}$ |
+| **32K Decode TPOT** | $29.17\text{ ms}$ | $20.95\text{ ms}$ (`StreamingLLM`) | **$\le 38.0\text{ ms}$** | Falsified ถ้า TPOT ช้ากว่า $45.0\text{ ms/tok}$ |
+| **32K Host-to-Device PCIe** | $0\text{ MB/tok}$ | $0.01\text{ MB/tok}$ (`CacheGen`) / $77.91\text{ MB/tok}$ (`EpiCache`) | **$\le 100\text{ MB/tok}$** | Falsified ถ้า PCIe เกิน $150\text{ MB/tok}$ |
+| **32K Host DRAM RSS $\Delta$** | $1,082.4\text{ MiB}$ | $2,341.3\text{ MiB}$ (`CacheGen`, `2.29 GiB`) | **$\le 4,500\text{ MiB}$** | Falsified ถ้า Host RSS บวมเกิน $6,000\text{ MiB}$ |
 
 ---
 

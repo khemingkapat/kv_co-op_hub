@@ -6,7 +6,7 @@
 > **Target Milestone:** First advisor review draft — **December 1, 2026** (`WP-5`)
 
 > [!NOTE]
-> **Verified Provenance (`kv_bench` pinned `bfa3d4b3`, Slurm Jobs `30984`, `31056` & `31058`):** All numbers, tables, and overview figures in this chapter are synced with `results/manifests/run_manifest_wp3_30984.json`, updated `results/runs/wp3/*.json`, and `results/grades/*_judged.json` (`semantic-grade-v2`, `[READY]`).
+> **Verified Provenance:** All numbers, tables, and overview figures in this chapter are synced with the canonical WP-3 evaluation runs (`results/runs/wp3/*.json`) and `results/grades/*_judged.json` (`semantic-grade-v2`, `[READY]`); exact commit and Slurm provenance is recorded in `06_references_and_appendices.md`.
 
 ---
 
@@ -52,8 +52,8 @@
 ### Block 2: Core Message & Delta from Proposal Defense
 - **Core Message:** Our Semester 1 empirical results confirm three foundational claims:
   1. **Native 16 GB Hardware Wall (`5.2.1`):** On `Qwen3-4B-Instruct-2507` (BF16), native vLLM hits a hard KV-cache OOM cliff above **37,056 tokens** (`49,152` and `65,536` fail with `7.04 GiB` / `9.29 GiB` needed vs. `5.09 GiB` available), while multi-user concurrency (`1 → 16` users at `8K`) nearly doubles (+81%) TPOT (`11.16 ms → 20.20 ms`).
-  2. **The 3-Axis Trade-Off Trilemma (`5.2.3`):** Across all 11 reproduced candidates under pinned `JOB_ID=30984` (`5699d3c2`), **no single-axis method dominates simultaneously** on VRAM, decode speed, PCIe traffic, and LongMemEval accuracy—e.g., `StreamingLLM` is fastest (`20.95 ms` TPOT, `8,711.7 MiB` VRAM) but collapses to `44.0%` LongMemEval (`3.3%` Cross-Session Reasoning), whereas `CacheGen` (`64.0%`, `10` QR, `80.20 ms` TPOT) and `ShadowKV` (`63.3%`, `7` QR, `145.24 ms` TPOT) preserve high reasoning accuracy at higher compute or PCIe cost.
-  3. **White-Box Failure Isolation (`5.2.3`–`5.2.4`):** Under paper-fidelity execution (Jobs `30984` & `31056`), remaining drops cleanly reflect intrinsic algorithmic and host-memory limits: eviction middle-amnesia (`H2O`: `54.7%`, `19` QR; `StreamingLLM`: `44.0%`, `37` QR; single-window `EpiCache`: `28.7%`, `58` QR), 2-bit Key distortion (`HeadQ`: `42.7%`, `39` QR, `0.0%` CSR), PyTorch-eager dequantization latency (`TurboQuant`: `228.57 ms` TPOT), and host-DRAM paging caps (`ArkVale` capped at `16K`, `InfiniGen` capped at `8K`).
+  2. **The 3-Axis Trade-Off Trilemma (`5.2.3`):** Across all 11 reproduced candidates, **no single-axis method dominates simultaneously** on VRAM, decode speed, PCIe traffic, and LongMemEval accuracy—e.g., `StreamingLLM` is fastest (`20.95 ms` TPOT, `8,711.7 MiB` VRAM) but collapses to `44.0%` LongMemEval (`3.3%` Cross-Session Reasoning), whereas `CacheGen` (`64.0%`, `10` QR, `80.20 ms` TPOT) and `ShadowKV` (`63.3%`, `7` QR, `145.24 ms` TPOT) preserve high reasoning accuracy at higher compute or PCIe cost.
+  3. **White-Box Failure Isolation (`5.2.3`–`5.2.4`):** Under paper-fidelity execution, remaining drops cleanly reflect intrinsic algorithmic and host-memory limits: eviction middle-amnesia (`H2O`: `54.7%`, `19` QR; `StreamingLLM`: `44.0%`, `37` QR; single-window `EpiCache`: `28.7%`, `58` QR), 2-bit Key distortion (`HeadQ`: `42.7%`, `39` QR, `0.0%` CSR), PyTorch-eager dequantization latency (`TurboQuant`: `228.57 ms` TPOT), and host-DRAM paging caps (`ArkVale` and `InfiniGen` capped at `16K`).
 - **Delta from Proposal Defense (`KV-Cache Co-optimization.pdf`):**
   - *Proposal:* Cited only theoretical memory formulas and literature-reported numbers (zero local empirical benchmarks).
   - *Current State:* Full empirical verification across both native vLLM (`WP-2`) and 11 PyTorch SDPA candidates (`WP-3`), including 150-sample semantic grading and causal attribution.
@@ -63,7 +63,7 @@
 | :--- | :--- | :--- | :--- |
 | **5.2.1** Native vLLM Ceiling & Concurrency | `results/baselines/baseline_hardware_16gb.json` (`results[].{requested_ctx, status, peak_alloc_mb, peak_reserved_mb, ttft_sec, tpot_mean_ms, throughput_tok_per_sec, error}`)<br>`results/baselines/concurrent_baseline_16gb.json` (`concurrency_grid[].{num_users, results[]}`)<br>`results/baselines/verify_identity_16gb.json`, `verify_cross_model_16gb.json` | `[READY]` | Manifest: `run_manifest_baseline_16gb.json` (Job `22868`) |
 | **5.2.2** WP-3 11-Method Hardware, KL/Top-1, NIAH & LongMemEval | `results/baselines/baseline_pytorch_16gb.json` + `results/runs/wp3/<tech>_hardware_pytorch_16gb.json` (32K row)<br>`results/runs/wp3/verify_<tech>_pytorch_16gb.json` (`extra.{top1_agreement, kl_div_mean, kl_div_p99}` @ 128 ctx)<br>`results/runs/wp3/<tech>_longmem_pytorch_16gb.json` (`extra.{top1_agreement, kl_div_mean, kl_div_p99, diag_mean_*}` @ 32K)<br>`results/runs/wp3/<tech>_niah_pytorch_16gb.json` (`extra.niah_accuracy` @ 2K/4K)<br>`results/grades/<tech>_judged.json` & `baseline_judged.json` (`correct_samples`, `overall_accuracy`, `per_task_accuracy`, `causal_verdict_counts`) | `[READY]` | Includes uncompressed PyTorch hardware baseline (`baseline_pytorch_16gb.json`, merged via PR #21 `911c1d3`) |
-| **5.2.3** Component-Level Synthesis & Figures | `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`, `analysis/wp3/techniques/*.md`, `analysis/figures/wp3/*` | `[READY]` | Merged on `main` (PR #21, #23, #24 — `kv_bench@78ce018`); all 9 wrapper bugs resolved across Slurm Jobs `30715` & `30848` |
+| **5.2.3** Component-Level Synthesis & Figures | `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`, `analysis/wp3/techniques/*.md`, `analysis/figures/wp3/*` | `[READY]` | Merged on `main` (PR #21, #23, #24); all wrapper bugs resolved |
 
 ### Block 4: Draft Section Skeleton, Verified Numeric Snapshots, Table/Figure Specs & Open Questions
 
@@ -93,7 +93,7 @@
 #### Subsection 5.2.2 — WP-3 11-Method Comparative Micro-Benchmarking Snapshot (`[READY]` on `main`)
 > *Note: Uncompressed PyTorch SDPA hardware sweep (`results/baselines/baseline_pytorch_16gb.json`) and baseline LongMemEval (`99/150 = 66.0%`, `results/grades/baseline_judged.json`) are both `[READY]` on `main`.*
 
-- **Table 5.2A — Verified Hardware & System Telemetry (`results/baselines/baseline_pytorch_16gb.json` & `results/runs/wp3/*_hardware_pytorch_16gb.json`, `requested_ctx = 32768` unless noted, pinned `JOB_ID=30984`):**
+- **Table 5.2A — Verified Hardware & System Telemetry (`results/baselines/baseline_pytorch_16gb.json` & `results/runs/wp3/*_hardware_pytorch_16gb.json`, `requested_ctx = 32768` unless noted):**
   | Method | Axes | Peak Alloc (MiB) | Host RSS $\Delta$ (MiB) | TTFT (s) | TPOT (ms) | Throughput (tok/s) | Memcpy (MB/tok) |
   | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
   | **PyTorch BF16 Baseline** | — | **`13,224.9`** | **`1,082.4`** | **`6.98`** | **`29.17`** | **`34.28`** | **`0.00`** |
@@ -104,13 +104,13 @@
   | **InfiniGen** *(16K)* | `SPA`, `TMP` | `11,724.9` | `8,420.0` | `5.98` | `375.48` | `2.66` | `585.99` |
   | **HeadQ** | `STR` | `10,151.5` | `3,460.8` | `9.83` | `172.84` | `5.79` | `0.01*` |
   | **QServe KV4** | `STR` | `10,185.0` | `2,028.7` | `7.54` | `67.32` | `14.85` | `0.01*` |
-  | **TurboQuant** *(PR #59)* | `STR` | `10,247.2` | `2,744.0` | `10.66` | `228.57` | `4.38` | `0.01*` |
+  | **TurboQuant** | `STR` | `10,247.2` | `2,744.0` | `10.66` | `228.57` | `4.38` | `0.01*` |
   | **ArkVale** *(16K)* | `SPA` | `10,761.0` | `15,742.4` | `3.27` | `524.22` | `1.91` | `124.59` |
   | **CacheGen** | `STR` | `10,777.7` | `2,341.3` | `7.89` | `80.20` | `12.47` | `0.01*` |
   | **ShadowKV** | `SPA`, `STR`, `TMP` | `13,224.9` | `6,645.5` | `7.32` | `145.24` | `6.89` | `197.00` |
   > *Units note:* `Peak Alloc` (`peak_alloc_mb`) and `Host RSS Δ` (`host_rss_delta_mb`) are reported in binary **MiB** ($1024^2$ bytes) by `kv_bench`, whereas `Memcpy (MB/tok)` is computed in decimal **MB** (`memcpy_bytes_per_token / 1e6`). `*` denotes the `~8.3–13.3 KB/tok` PyTorch instrumentation floor (zero KV offload).
 
-- **Table 5.2B — Verified Quality Pillars: Logit Divergence (128 & 32K), 2D NIAH, and LongMemEval 150q Judged (`results/runs/wp3/*`, `results/grades/*_judged.json`, `JOB_ID=30984`):**
+- **Table 5.2B — Verified Quality Pillars: Logit Divergence (128 & 32K), 2D NIAH, and LongMemEval 150q Judged (`results/runs/wp3/*`, `results/grades/*_judged.json`):**
   | Method | Verify 128 Top-1 / KL | LongMem 32K Top-1 / KL | NIAH 2K / 4K | LongMemEval Overall | FR / IU / RT / CSR / UR (%) | Quality Regressions |
   | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
   | **BF16 Baseline** | `1.000` / `0.00` *(ref)* | `1.000` / `0.00` *(ref)* | — | **`99/150` (`66.0%`)** | `90.0 / 66.7 / 30.0 / 43.3 / 100.0` | `0` *(51 base fail)* |
@@ -118,7 +118,7 @@
   | **ShadowKV** | `1.000` / `0.00` | `0.592` / `5.87` | `100%` / `100%` | **`95/150` (`63.3%`)** | `93.3 / 63.3 / 30.0 / 33.3 / 96.7` | **`7`** *(+3 gain)* |
   | **FlexGen KV** | `1.000` / `0.00` | `0.309` / `10.09` | `100%` / `100%` | **`92/150` (`61.3%`)** | `90.0 / 70.0 / 33.3 / 26.7 / 86.7` | `15` *(+8 gain)* |
   | **H2O** | `1.000` / `0.00` | `0.425` / `8.40` | `100%` / `20%` | **`82/150` (`54.7%`)** | `90.0 / 53.3 / 23.3 / 16.7 / 90.0` | `19` *(+2 gain)* |
-  | **TurboQuant** *(PR #59)* | `0.125` / `11.28` | `0.229` / `11.29` | `100%` / `100%` | **`81/150` (`54.0%`)** | `73.3 / 63.3 / 20.0 / 20.0 / 93.3` | `20` *(+2 gain)* |
+  | **TurboQuant** | `0.125` / `11.28` | `0.229` / `11.29` | `100%` / `100%` | **`81/150` (`54.0%`)** | `73.3 / 63.3 / 20.0 / 20.0 / 93.3` | `20` *(+2 gain)* |
   | **QServe KV4** | `0.000` / `12.84` | `0.271` / `10.68` | `100%` / `100%` | **`73/150` (`48.7%`)** | `70.0 / 56.7 / 13.3 / 20.0 / 83.3` | `29` *(+3 gain)* |
   | **ArkVale** *(16K)* | `1.000` / `0.00` | `0.355` / `6.63` | `100%` / `100%` | **`68/150` (`45.3%`)** | `83.3 / 36.7 / 10.0 / 23.3 / 73.3` | `34` *(+3 gain)* |
   | **StreamingLLM** *(Base)* | `1.000` / `0.00` | `0.132` / `12.98` | `100%` / `40%` | **`66/150` (`44.0%`)** | `70.0 / 60.0 / 10.0 / 3.3 / 76.7` | `37` *(+4 gain)* |
@@ -184,7 +184,7 @@
 - **Committee Expectation:** Actionable, time-bound next steps with clear owners and risk mitigations.
 
 ### Block 2: Core Message & Delta from Proposal Defense
-- **Core Message:** With **PR #21** (`docs/wp3-result-interpretation`) merged into `main` (`911c1d3`) and the pinned `JOB_ID=30984` (`5699d3c2`) results synced, our team will close remaining items for the Semester 1 Progress Defense: (1) finalize and deliver the **December 1 advisor draft** (`WP-5`), and (2) execute **WP-4** hypothesis validation & policy state-machine design across the 3 falsifiable candidates (Variants A–C; Variant D removed), while **`WP1-5`** local 8 GB RTX 4060 baseline adaptation is formally deferred to Semester 2 (`WP-6`/`WP-8`).
+- **Core Message:** With **PR #21** (`docs/wp3-result-interpretation`) merged into `main` (`911c1d3`) and the canonical WP-3 results synced, our team will close remaining items for the Semester 1 Progress Defense: (1) finalize and deliver the **December 1 advisor draft** (`WP-5`), and (2) execute **WP-4** hypothesis validation & policy state-machine design across the 4 falsifiable candidates (Variants A–D: `TriCache`, `EpiCache-3Axis`, `ShadowKV-Q4`, `SpecCache-Q4`), while **`WP1-5`** local 8 GB RTX 4060 baseline adaptation is formally deferred to Semester 2 (`WP-6`/`WP-8`).
 - **Delta from Proposal Defense (`KV-Cache Co-optimization.pdf`):** Tightened from high-level semester milestones to concrete, issue-linked engineering gates tied to GitHub Project #9.
 
 ### Block 3: Strict Data & Source Provenance Map (Agent Handoff Spec)
@@ -200,7 +200,7 @@
 ### Block 4: Draft Section Skeleton, Table/Figure Specs & Open Questions
 - **Outline Skeleton:**
   1. Immediate Pre-Draft & Pre-Defense Actions (Dec 1 draft from merged WP-3 synthesis → Advisor feedback iteration).
-  2. Technical Closure of Semester 1 (`WP-4` policy prototype sanity check following `JOB_ID=30984` re-validation).
+  2. Technical Closure of Semester 1 (`WP-4` policy prototype sanity check following canonical WP-3 re-validation).
   3. Semester 2 Execution Handoff (`WP-6` → `WP-7` → `WP-8` → `WP-9`).
 - **Required Table Spec — Table 5.4 (`Immediate Action Plan & Risk Mitigation Checklist`):**
   - *Columns:* `Priority | Action Item | Dependency | Target Date | Risk / Fallback`.
