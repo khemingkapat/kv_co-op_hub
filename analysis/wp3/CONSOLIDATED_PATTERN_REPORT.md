@@ -45,7 +45,7 @@ Fixed static `Qwen3-4B` BF16 weights + PyTorch CUDA runtime occupy **7,738.8 MiB
 | **StreamingLLM** *(Base)* | `STRUCTURAL` | `16.0` (BF16) | `0.0626` *(2052/32K)* | `8,711.7` | `973` | `1,326.5` | `2.90` | **`20.95`** | `0.008*` | `12.98 / 0.132` | `100% / 40%` | **66/150 (44.00%)** | `37` *(+4 UG)* | [`streamingllm.md`](techniques/streamingllm.md) |
 | **HeadQ** | `STRUCTURAL` | `3.25` (`K:2.375, V:4.125`) | `1.00` | `10,151.5` | `2,413` | `3,460.8` | `9.83` | `172.84` | `0.009*` | `12.77 / 0.134` | `100% / 100%` | **64/150 (42.67%)** | `39` *(+4 UG)* | [`headq.md`](techniques/headq.md) |
 | **EpiCache** *(1-win)* | `STRUCTURAL` (+ `SPATIAL`) | `16.0` (BF16) | `~0.031` *(1024/32K)* | **`8,567.4`** | **`828`** | `10,460.1` | `4.02` | `269.33` | `77.91` | `14.25 / 0.049` | `20% / 10%` | **43/150 (28.67%)** | `58` *(+2 UG)* | [`epicache.md`](techniques/epicache.md) |
-| **InfiniGen** *(8K)* | `SPATIAL` (+ `TEMPORAL`) | `16.0` (BF16) | `1.00` *(CPU)* | `9,965.3` | `2,226` | `9,052.6` | `2.20` | `183.19` | `297.99` | `8.98 / 0.049` | `0% / 0%` | **23/150 (15.33%)** | `77` *(+1 UG)* | [`infinigen.md`](techniques/infinigen.md) |
+| **InfiniGen** *(16K)* | `SPATIAL` (+ `TEMPORAL`) | `16.0` (BF16) | `1.00` *(CPU)* | `11,724.9` | `3,986` | `8,420.0` | `5.98` | `375.48` | `585.99` | `6.36 / 0.560` | `100% / 100%` | **101/150 (67.33%)** | **`4`** *(+6 UG)* | [`infinigen.md`](techniques/infinigen.md) |
 
 *\*Note: `~8,258–8,447 B/tok` (`~0.008 MB/tok`) in hardware sweeps is a baseline PyTorch instrumentation floor (`73.8 + 0.25 * ctx` B/tok), not technique offloading.*
 

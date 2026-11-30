@@ -6,7 +6,7 @@
 > **Target Milestone:** First advisor review draft — **December 1, 2026** (`WP-5`)
 
 > [!NOTE]
-> **Verified Provenance (`kv_bench` pinned `bfa3d4b3`, Slurm Jobs `30984` & `31056`):** All numbers, tables, and overview figures in this chapter are synced with `results/manifests/run_manifest_wp3_30984.json`, updated `results/runs/wp3/*.json`, and `results/grades/*_judged.json` (`semantic-grade-v2`, `[READY]`).
+> **Verified Provenance (`kv_bench` pinned `bfa3d4b3`, Slurm Jobs `30984`, `31056` & `31058`):** All numbers, tables, and overview figures in this chapter are synced with `results/manifests/run_manifest_wp3_30984.json`, updated `results/runs/wp3/*.json`, and `results/grades/*_judged.json` (`semantic-grade-v2`, `[READY]`).
 
 ---
 
@@ -101,7 +101,7 @@
   | **FlexGen KV** | `STR`, `SPA` | `8,609.0` | `3,671.7` | `1220.11` | `7111.32` | `0.14` | `611.47` |
   | **StreamingLLM** *(Base)* | `STR` | `8,711.7` | `1,326.5` | `2.90` | `20.95` | `47.73` | `0.01*` |
   | **H2O** | `STR` | `9,441.1` | `1,563.5` | `7.26` | `24.26` | `41.22` | `0.01*` |
-  | **InfiniGen** *(8K)* | `SPA`, `TMP` | `9,965.3` | `9,052.6` | `2.20` | `183.19` | `5.46` | `297.99` |
+  | **InfiniGen** *(16K)* | `SPA`, `TMP` | `11,724.9` | `8,420.0` | `5.98` | `375.48` | `2.66` | `585.99` |
   | **HeadQ** | `STR` | `10,151.5` | `3,460.8` | `9.83` | `172.84` | `5.79` | `0.01*` |
   | **QServe KV4** | `STR` | `10,185.0` | `2,028.7` | `7.54` | `67.32` | `14.85` | `0.01*` |
   | **TurboQuant** *(PR #59)* | `STR` | `10,247.2` | `2,744.0` | `10.66` | `228.57` | `4.38` | `0.01*` |
@@ -124,7 +124,7 @@
   | **StreamingLLM** *(Base)* | `1.000` / `0.00` | `0.132` / `12.98` | `100%` / `40%` | **`66/150` (`44.0%`)** | `70.0 / 60.0 / 10.0 / 3.3 / 76.7` | `37` *(+4 gain)* |
   | **HeadQ** | `0.062` / `12.82` | `0.134` / `12.77` | `100%` / `100%` | **`64/150` (`42.7%`)** | `56.7 / 56.7 / 10.0 / 0.0 / 90.0` | `39` *(+4 gain)* |
   | **EpiCache** *(1-win)* | `1.000` / `0.21` | `0.049` / `14.25` | `20%` / `10%` | **`43/150` (`28.7%`)** | `36.7 / 13.3 / 0.0 / 6.7 / 86.7` | `58` *(+2 gain)* |
-  | **InfiniGen** *(8K)* | `0.125` / `0.02` | `0.049` / `8.98` | `0%` / `0%` | **`23/150` (`15.3%`)** | `30.0 / 3.3 / 10.0 / 0.0 / 33.3` | `77` *(+1 gain)* |
+  | **InfiniGen** *(16K)* | `1.000` / `1.14` | `0.560` / `6.36` | `100%` / `100%` | **`101/150` (`67.3%`)** | `90.0 / 70.0 / 33.3 / 46.7 / 96.7` | **`4`** *(+6 gain)* |
 
 #### Subsection 5.2.3 — Key Findings & White-Box Diagnostic Takeaways (`[READY]`)
 - **Outline Skeleton:**

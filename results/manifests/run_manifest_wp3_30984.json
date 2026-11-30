@@ -1,8 +1,8 @@
 {
   "manifest_version": "1.0",
-  "generated_at_utc": "2026-11-30T01:43:24.171789+00:00",
+  "generated_at_utc": "2026-11-30T04:49:17.307213+00:00",
   "work_package": "WP-3",
-  "slurm_job_id": "30984 (all 9) + 31056 (standalone epicache_only)",
+  "slurm_job_id": "30984 (all 9) + 31056 (epicache) + 31058 (infinigen)",
   "source_repository": {
     "repo": "khemingkapat/kv_bench",
     "branch": "fix/wp3-paper-fidelity-all9",
@@ -18,7 +18,7 @@
   },
   "notes": {
     "arkvale": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 16K; 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
-    "infinigen": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 8K; 16K/32K HW sweeps hit host DRAM paging limit (-9 SIGKILL).",
+    "infinigen": "Completed LongMemEval (150q), NIAH (2K/4K = 100%/100%), and HW sweep up to 16K in standalone Job 31058 on gpu06 (39m11s); 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
     "epicache": "Completed all HW sweeps (512-32768), LongMemEval (150q), and NIAH (2K/4K) cleanly in standalone Job 31056 on gpu06 (0:0, 35m09s).",
     "unchanged_from_pr59_60": [
       "baseline",
@@ -196,28 +196,28 @@
       "bytes": 96564
     },
     "results/runs/wp3/infinigen_hardware_pytorch_16gb.json": {
-      "sha256": "5a7c462b7b063357f6b723c91eb8ce4ce1210f61972107eb31807808c4a08218",
-      "bytes": 9487
+      "sha256": "25ca45ad3d3fd726454e97f46357d506e6df2a89444ef2ecffb690778008f031",
+      "bytes": 10438
     },
     "results/runs/wp3/infinigen_longmem_pytorch_16gb.json": {
-      "sha256": "7de335c39d7b22d97dc1b7131f73f041f3b663bccbe038dfb0e689dafe311f1e",
-      "bytes": 205804
+      "sha256": "3ca66bc9cf744863e0f598aebe6a357b89c1cd7e4ee4520c1ea5b544b80aa17c",
+      "bytes": 185177
     },
     "results/runs/wp3/infinigen_niah_pytorch_16gb.json": {
-      "sha256": "1e382e024b343bddb6767ebed53ab00fff858f9cda1aca3be1b925d8d72ae963",
-      "bytes": 7084
+      "sha256": "2f845d257dbd4db06e6f4965616eebcbc4bd504271d2972f3f339d71599aac86",
+      "bytes": 7612
     },
     "results/runs/wp3/verify_infinigen_pytorch_16gb.json": {
-      "sha256": "0487e9d4b21c07bc7e1d70ef8f5376e9161d0dbf4ccc0b7ce71562dae5905c8c",
-      "bytes": 1595
+      "sha256": "be1d159bc45d7f946dfda0b9b0f6cd8528ae6d7c85b038b1fc07d360c00e2b70",
+      "bytes": 1594
     },
     "results/grades/infinigen_grades.json": {
-      "sha256": "3609b8a8b92753585a6f6a6fb4ce02c07fd49a9900a1af5b4c33c1ac5a5de770",
-      "bytes": 20659
+      "sha256": "d60feb1a4c9ad6227dc9115d73d8a7b31e88bbdeaf68a93d47bf264596c15651",
+      "bytes": 21356
     },
     "results/grades/infinigen_judged.json": {
-      "sha256": "191511ad70a889b9cb8a4ddcd07b2d21b4ba0d45e9dd6fd0c883daa3368bba4d",
-      "bytes": 95848
+      "sha256": "8a599ea882640e0e293e8183e218e3cb159a2c1790296f2e6134c992b09e6860",
+      "bytes": 96705
     },
     "results/runs/wp3/epicache_hardware_pytorch_16gb.json": {
       "sha256": "44f1acc185f71de51d1aaf22ec601421915b70268bac1b098c83703a208e6f1f",
