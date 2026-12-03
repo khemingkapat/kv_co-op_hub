@@ -54,7 +54,7 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 
 - **Role:** **Final Report Metric — Task Quality Check**
   - Used in `WP-7` to verify that our 3-axis co-optimized KV cache maintains long-term memory fidelity under our simulated 10–15 user multi-turn workload.

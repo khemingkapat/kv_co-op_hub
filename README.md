@@ -4,7 +4,7 @@
 
 * **Project Board**: [GitHub Project #9: KV-Cache Co-Optimization](https://github.com/users/khemingkapat/projects/9)
 * **Contributor & Data Assurance Guide**: [CONTRIBUTING.md](CONTRIBUTING.md)
-* **Master Proposal**: [docs/proposal.md](docs/proposal.md)
+* **Master Proposal**: [deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md](deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md)
 * **Roadmap & Work Packages**: [WORK_PACKAGES.md](WORK_PACKAGES.md)
 * **Engineering Workflow**: [docs/WORKFLOW_SPEC.md](docs/WORKFLOW_SPEC.md)
 * **Metrics & Axes Framework**: [docs/METRICS_AND_AXES.md](docs/METRICS_AND_AXES.md)
@@ -56,7 +56,6 @@ flowchart TD
 ├── CONTRIBUTING.md            # Contributor onboarding, PR rules, and CI assurance guide
 ├── WORK_PACKAGES.md           # Master roadmap and deliverable definitions
 ├── docs/                      # Core documentation & background
-│   ├── proposal.md            # Approved senior project proposal document
 │   ├── MODELS.md              # Pinned model registry (Pure Dense GQA vs. Hybrid)
 │   ├── METRICS_AND_AXES.md    # 3-Axis framework & Two Primary Quality Pillars
 │   ├── WORKFLOW_SPEC.md       # Cross-repository issue and PR engineering specification

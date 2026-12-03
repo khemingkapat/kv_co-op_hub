@@ -132,7 +132,7 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 
 - **Role:** **Task Quality Check / Multi-Turn Conversational Memory Benchmark (`WP-7`)**
   - Serves as the primary real-world conversational memory validation suite alongside LongMemEval.

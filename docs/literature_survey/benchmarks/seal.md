@@ -118,7 +118,7 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 
 - **Role:** **Diagnostic Metric & Attention Distribution Reference**
   - Used in `WP-3` (Micro-benchmarking) and `WP-7` (Final Report Quality Verification) to evaluate how KV-cache eviction and quantization policies affect positional retrieval across sequence depths ($0\%, 25\%, 50\%, 75\%, 100\%$).

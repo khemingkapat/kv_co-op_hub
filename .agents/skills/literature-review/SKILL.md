@@ -186,7 +186,7 @@ Save to: `docs/literature_survey/benchmarks/<benchmark_name>.md`
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 - **Role:** [Final Report Metric | Reproduction-Only Check | Diagnostic Metric]
 - **Execution Strategy on 8–16 GB GPUs:** (Context lengths, subset strategy, and scoring method)
 ```
