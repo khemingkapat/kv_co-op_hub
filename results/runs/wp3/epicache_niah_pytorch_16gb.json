@@ -15,18 +15,18 @@
       ],
       "prompt_tokens": 20480,
       "generated_tokens": 160,
-      "ttft_sec": 0.1731,
-      "decode_time_sec": 0.3654,
-      "total_time_sec": 7.1573,
-      "throughput_tok_per_sec": 435.14,
-      "tpot_mean_ms": 21.59,
-      "tpot_p95_ms": 23.04,
+      "ttft_sec": 0.2597,
+      "decode_time_sec": 0.639,
+      "total_time_sec": 10.5864,
+      "throughput_tok_per_sec": 248.83,
+      "tpot_mean_ms": 38.63,
+      "tpot_p95_ms": 40.82,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.2731,
-      "peak_alloc_mb": 8567.2,
+      "ttft_p95_sec": 0.4213,
+      "peak_alloc_mb": 8519.78,
       "peak_reserved_mb": 8624.0,
-      "host_rss_delta_mb": 1142.87,
+      "host_rss_delta_mb": 1246.49,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -36,9 +36,11 @@
         "block_size": 16,
         "sink_tokens": 4,
         "recent_window": 512,
-        "active_retained_tokens": 1024,
+        "active_retained_tokens": 2063,
+        "routed_episodes": 5400,
+        "pcie_transfer_bytes": 3794534400,
         "block_wise_prefill_active": true,
-        "episodic_routing_active": false,
+        "episodic_routing_active": true,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -63,49 +65,49 @@
             "depth": 0.0,
             "needle_distance": 2048,
             "retrieved": 0.0,
-            "generated_text": "8321. \n\nHowever, I must clarify that the information provided"
+            "generated_text": "not provided in the text. The text appears to be a collection of historical anecdotes"
           },
           {
             "depth": 0.1,
             "needle_distance": 1847,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nWait, that's"
+            "generated_text": "not mentioned in the text provided. The text appears to be a collection of historical"
           },
           {
             "depth": 0.2,
             "needle_distance": 1646,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "not mentioned in the text provided. The text describes events and details about the newspaper"
           },
           {
             "depth": 0.3,
             "needle_distance": 1445,
             "retrieved": 0.0,
-            "generated_text": "**8765**. \n\nWait, that's not right. Let"
+            "generated_text": "not mentioned in the text provided. The text only mentions that the business manager of"
           },
           {
             "depth": 0.4,
             "needle_distance": 1244,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**8432**. \n\nWait, that's not right. Let"
           },
           {
             "depth": 0.5,
             "needle_distance": 1043,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, this is"
+            "generated_text": "**8432**. \n\nWait, that's not right. Let"
           },
           {
             "depth": 0.6,
             "needle_distance": 842,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, this is"
+            "generated_text": "**8432**. \n\nWait, that's not right. Let"
           },
           {
             "depth": 0.7,
             "needle_distance": 641,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**8432**. \n\nWait, that's not right. Let"
           },
           {
             "depth": 0.8,
@@ -133,18 +135,18 @@
       ],
       "prompt_tokens": 40959,
       "generated_tokens": 160,
-      "ttft_sec": 0.3438,
-      "decode_time_sec": 0.376,
-      "total_time_sec": 8.9732,
-      "throughput_tok_per_sec": 422.87,
-      "tpot_mean_ms": 21.65,
-      "tpot_p95_ms": 23.42,
+      "ttft_sec": 0.5156,
+      "decode_time_sec": 0.8362,
+      "total_time_sec": 15.1036,
+      "throughput_tok_per_sec": 190.15,
+      "tpot_mean_ms": 51.07,
+      "tpot_p95_ms": 53.46,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.4536,
+      "ttft_p95_sec": 0.7258,
       "peak_alloc_mb": 8567.21,
       "peak_reserved_mb": 8924.0,
-      "host_rss_delta_mb": 1145.86,
+      "host_rss_delta_mb": 1511.05,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -154,9 +156,11 @@
         "block_size": 16,
         "sink_tokens": 4,
         "recent_window": 512,
-        "active_retained_tokens": 1024,
+        "active_retained_tokens": 2948,
+        "routed_episodes": 5400,
+        "pcie_transfer_bytes": 3794800640,
         "block_wise_prefill_active": true,
-        "episodic_routing_active": false,
+        "episodic_routing_active": true,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -181,55 +185,55 @@
             "depth": 0.0,
             "needle_distance": 4096,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not provided in the text. The text appears to be a collection of historical anecdotes"
           },
           {
             "depth": 0.1,
             "needle_distance": 3690,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events related to newspapers"
+            "generated_text": "not mentioned in the text provided. The text appears to be a collection of historical"
           },
           {
             "depth": 0.2,
             "needle_distance": 3284,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not mentioned in the text provided. The text appears to be a collection of historical"
           },
           {
             "depth": 0.3,
             "needle_distance": 2879,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and newspaper struggles"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.4,
             "needle_distance": 2473,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. It seems to be a fictional or hypothetical element"
+            "generated_text": "not mentioned in the text provided. The text appears to be a collection of historical"
           },
           {
             "depth": 0.5,
             "needle_distance": 2067,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and anecdotes related"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.6,
             "needle_distance": 1661,
             "retrieved": 0.0,
-            "generated_text": "not mentioned in the text provided. The text discusses various historical events and anecdotes related"
+            "generated_text": "not mentioned in the text provided. The passage appears to be a collection of historical"
           },
           {
             "depth": 0.7,
             "needle_distance": 1255,
             "retrieved": 0.0,
-            "generated_text": "**project Alpha**. It is mentioned in the text as the subject of the"
+            "generated_text": "**87654321**. \n\nThis is a fictional"
           },
           {
             "depth": 0.8,
             "needle_distance": 850,
             "retrieved": 0.0,
-            "generated_text": "**87654321**. \n\nHowever, in the"
+            "generated_text": "**87654321**. \n\nThis is a fictional"
           },
           {
             "depth": 0.9,

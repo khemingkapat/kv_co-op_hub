@@ -34,37 +34,37 @@
   "golden_artifacts": {
     "headq_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/headq_hardware_pytorch_16gb.json",
-      "sha256": "9ec24ffe0697db99baef3c6a069513beeb4f2910919528cae888203e6df575d5",
+      "sha256": "c3aa777140ac45e9381ec9ee138eea45bf2d62f1423ec84503418fda98d0858b",
       "size_bytes": 9016,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "headq_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/headq_longmem_pytorch_16gb.json",
-      "sha256": "fa2a3e2e0c5098fb5e7faf0bd93fea88a91c55832592a9e104c5db66bd5101d1",
+      "sha256": "f18043d3c087c6c4d0833e27ff3f132814497a5c3714abf112af347ac1bda988",
       "size_bytes": 298918,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "headq_niah_pytorch_16gb": {
       "path": "results/runs/wp3/headq_niah_pytorch_16gb.json",
-      "sha256": "7620d9142dd7535c46109af62344ecfbbb98bfa38ebe062b4515a7583dbb8030",
+      "sha256": "ecd17603f6c1a21dea5f412d7e80d11d2537070b5316d452d21800c012fb3c40",
       "size_bytes": 6895,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_headq_pytorch_16gb": {
       "path": "results/runs/wp3/verify_headq_pytorch_16gb.json",
-      "sha256": "96842de56c9250ff141be6177d47d9800aea21a3966207e40abedc8e43c24e77",
+      "sha256": "c456d62423a08b1821b1b6caaf8e7eebadd685b94af7f84c8c8cb84fdd51438f",
       "size_bytes": 1257,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "headq_longmem_grades": {
       "path": "results/grades/headq_grades.json",
-      "sha256": "d4ea4e721d29f6820717fb9d341bee3dff2b131e288df8a9b4dc0936293abe78",
+      "sha256": "e419c96780a4e5d86b09da5b4d260532803a05ec4c52c46b2672e52003a6e7f1",
       "size_bytes": 23279,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "headq_longmem_judged": {
       "path": "results/grades/headq_judged.json",
-      "sha256": "01d542b4c25e7a3e9e950adb9fe8e805bfe1e712cf30b478488da968c01cd3ed",
+      "sha256": "3c731793333417b6f006542c5d7a988644544e8b69d363f7208c1c7ff516e555",
       "size_bytes": 98580,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

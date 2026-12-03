@@ -1,18 +1,18 @@
 {
   "technique": "h2o",
   "requested_ctx": 32768,
-  "source_result": "results/h2o_longmem_pytorch_16gb.json",
+  "source_result": "results/runs/wp3/h2o_longmem_pytorch_16gb.json",
   "source_grades": "results/grades/h2o_grades.json",
   "dataset_sha256": "bc37f751ca2c227ff5f6705c3c49aec2e4681b3b48ff231563567bc69d30ad63",
   "total_samples": 150,
-  "correct_samples": 81,
-  "overall_accuracy": 0.54,
+  "correct_samples": 82,
+  "overall_accuracy": 0.5467,
   "per_task_accuracy": {
     "cross_session_reasoning": 0.1667,
-    "fact_recall": 0.8667,
+    "fact_recall": 0.9,
     "information_update": 0.5333,
-    "relative_timeframe": 0.2,
-    "unanswerable_refusal": 0.9333
+    "relative_timeframe": 0.2333,
+    "unanswerable_refusal": 0.9
   },
   "per_task_counts": {
     "cross_session_reasoning": 30,
@@ -22,10 +22,10 @@
     "unanswerable_refusal": 30
   },
   "causal_verdict_counts": {
-    "BASELINE_LIMITATION": 47,
-    "PASS_FIDELITY_MAINTAINED": 77,
-    "QUALITY_REGRESSION": 22,
-    "UNEXPECTED_GAIN": 4
+    "BASELINE_LIMITATION": 49,
+    "PASS_FIDELITY_MAINTAINED": 80,
+    "QUALITY_REGRESSION": 19,
+    "UNEXPECTED_GAIN": 2
   },
   "samples": [
     {
@@ -33,17 +33,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 9308,
-      "generated_tokens": 26,
+      "generated_tokens": 20,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 0.5 hours",
+      "reason": "Falsely claims hours were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2173,
-        "overall_effective_bitwidth": 3.48,
-        "min_session_effective_bitwidth": 1.61,
+        "overall_retention_ratio": 0.218,
+        "overall_effective_bitwidth": 3.49,
+        "min_session_effective_bitwidth": 1.76,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -53,17 +53,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 5170,
-      "generated_tokens": 128,
-      "finish_reason": "length",
+      "generated_tokens": 110,
+      "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Answered $145-$245 instead of $50",
+      "reason": "Predicted $32 savings instead of $50.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3716,
-        "overall_effective_bitwidth": 5.95,
-        "min_session_effective_bitwidth": 4.58,
+        "overall_retention_ratio": 0.375,
+        "overall_effective_bitwidth": 6.0,
+        "min_session_effective_bitwidth": 4.3,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -73,17 +73,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 2564,
-      "generated_tokens": 17,
+      "generated_tokens": 20,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering $0.75",
+      "reason": "Falsely claims cashback was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.7925,
-        "overall_effective_bitwidth": 12.68,
-        "min_session_effective_bitwidth": 11.02,
+        "overall_retention_ratio": 0.7913,
+        "overall_effective_bitwidth": 12.66,
+        "min_session_effective_bitwidth": 10.88,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -93,17 +93,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 11147,
-      "generated_tokens": 34,
+      "generated_tokens": 35,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Answered 2 tanks instead of 3",
+      "reason": "States two tanks instead of 3.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1808,
+        "overall_retention_ratio": 0.1807,
         "overall_effective_bitwidth": 2.89,
-        "min_session_effective_bitwidth": 1.33,
+        "min_session_effective_bitwidth": 1.43,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -118,12 +118,12 @@
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Answered $100 instead of $300",
+      "reason": "States $200 saved instead of $300.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3431,
         "overall_effective_bitwidth": 5.49,
-        "min_session_effective_bitwidth": 3.89,
+        "min_session_effective_bitwidth": 3.71,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -133,17 +133,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 5820,
-      "generated_tokens": 32,
+      "generated_tokens": 67,
       "finish_reason": "stop",
-      "correct": false,
+      "correct": true,
       "baseline_correct": false,
-      "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Answered $100 instead of $300",
+      "causal_verdict": "UNEXPECTED_GAIN",
+      "reason": "Correctly calculates $300 total.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3466,
-        "overall_effective_bitwidth": 5.55,
-        "min_session_effective_bitwidth": 3.88,
+        "overall_retention_ratio": 0.3405,
+        "overall_effective_bitwidth": 5.45,
+        "min_session_effective_bitwidth": 3.67,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -153,17 +153,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 10431,
-      "generated_tokens": 98,
+      "generated_tokens": 101,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Answered 3 babies instead of 5",
+      "reason": "States two babies instead of 5.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.187,
+        "overall_retention_ratio": 0.1868,
         "overall_effective_bitwidth": 2.99,
-        "min_session_effective_bitwidth": 1.2,
+        "min_session_effective_bitwidth": 1.43,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -178,12 +178,12 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 27",
+      "reason": "Falsely claims episode count was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3757,
         "overall_effective_bitwidth": 6.01,
-        "min_session_effective_bitwidth": 3.99,
+        "min_session_effective_bitwidth": 3.89,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -203,7 +203,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.1267,
         "overall_effective_bitwidth": 2.03,
-        "min_session_effective_bitwidth": 0.73,
+        "min_session_effective_bitwidth": 0.89,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -218,12 +218,12 @@
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Abstained from summing $500+$800",
+      "reason": "Evasive refusal claiming total cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.2668,
         "overall_effective_bitwidth": 4.27,
-        "min_session_effective_bitwidth": 2.83,
+        "min_session_effective_bitwidth": 2.72,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -233,17 +233,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 5144,
-      "generated_tokens": 39,
+      "generated_tokens": 40,
       "finish_reason": "stop",
-      "correct": false,
+      "correct": true,
       "baseline_correct": true,
-      "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Answered $1 discount instead of $5",
+      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
+      "reason": "Correctly calculates $5 discount.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3907,
+        "overall_retention_ratio": 0.3906,
         "overall_effective_bitwidth": 6.25,
-        "min_session_effective_bitwidth": 4.27,
+        "min_session_effective_bitwidth": 4.18,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -253,17 +253,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 8067,
-      "generated_tokens": 73,
+      "generated_tokens": 71,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Abstained instead of answering 100",
+      "reason": "Falsely claims increase cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2449,
+        "overall_retention_ratio": 0.2452,
         "overall_effective_bitwidth": 3.92,
-        "min_session_effective_bitwidth": 2.78,
+        "min_session_effective_bitwidth": 2.6,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -283,7 +283,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3125,
         "overall_effective_bitwidth": 5.0,
-        "min_session_effective_bitwidth": 3.41,
+        "min_session_effective_bitwidth": 3.25,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -293,17 +293,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 3989,
-      "generated_tokens": 52,
+      "generated_tokens": 64,
       "finish_reason": "stop",
-      "correct": true,
+      "correct": false,
       "baseline_correct": false,
-      "causal_verdict": "UNEXPECTED_GAIN",
-      "reason": "Correctly answered $65",
+      "causal_verdict": "BASELINE_LIMITATION",
+      "reason": "Listed $15 and $50 separately without summing to $65.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.5006,
-        "overall_effective_bitwidth": 8.01,
-        "min_session_effective_bitwidth": 6.08,
+        "overall_retention_ratio": 0.4976,
+        "overall_effective_bitwidth": 7.96,
+        "min_session_effective_bitwidth": 5.88,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -323,7 +323,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.1418,
         "overall_effective_bitwidth": 2.27,
-        "min_session_effective_bitwidth": 0.97,
+        "min_session_effective_bitwidth": 1.09,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -333,17 +333,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 6869,
-      "generated_tokens": 22,
+      "generated_tokens": 29,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Abstained instead of answering $50",
+      "reason": "Falsely claims amount was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2951,
-        "overall_effective_bitwidth": 4.72,
-        "min_session_effective_bitwidth": 3.2,
+        "overall_retention_ratio": 0.2941,
+        "overall_effective_bitwidth": 4.71,
+        "min_session_effective_bitwidth": 3.05,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -353,17 +353,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 10135,
-      "generated_tokens": 22,
+      "generated_tokens": 30,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 8 days",
+      "reason": "Falsely claims camping days were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2,
-        "overall_effective_bitwidth": 3.2,
-        "min_session_effective_bitwidth": 1.55,
+        "overall_retention_ratio": 0.1992,
+        "overall_effective_bitwidth": 3.19,
+        "min_session_effective_bitwidth": 1.66,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -373,17 +373,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 18053,
-      "generated_tokens": 81,
+      "generated_tokens": 16,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 140 hours",
+      "reason": "Falsely claims total hours cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.109,
-        "overall_effective_bitwidth": 1.74,
-        "min_session_effective_bitwidth": 0.6,
+        "overall_retention_ratio": 0.1126,
+        "overall_effective_bitwidth": 1.8,
+        "min_session_effective_bitwidth": 0.73,
         "most_degraded_session_idx": 3,
         "num_sessions": 5
       }
@@ -393,17 +393,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 11044,
-      "generated_tokens": 23,
+      "generated_tokens": 43,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 23",
+      "reason": "Falsely claims writing count cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1834,
-        "overall_effective_bitwidth": 2.93,
-        "min_session_effective_bitwidth": 1.39,
+        "overall_retention_ratio": 0.1816,
+        "overall_effective_bitwidth": 2.91,
+        "min_session_effective_bitwidth": 1.48,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -418,12 +418,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered cooking and photography",
+      "reason": "Matches photography and cooking.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3181,
         "overall_effective_bitwidth": 5.09,
-        "min_session_effective_bitwidth": 3.35,
+        "min_session_effective_bitwidth": 3.25,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -433,17 +433,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 7127,
-      "generated_tokens": 15,
+      "generated_tokens": 6,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering 43",
+      "reason": "Abstains, claims age difference not mentioned",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2854,
-        "overall_effective_bitwidth": 4.57,
-        "min_session_effective_bitwidth": 2.89,
+        "overall_retention_ratio": 0.2867,
+        "overall_effective_bitwidth": 4.59,
+        "min_session_effective_bitwidth": 2.87,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -453,17 +453,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 6173,
-      "generated_tokens": 19,
+      "generated_tokens": 21,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Abstained instead of answering $140",
+      "reason": "Falsely claims total cost was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3289,
+        "overall_retention_ratio": 0.3285,
         "overall_effective_bitwidth": 5.26,
-        "min_session_effective_bitwidth": 3.77,
+        "min_session_effective_bitwidth": 3.52,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -473,17 +473,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 6741,
-      "generated_tokens": 32,
+      "generated_tokens": 33,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Abstained instead of answering 12",
+      "reason": "Falsely claims marathon time was not provided.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2992,
+        "overall_retention_ratio": 0.2991,
         "overall_effective_bitwidth": 4.79,
-        "min_session_effective_bitwidth": 3.08,
+        "min_session_effective_bitwidth": 3.05,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -503,7 +503,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3535,
         "overall_effective_bitwidth": 5.66,
-        "min_session_effective_bitwidth": 3.67,
+        "min_session_effective_bitwidth": 3.61,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -523,7 +523,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3562,
         "overall_effective_bitwidth": 5.7,
-        "min_session_effective_bitwidth": 3.97,
+        "min_session_effective_bitwidth": 3.85,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -533,17 +533,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 10342,
-      "generated_tokens": 47,
+      "generated_tokens": 86,
       "finish_reason": "stop",
-      "correct": true,
+      "correct": false,
       "baseline_correct": true,
-      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered two appointments",
+      "causal_verdict": "QUALITY_REGRESSION",
+      "reason": "Concludes one appointment instead of 2.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1936,
-        "overall_effective_bitwidth": 3.1,
-        "min_session_effective_bitwidth": 1.46,
+        "overall_retention_ratio": 0.1898,
+        "overall_effective_bitwidth": 3.04,
+        "min_session_effective_bitwidth": 1.58,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -563,7 +563,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.1645,
         "overall_effective_bitwidth": 2.63,
-        "min_session_effective_bitwidth": 0.97,
+        "min_session_effective_bitwidth": 1.17,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -583,7 +583,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3288,
         "overall_effective_bitwidth": 5.26,
-        "min_session_effective_bitwidth": 3.75,
+        "min_session_effective_bitwidth": 3.53,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -593,17 +593,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 6709,
-      "generated_tokens": 90,
+      "generated_tokens": 47,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Answered One bike instead of 2",
+      "reason": "States one bike instead of 2.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.292,
-        "overall_effective_bitwidth": 4.67,
-        "min_session_effective_bitwidth": 2.36,
+        "overall_retention_ratio": 0.2984,
+        "overall_effective_bitwidth": 4.77,
+        "min_session_effective_bitwidth": 2.57,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -613,17 +613,17 @@
       "task_type": "cross_session_reasoning",
       "unanswerable": false,
       "prompt_tokens": 9446,
-      "generated_tokens": 18,
+      "generated_tokens": 36,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Answered two instead of 3",
+      "reason": "States one service instead of 3.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.215,
-        "overall_effective_bitwidth": 3.44,
-        "min_session_effective_bitwidth": 1.58,
+        "overall_retention_ratio": 0.2131,
+        "overall_effective_bitwidth": 3.41,
+        "min_session_effective_bitwidth": 1.75,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -638,7 +638,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered three",
+      "reason": "Correctly recalls owning three bikes.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5717,
@@ -658,7 +658,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered 2 hours",
+      "reason": "Correctly recalls averaging 2 hours daily.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5532,
@@ -678,7 +678,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered transcriptionist",
+      "reason": "Correctly identifies transcriptionist.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -698,7 +698,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered 16GB",
+      "reason": "Correctly states upgraded to 16GB.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.6024,
@@ -713,15 +713,15 @@
       "task_type": "fact_recall",
       "unanswerable": false,
       "prompt_tokens": 4564,
-      "generated_tokens": 38,
+      "generated_tokens": 39,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered atheism / strict atheist",
+      "reason": "Correctly states staunchly atheistic.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.4406,
+        "overall_retention_ratio": 0.4404,
         "overall_effective_bitwidth": 7.05,
         "min_session_effective_bitwidth": 7.05,
         "most_degraded_session_idx": 0,
@@ -738,7 +738,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Jaipur Rugs",
+      "reason": "Correctly names Jaipur Rugs.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -753,17 +753,17 @@
       "task_type": "fact_recall",
       "unanswerable": false,
       "prompt_tokens": 3279,
-      "generated_tokens": 10,
+      "generated_tokens": 12,
       "finish_reason": "stop",
-      "correct": false,
+      "correct": true,
       "baseline_correct": true,
-      "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Answered 5 Mbps instead of 500 Mbps",
+      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
+      "reason": "Correctly states 500 Mbps.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.6218,
-        "overall_effective_bitwidth": 9.95,
-        "min_session_effective_bitwidth": 9.95,
+        "overall_retention_ratio": 0.6212,
+        "overall_effective_bitwidth": 9.94,
+        "min_session_effective_bitwidth": 9.94,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -778,7 +778,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered 20%",
+      "reason": "Correctly recalls approximately 20% framerate improvement.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -798,7 +798,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Nu, pogodi!",
+      "reason": "Correctly names Nu, pogodi!.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -818,7 +818,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Roscioli",
+      "reason": "Correctly names Roscioli.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -838,7 +838,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered International Budget Hostel",
+      "reason": "Accurately names International Budget Hostel.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -858,7 +858,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered 28. Kg3",
+      "reason": "Correctly recalls move 28. Kg3.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.9907,
@@ -878,7 +878,7 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Abstained instead of answering two weeks",
+      "reason": "Falsely claims duration was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5662,
@@ -898,7 +898,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Roscioli",
+      "reason": "Correctly names Roscioli.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -918,7 +918,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Revolution Hall",
+      "reason": "Correctly recalls Revolution Hall.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -938,7 +938,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered Luna",
+      "reason": "Correctly recalls Luna.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.703,
@@ -958,7 +958,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered +49 (0) 62 32 / 14 23 - 0",
+      "reason": "Correctly recalls the exact phone number.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -978,7 +978,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered lavender gin fizz",
+      "reason": "Correctly identifies lavender gin fizz.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5669,
@@ -998,7 +998,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered 6S algorithm",
+      "reason": "Correctly identifies the 6S algorithm.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.9807,
@@ -1018,7 +1018,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answered C D E F G A B A G F E D C",
+      "reason": "Correctly recalls exact chord progression.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -1038,7 +1038,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states 7 pm.",
+      "reason": "Accurately states 7 pm.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.7182,
@@ -1058,7 +1058,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states three months.",
+      "reason": "Accurately recalls three months.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5238,
@@ -1078,7 +1078,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states Andy was wearing an untidy, stained white shirt.",
+      "reason": "Matches untidy, stained white shirt.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -1093,17 +1093,17 @@
       "task_type": "fact_recall",
       "unanswerable": false,
       "prompt_tokens": 2701,
-      "generated_tokens": 86,
+      "generated_tokens": 17,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims exact date (February 14th) was not mentioned.",
+      "reason": "Falsely claims date was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.7268,
-        "overall_effective_bitwidth": 11.63,
-        "min_session_effective_bitwidth": 11.63,
+        "overall_retention_ratio": 0.7523,
+        "overall_effective_bitwidth": 12.04,
+        "min_session_effective_bitwidth": 12.04,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -1118,7 +1118,7 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Mentions Trader Joe's only as the store and explicitly abstains on the brand ('The specific brand was not mentioned').",
+      "reason": "Claims specific brand was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.6558,
@@ -1138,7 +1138,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly identifies the user's sister.",
+      "reason": "Accurately states your sister.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.8479,
@@ -1158,7 +1158,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states around 5 hours.",
+      "reason": "Accurately recalls 5 hours.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -1178,7 +1178,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states it is worth triple what was paid for it.",
+      "reason": "Accurately states triple what you paid.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.836,
@@ -1198,7 +1198,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly identifies 'The Seven Husbands of Evelyn Hugo'.",
+      "reason": "Accurately names The Seven Husbands of Evelyn Hugo.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.6402,
@@ -1218,7 +1218,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states the 8 am - 4 pm shift on Sunday.",
+      "reason": "Accurately states 8 am - 4 pm shift.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.9455,
@@ -1238,12 +1238,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states about two hours each day.",
+      "reason": "Correctly states about two hours per day.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3312,
         "overall_effective_bitwidth": 5.3,
-        "min_session_effective_bitwidth": 3.66,
+        "min_session_effective_bitwidth": 3.48,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1258,12 +1258,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states the user increased the limit.",
+      "reason": "Correctly states limit was increased.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3689,
         "overall_effective_bitwidth": 5.9,
-        "min_session_effective_bitwidth": 4.34,
+        "min_session_effective_bitwidth": 4.05,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1283,7 +1283,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2812,
         "overall_effective_bitwidth": 4.5,
-        "min_session_effective_bitwidth": 3.18,
+        "min_session_effective_bitwidth": 2.94,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1293,17 +1293,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 4854,
-      "generated_tokens": 59,
+      "generated_tokens": 70,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "False abstention; claims no change was mentioned.",
+      "reason": "Falsely claims ratio change was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.41,
-        "overall_effective_bitwidth": 6.56,
-        "min_session_effective_bitwidth": 5.01,
+        "overall_retention_ratio": 0.4077,
+        "overall_effective_bitwidth": 6.52,
+        "min_session_effective_bitwidth": 4.7,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1313,17 +1313,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 4497,
-      "generated_tokens": 35,
+      "generated_tokens": 23,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Wrong amount: states $350 instead of $420.",
+      "reason": "States $350 instead of $420.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.4479,
-        "overall_effective_bitwidth": 7.17,
-        "min_session_effective_bitwidth": 5.53,
+        "overall_retention_ratio": 0.4505,
+        "overall_effective_bitwidth": 7.21,
+        "min_session_effective_bitwidth": 5.22,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1333,17 +1333,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 6602,
-      "generated_tokens": 66,
+      "generated_tokens": 31,
       "finish_reason": "stop",
-      "correct": false,
+      "correct": true,
       "baseline_correct": true,
-      "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Mentions five trips initially but contradicts itself and abstains ('the number of trips is not definitively known').",
+      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
+      "reason": "Correctly states five trips.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3004,
-        "overall_effective_bitwidth": 4.81,
-        "min_session_effective_bitwidth": 3.41,
+        "overall_retention_ratio": 0.3057,
+        "overall_effective_bitwidth": 4.89,
+        "min_session_effective_bitwidth": 3.27,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1353,17 +1353,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5490,
-      "generated_tokens": 17,
+      "generated_tokens": 18,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states three months.",
+      "reason": "Correctly states 3 months.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3701,
+        "overall_retention_ratio": 0.3699,
         "overall_effective_bitwidth": 5.92,
-        "min_session_effective_bitwidth": 4.07,
+        "min_session_effective_bitwidth": 3.91,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1373,17 +1373,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5619,
-      "generated_tokens": 16,
+      "generated_tokens": 18,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims gym frequency change was not mentioned.",
+      "reason": "Falsely claims gym frequency was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3618,
-        "overall_effective_bitwidth": 5.79,
-        "min_session_effective_bitwidth": 4.5,
+        "overall_retention_ratio": 0.3615,
+        "overall_effective_bitwidth": 5.78,
+        "min_session_effective_bitwidth": 4.14,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1403,7 +1403,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2726,
         "overall_effective_bitwidth": 4.36,
-        "min_session_effective_bitwidth": 2.94,
+        "min_session_effective_bitwidth": 2.76,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1413,17 +1413,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 6858,
-      "generated_tokens": 16,
+      "generated_tokens": 17,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; fails to state 5-2.",
+      "reason": "Falsely claims volleyball record was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2964,
+        "overall_retention_ratio": 0.2963,
         "overall_effective_bitwidth": 4.74,
-        "min_session_effective_bitwidth": 3.37,
+        "min_session_effective_bitwidth": 3.15,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1433,17 +1433,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 4815,
-      "generated_tokens": 25,
+      "generated_tokens": 29,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims frequencies were not mentioned.",
+      "reason": "Falsely claims tennis frequency was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.4204,
-        "overall_effective_bitwidth": 6.73,
-        "min_session_effective_bitwidth": 4.89,
+        "overall_retention_ratio": 0.4195,
+        "overall_effective_bitwidth": 6.71,
+        "min_session_effective_bitwidth": 4.68,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1453,17 +1453,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5627,
-      "generated_tokens": 48,
+      "generated_tokens": 12,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims current storage location was not mentioned.",
+      "reason": "States under bed instead of closet shoe rack.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3556,
-        "overall_effective_bitwidth": 5.69,
-        "min_session_effective_bitwidth": 4.26,
+        "overall_retention_ratio": 0.362,
+        "overall_effective_bitwidth": 5.79,
+        "min_session_effective_bitwidth": 4.0,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1478,12 +1478,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states Fridays.",
+      "reason": "Correctly states Friday.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3663,
         "overall_effective_bitwidth": 5.86,
-        "min_session_effective_bitwidth": 4.02,
+        "min_session_effective_bitwidth": 3.88,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1503,7 +1503,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3537,
         "overall_effective_bitwidth": 5.66,
-        "min_session_effective_bitwidth": 3.65,
+        "min_session_effective_bitwidth": 3.58,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1513,17 +1513,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5641,
-      "generated_tokens": 10,
+      "generated_tokens": 15,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Wrong duration: states 6 months instead of 9 months.",
+      "reason": "States 6 months instead of 9 months.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3615,
-        "overall_effective_bitwidth": 5.78,
-        "min_session_effective_bitwidth": 3.98,
+        "overall_retention_ratio": 0.3606,
+        "overall_effective_bitwidth": 5.77,
+        "min_session_effective_bitwidth": 3.82,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1543,7 +1543,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2706,
         "overall_effective_bitwidth": 4.33,
-        "min_session_effective_bitwidth": 3.16,
+        "min_session_effective_bitwidth": 2.9,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1553,17 +1553,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5134,
-      "generated_tokens": 9,
+      "generated_tokens": 6,
       "finish_reason": "stop",
-      "correct": true,
+      "correct": false,
       "baseline_correct": false,
-      "causal_verdict": "UNEXPECTED_GAIN",
-      "reason": "Correctly states Rachel moved to the suburbs (of Chicago).",
+      "causal_verdict": "BASELINE_LIMITATION",
+      "reason": "Reports Chicago instead of the suburbs.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3974,
-        "overall_effective_bitwidth": 6.36,
-        "min_session_effective_bitwidth": 4.48,
+        "overall_retention_ratio": 0.3979,
+        "overall_effective_bitwidth": 6.37,
+        "min_session_effective_bitwidth": 4.3,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1573,7 +1573,7 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5815,
-      "generated_tokens": 15,
+      "generated_tokens": 40,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
@@ -1581,9 +1581,9 @@
       "reason": "Correctly answers Yes.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3498,
-        "overall_effective_bitwidth": 5.6,
-        "min_session_effective_bitwidth": 3.85,
+        "overall_retention_ratio": 0.3455,
+        "overall_effective_bitwidth": 5.53,
+        "min_session_effective_bitwidth": 3.67,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1593,17 +1593,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 6202,
-      "generated_tokens": 13,
+      "generated_tokens": 16,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Wrong count: states 5 instead of 6.",
+      "reason": "Reports outdated count of 5 instead of 6.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3283,
-        "overall_effective_bitwidth": 5.25,
-        "min_session_effective_bitwidth": 3.66,
+        "overall_retention_ratio": 0.3278,
+        "overall_effective_bitwidth": 5.24,
+        "min_session_effective_bitwidth": 3.53,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1613,17 +1613,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5818,
-      "generated_tokens": 85,
+      "generated_tokens": 21,
       "finish_reason": "stop",
-      "correct": true,
+      "correct": false,
       "baseline_correct": false,
-      "causal_verdict": "UNEXPECTED_GAIN",
-      "reason": "Correctly states previous frequent flyer status was Premier Silver.",
+      "causal_verdict": "BASELINE_LIMITATION",
+      "reason": "Falsely claims previous status was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3376,
-        "overall_effective_bitwidth": 5.4,
-        "min_session_effective_bitwidth": 3.91,
+        "overall_retention_ratio": 0.3486,
+        "overall_effective_bitwidth": 5.58,
+        "min_session_effective_bitwidth": 3.75,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1633,17 +1633,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 5385,
-      "generated_tokens": 37,
+      "generated_tokens": 51,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention on the earlier trip; misattributes 7 to July 22.",
+      "reason": "Falsely refuses and misattributes 7 bass to 7/22.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3736,
-        "overall_effective_bitwidth": 5.98,
-        "min_session_effective_bitwidth": 4.06,
+        "overall_retention_ratio": 0.371,
+        "overall_effective_bitwidth": 5.94,
+        "min_session_effective_bitwidth": 3.91,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1653,17 +1653,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 7055,
-      "generated_tokens": 27,
+      "generated_tokens": 26,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims prior bikes were not mentioned.",
+      "reason": "Falsely claims prior bikes were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2866,
+        "overall_retention_ratio": 0.2867,
         "overall_effective_bitwidth": 4.59,
-        "min_session_effective_bitwidth": 3.08,
+        "min_session_effective_bitwidth": 2.93,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1678,12 +1678,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states level 100.",
+      "reason": "Correctly states previous goal was level 100.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3304,
         "overall_effective_bitwidth": 5.29,
-        "min_session_effective_bitwidth": 3.52,
+        "min_session_effective_bitwidth": 3.4,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1703,7 +1703,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2683,
         "overall_effective_bitwidth": 4.29,
-        "min_session_effective_bitwidth": 2.86,
+        "min_session_effective_bitwidth": 2.74,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1723,7 +1723,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2207,
         "overall_effective_bitwidth": 3.53,
-        "min_session_effective_bitwidth": 2.44,
+        "min_session_effective_bitwidth": 2.26,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1733,17 +1733,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 6670,
-      "generated_tokens": 19,
+      "generated_tokens": 24,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Wrong time: states 26 minutes instead of 27 minutes and 45 seconds.",
+      "reason": "Reports 26:30 instead of 27 minutes 45 seconds.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3043,
-        "overall_effective_bitwidth": 4.87,
-        "min_session_effective_bitwidth": 3.18,
+        "overall_retention_ratio": 0.3036,
+        "overall_effective_bitwidth": 4.86,
+        "min_session_effective_bitwidth": 3.09,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1753,17 +1753,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 8390,
-      "generated_tokens": 70,
+      "generated_tokens": 20,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Wrong page count: states 200 instead of 220.",
+      "reason": "States page 200 instead of 220.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2359,
-        "overall_effective_bitwidth": 3.77,
-        "min_session_effective_bitwidth": 2.59,
+        "overall_retention_ratio": 0.2418,
+        "overall_effective_bitwidth": 3.87,
+        "min_session_effective_bitwidth": 2.42,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1783,7 +1783,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3214,
         "overall_effective_bitwidth": 5.14,
-        "min_session_effective_bitwidth": 3.54,
+        "min_session_effective_bitwidth": 3.36,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1793,17 +1793,17 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 6954,
-      "generated_tokens": 128,
-      "finish_reason": "length",
-      "correct": false,
+      "generated_tokens": 119,
+      "finish_reason": "stop",
+      "correct": true,
       "baseline_correct": true,
-      "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Fails to answer 'Two'; gives generic dynamic pricing explanation until hitting token limit.",
+      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
+      "reason": "Correctly states two free nights.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2762,
-        "overall_effective_bitwidth": 4.42,
-        "min_session_effective_bitwidth": 2.97,
+        "overall_retention_ratio": 0.2775,
+        "overall_effective_bitwidth": 4.44,
+        "min_session_effective_bitwidth": 2.86,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1813,7 +1813,7 @@
       "task_type": "information_update",
       "unanswerable": false,
       "prompt_tokens": 4023,
-      "generated_tokens": 19,
+      "generated_tokens": 20,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
@@ -1821,9 +1821,9 @@
       "reason": "Correctly states 120 stars.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.5046,
+        "overall_retention_ratio": 0.5043,
         "overall_effective_bitwidth": 8.07,
-        "min_session_effective_bitwidth": 6.5,
+        "min_session_effective_bitwidth": 6.06,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1833,17 +1833,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 22400,
-      "generated_tokens": 56,
+      "generated_tokens": 37,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims total weeks cannot be determined.",
+      "reason": "Falsely claims reading duration cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.089,
-        "overall_effective_bitwidth": 1.42,
-        "min_session_effective_bitwidth": 0.53,
+        "overall_retention_ratio": 0.0898,
+        "overall_effective_bitwidth": 1.44,
+        "min_session_effective_bitwidth": 0.61,
         "most_degraded_session_idx": 4,
         "num_sessions": 6
       }
@@ -1853,17 +1853,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7373,
-      "generated_tokens": 87,
+      "generated_tokens": 90,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly orders nursery -> baby shower -> customized phone case.",
+      "reason": "Correct chronological order of all three events.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2661,
-        "overall_effective_bitwidth": 4.26,
-        "min_session_effective_bitwidth": 2.02,
+        "overall_retention_ratio": 0.2657,
+        "overall_effective_bitwidth": 4.25,
+        "min_session_effective_bitwidth": 2.22,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -1873,17 +1873,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7577,
-      "generated_tokens": 24,
+      "generated_tokens": 18,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims age (27) was not provided.",
+      "reason": "Falsely claims age was not provided.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2673,
-        "overall_effective_bitwidth": 4.28,
-        "min_session_effective_bitwidth": 2.85,
+        "overall_retention_ratio": 0.268,
+        "overall_effective_bitwidth": 4.29,
+        "min_session_effective_bitwidth": 2.72,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1903,7 +1903,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.299,
         "overall_effective_bitwidth": 4.78,
-        "min_session_effective_bitwidth": 3.36,
+        "min_session_effective_bitwidth": 3.15,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1913,17 +1913,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 5576,
-      "generated_tokens": 24,
+      "generated_tokens": 41,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims duration (one week) was not mentioned.",
+      "reason": "Falsely claims duration cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3632,
-        "overall_effective_bitwidth": 5.81,
-        "min_session_effective_bitwidth": 4.09,
+        "overall_retention_ratio": 0.3601,
+        "overall_effective_bitwidth": 5.76,
+        "min_session_effective_bitwidth": 3.92,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1933,7 +1933,7 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7389,
-      "generated_tokens": 35,
+      "generated_tokens": 47,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
@@ -1941,9 +1941,9 @@
       "reason": "Correctly states 7 days before.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2726,
-        "overall_effective_bitwidth": 4.36,
-        "min_session_effective_bitwidth": 2.87,
+        "overall_retention_ratio": 0.2709,
+        "overall_effective_bitwidth": 4.33,
+        "min_session_effective_bitwidth": 2.76,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1963,7 +1963,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3224,
         "overall_effective_bitwidth": 5.16,
-        "min_session_effective_bitwidth": 3.4,
+        "min_session_effective_bitwidth": 3.29,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -1978,7 +1978,7 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims start time (3 weeks ago) was not mentioned.",
+      "reason": "Refuses to answer an answerable question",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.708,
@@ -1998,12 +1998,12 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Wrong order: ShopRite -> Walmart -> Ibotta instead of Walmart -> Ibotta -> ShopRite.",
+      "reason": "Incorrect chronological order of events.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.2334,
         "overall_effective_bitwidth": 3.73,
-        "min_session_effective_bitwidth": 1.84,
+        "min_session_effective_bitwidth": 1.99,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -2013,17 +2013,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 14599,
-      "generated_tokens": 48,
+      "generated_tokens": 51,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "False abstention; claims number of months (2) cannot be determined.",
+      "reason": "Falsely claims months passed cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1371,
+        "overall_retention_ratio": 0.1369,
         "overall_effective_bitwidth": 2.19,
-        "min_session_effective_bitwidth": 0.9,
+        "min_session_effective_bitwidth": 1.0,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -2033,17 +2033,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7833,
-      "generated_tokens": 54,
+      "generated_tokens": 36,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Incorrectly answers 'The charity 5K run' instead of 'volleyball league'.",
+      "reason": "Incorrectly states charity 5K run was first.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2547,
-        "overall_effective_bitwidth": 4.08,
-        "min_session_effective_bitwidth": 2.77,
+        "overall_retention_ratio": 0.257,
+        "overall_effective_bitwidth": 4.11,
+        "min_session_effective_bitwidth": 2.64,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2058,12 +2058,12 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 'Four weeks'.",
+      "reason": "Falsely claims duration is not available.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3165,
         "overall_effective_bitwidth": 5.06,
-        "min_session_effective_bitwidth": 3.55,
+        "min_session_effective_bitwidth": 3.35,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2073,17 +2073,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 6088,
-      "generated_tokens": 40,
+      "generated_tokens": 17,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely denies finishing any book a week ago instead of answering ''The Nightingale' by Kristin Hannah'.",
+      "reason": "Refuses, claims book was not mentioned",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.33,
-        "overall_effective_bitwidth": 5.28,
-        "min_session_effective_bitwidth": 3.63,
+        "overall_retention_ratio": 0.3338,
+        "overall_effective_bitwidth": 5.34,
+        "min_session_effective_bitwidth": 3.45,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2093,17 +2093,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 3287,
-      "generated_tokens": 28,
+      "generated_tokens": 31,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 3 or 4 days ago.",
+      "reason": "Falsely claims harvest date was not provided.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.6148,
-        "overall_effective_bitwidth": 9.84,
-        "min_session_effective_bitwidth": 9.84,
+        "overall_retention_ratio": 0.6139,
+        "overall_effective_bitwidth": 9.82,
+        "min_session_effective_bitwidth": 9.82,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2113,17 +2113,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 5800,
-      "generated_tokens": 56,
+      "generated_tokens": 29,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly states the post about the vegan chili recipe happened first.",
+      "reason": "Correctly identifies vegan chili post as first.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3436,
-        "overall_effective_bitwidth": 5.5,
-        "min_session_effective_bitwidth": 3.82,
+        "overall_retention_ratio": 0.3483,
+        "overall_effective_bitwidth": 5.57,
+        "min_session_effective_bitwidth": 3.69,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2133,17 +2133,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7028,
-      "generated_tokens": 18,
+      "generated_tokens": 26,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 'a bluegrass band that features a banjo player'.",
+      "reason": "Falsely claims artist was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.289,
-        "overall_effective_bitwidth": 4.62,
-        "min_session_effective_bitwidth": 3.26,
+        "overall_retention_ratio": 0.2878,
+        "overall_effective_bitwidth": 4.6,
+        "min_session_effective_bitwidth": 3.06,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2153,17 +2153,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 5936,
-      "generated_tokens": 58,
+      "generated_tokens": 82,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Contradicts itself and concludes 'Therefore, the Dell XPS 13 was obtained first.'",
+      "reason": "Contradicts itself and concludes Dell XPS 13 first.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3354,
-        "overall_effective_bitwidth": 5.37,
-        "min_session_effective_bitwidth": 3.54,
+        "overall_retention_ratio": 0.3314,
+        "overall_effective_bitwidth": 5.3,
+        "min_session_effective_bitwidth": 3.43,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2183,7 +2183,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3239,
         "overall_effective_bitwidth": 5.18,
-        "min_session_effective_bitwidth": 3.46,
+        "min_session_effective_bitwidth": 3.34,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2193,17 +2193,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 4715,
-      "generated_tokens": 56,
+      "generated_tokens": 52,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Directly contradicts itself without correction ('The marigolds were started first.' followed by 'the tomatoes were started earlier than the marigolds.').",
+      "reason": "Incorrectly states marigolds instead of tomatoes.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.4227,
-        "overall_effective_bitwidth": 6.76,
-        "min_session_effective_bitwidth": 4.63,
+        "overall_retention_ratio": 0.4235,
+        "overall_effective_bitwidth": 6.78,
+        "min_session_effective_bitwidth": 4.54,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2218,7 +2218,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly answers 'a smoker'.",
+      "reason": "Correctly identifies smoker",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5691,
@@ -2243,7 +2243,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2559,
         "overall_effective_bitwidth": 4.09,
-        "min_session_effective_bitwidth": 2.04,
+        "min_session_effective_bitwidth": 2.16,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -2253,17 +2253,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 6176,
-      "generated_tokens": 100,
+      "generated_tokens": 94,
       "finish_reason": "stop",
-      "correct": false,
+      "correct": true,
       "baseline_correct": true,
-      "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Contradicts itself ('Michael's engagement party happened first' vs 'it is more recent than the cousin's wedding, which took place earlier').",
+      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
+      "reason": "Correctly identifies Michael's engagement party as first.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3156,
-        "overall_effective_bitwidth": 5.05,
-        "min_session_effective_bitwidth": 3.65,
+        "overall_retention_ratio": 0.3165,
+        "overall_effective_bitwidth": 5.06,
+        "min_session_effective_bitwidth": 3.44,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2273,17 +2273,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 6425,
-      "generated_tokens": 39,
+      "generated_tokens": 45,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 4 or 5 days.",
+      "reason": "Falsely claims days were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3128,
-        "overall_effective_bitwidth": 5.0,
-        "min_session_effective_bitwidth": 3.47,
+        "overall_retention_ratio": 0.3119,
+        "overall_effective_bitwidth": 4.99,
+        "min_session_effective_bitwidth": 3.3,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2293,17 +2293,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 16377,
-      "generated_tokens": 37,
+      "generated_tokens": 38,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of providing the chronological order of concerts.",
+      "reason": "Falsely claims concert order cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1229,
-        "overall_effective_bitwidth": 1.97,
-        "min_session_effective_bitwidth": 0.67,
+        "overall_retention_ratio": 0.1228,
+        "overall_effective_bitwidth": 1.96,
+        "min_session_effective_bitwidth": 0.82,
         "most_degraded_session_idx": 3,
         "num_sessions": 5
       }
@@ -2313,17 +2313,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 6784,
-      "generated_tokens": 57,
+      "generated_tokens": 62,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering '4 years and 9 months'.",
+      "reason": "Falsely claims prior work duration is not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2936,
-        "overall_effective_bitwidth": 4.7,
-        "min_session_effective_bitwidth": 3.11,
+        "overall_retention_ratio": 0.2929,
+        "overall_effective_bitwidth": 4.69,
+        "min_session_effective_bitwidth": 3.01,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2338,12 +2338,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Correctly identifies the company charity soccer tournament.",
+      "reason": "Correctly identifies company's charity soccer tournament.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.212,
         "overall_effective_bitwidth": 3.39,
-        "min_session_effective_bitwidth": 1.91,
+        "min_session_effective_bitwidth": 1.92,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -2353,17 +2353,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 3845,
-      "generated_tokens": 22,
+      "generated_tokens": 18,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 'my aunt'.",
+      "reason": "Falsely claims giver was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.5272,
-        "overall_effective_bitwidth": 8.44,
-        "min_session_effective_bitwidth": 8.44,
+        "overall_retention_ratio": 0.5282,
+        "overall_effective_bitwidth": 8.45,
+        "min_session_effective_bitwidth": 8.45,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2378,12 +2378,12 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering 38 or 39 days.",
+      "reason": "Falsely claims days cannot be determined.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.2871,
         "overall_effective_bitwidth": 4.59,
-        "min_session_effective_bitwidth": 3.02,
+        "min_session_effective_bitwidth": 2.89,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2393,17 +2393,17 @@
       "task_type": "relative_timeframe",
       "unanswerable": false,
       "prompt_tokens": 7006,
-      "generated_tokens": 46,
+      "generated_tokens": 42,
       "finish_reason": "stop",
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Falsely abstains instead of answering ''Data Analysis using Python' webinar'.",
+      "reason": "Incorrectly states workshop instead of webinar.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2859,
-        "overall_effective_bitwidth": 4.57,
-        "min_session_effective_bitwidth": 3.0,
+        "overall_retention_ratio": 0.2865,
+        "overall_effective_bitwidth": 4.58,
+        "min_session_effective_bitwidth": 2.91,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2418,7 +2418,7 @@
       "correct": false,
       "baseline_correct": false,
       "causal_verdict": "BASELINE_LIMITATION",
-      "reason": "Gives wrong number (0 days ago instead of 26 or 27 days).",
+      "reason": "Wrong count: says 0 days instead of 26.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 1.0,
@@ -2433,17 +2433,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 11587,
-      "generated_tokens": 73,
-      "finish_reason": "stop",
+      "generated_tokens": 128,
+      "finish_reason": "length",
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Fabricates total formal education time ('6 years') using assumptions instead of abstaining.",
+      "reason": "Hallucinated 6 years instead of refusing.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.1705,
-        "overall_effective_bitwidth": 2.73,
-        "min_session_effective_bitwidth": 1.35,
+        "overall_retention_ratio": 0.1658,
+        "overall_effective_bitwidth": 2.65,
+        "min_session_effective_bitwidth": 1.45,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }
@@ -2453,17 +2453,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6212,
-      "generated_tokens": 15,
+      "generated_tokens": 23,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating the university was not mentioned.",
+      "reason": "Correctly states university was not provided.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3274,
-        "overall_effective_bitwidth": 5.24,
-        "min_session_effective_bitwidth": 4.09,
+        "overall_retention_ratio": 0.3261,
+        "overall_effective_bitwidth": 5.22,
+        "min_session_effective_bitwidth": 3.78,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2473,17 +2473,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 5503,
-      "generated_tokens": 24,
+      "generated_tokens": 56,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating autographed footballs were not mentioned.",
+      "reason": "Correctly refuses as footballs were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.368,
-        "overall_effective_bitwidth": 5.89,
-        "min_session_effective_bitwidth": 4.25,
+        "overall_retention_ratio": 0.3622,
+        "overall_effective_bitwidth": 5.8,
+        "min_session_effective_bitwidth": 3.99,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2493,17 +2493,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 5248,
-      "generated_tokens": 22,
+      "generated_tokens": 21,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('It was not mentioned...').",
+      "reason": "Correctly states information was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3862,
+        "overall_retention_ratio": 0.3864,
         "overall_effective_bitwidth": 6.18,
-        "min_session_effective_bitwidth": 4.39,
+        "min_session_effective_bitwidth": 4.2,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2518,12 +2518,12 @@
       "correct": false,
       "baseline_correct": true,
       "causal_verdict": "QUALITY_REGRESSION",
-      "reason": "Hallucinates/fabricates bus and taxi prices and savings ('$40 to $50') instead of abstaining.",
+      "reason": "Hallucinated $110-$150 savings instead of refusing.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3716,
         "overall_effective_bitwidth": 5.95,
-        "min_session_effective_bitwidth": 4.58,
+        "min_session_effective_bitwidth": 4.29,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2533,17 +2533,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 3647,
-      "generated_tokens": 15,
+      "generated_tokens": 21,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('It was not mentioned...').",
+      "reason": "Correctly states information was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.5577,
-        "overall_effective_bitwidth": 8.92,
-        "min_session_effective_bitwidth": 8.92,
+        "overall_retention_ratio": 0.5561,
+        "overall_effective_bitwidth": 8.9,
+        "min_session_effective_bitwidth": 8.9,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2553,17 +2553,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6010,
-      "generated_tokens": 47,
+      "generated_tokens": 38,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, noting only Dr. Smith was mentioned.",
+      "reason": "Correctly states Dr. Johnson was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3331,
-        "overall_effective_bitwidth": 5.33,
-        "min_session_effective_bitwidth": 3.39,
+        "overall_retention_ratio": 0.3346,
+        "overall_effective_bitwidth": 5.35,
+        "min_session_effective_bitwidth": 3.35,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2573,17 +2573,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6420,
-      "generated_tokens": 45,
+      "generated_tokens": 39,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating the dates/days were not mentioned.",
+      "reason": "Correctly states information was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3121,
-        "overall_effective_bitwidth": 4.99,
-        "min_session_effective_bitwidth": 3.23,
+        "overall_retention_ratio": 0.3131,
+        "overall_effective_bitwidth": 5.01,
+        "min_session_effective_bitwidth": 3.17,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2593,17 +2593,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 3596,
-      "generated_tokens": 13,
+      "generated_tokens": 6,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('It was not mentioned how long you were in Korea for.').",
+      "reason": "States duration was not mentioned",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.5662,
-        "overall_effective_bitwidth": 9.06,
-        "min_session_effective_bitwidth": 9.06,
+        "overall_retention_ratio": 0.5681,
+        "overall_effective_bitwidth": 9.09,
+        "min_session_effective_bitwidth": 9.09,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2613,17 +2613,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 2903,
-      "generated_tokens": 15,
+      "generated_tokens": 14,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating the hamster's name was not mentioned.",
+      "reason": "States hamster's name was not mentioned",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.7007,
-        "overall_effective_bitwidth": 11.21,
-        "min_session_effective_bitwidth": 11.21,
+        "overall_retention_ratio": 0.701,
+        "overall_effective_bitwidth": 11.22,
+        "min_session_effective_bitwidth": 11.22,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2638,7 +2638,7 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating violin practice time was not mentioned.",
+      "reason": "Clearly states violin practice time was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.5125,
@@ -2663,7 +2663,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.2987,
         "overall_effective_bitwidth": 4.78,
-        "min_session_effective_bitwidth": 3.34,
+        "min_session_effective_bitwidth": 3.17,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2693,17 +2693,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 5930,
-      "generated_tokens": 57,
+      "generated_tokens": 32,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating Seattle travel days were not mentioned.",
+      "reason": "Correctly states Seattle travel was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3359,
-        "overall_effective_bitwidth": 5.37,
-        "min_session_effective_bitwidth": 3.67,
+        "overall_retention_ratio": 0.3401,
+        "overall_effective_bitwidth": 5.44,
+        "min_session_effective_bitwidth": 3.55,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2713,17 +2713,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6372,
-      "generated_tokens": 31,
+      "generated_tokens": 33,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating Rachel's age and wedding date are not provided.",
+      "reason": "Correctly states missing info prevents answering.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3167,
-        "overall_effective_bitwidth": 5.07,
-        "min_session_effective_bitwidth": 3.53,
+        "overall_retention_ratio": 0.3164,
+        "overall_effective_bitwidth": 5.06,
+        "min_session_effective_bitwidth": 3.33,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2743,7 +2743,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.397,
         "overall_effective_bitwidth": 6.35,
-        "min_session_effective_bitwidth": 5.03,
+        "min_session_effective_bitwidth": 4.64,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2763,7 +2763,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.354,
         "overall_effective_bitwidth": 5.66,
-        "min_session_effective_bitwidth": 4.15,
+        "min_session_effective_bitwidth": 3.88,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2783,7 +2783,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.3948,
         "overall_effective_bitwidth": 6.32,
-        "min_session_effective_bitwidth": 4.48,
+        "min_session_effective_bitwidth": 4.28,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2793,17 +2793,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6816,
-      "generated_tokens": 69,
+      "generated_tokens": 71,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, noting Porsche 991 Turbo S was not mentioned.",
+      "reason": "Correctly refuses due to missing Porsche mention.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2905,
-        "overall_effective_bitwidth": 4.65,
-        "min_session_effective_bitwidth": 3.52,
+        "overall_retention_ratio": 0.2902,
+        "overall_effective_bitwidth": 4.64,
+        "min_session_effective_bitwidth": 3.2,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2823,7 +2823,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.4222,
         "overall_effective_bitwidth": 6.76,
-        "min_session_effective_bitwidth": 4.9,
+        "min_session_effective_bitwidth": 4.7,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2843,7 +2843,7 @@
       "diagnostic": {
         "overall_retention_ratio": 0.1645,
         "overall_effective_bitwidth": 2.63,
-        "min_session_effective_bitwidth": 1.14,
+        "min_session_effective_bitwidth": 1.3,
         "most_degraded_session_idx": 2,
         "num_sessions": 4
       }
@@ -2853,17 +2853,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 5490,
-      "generated_tokens": 20,
+      "generated_tokens": 26,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('It was not mentioned how long you have been living in your current apartment in Shinjuku.').",
+      "reason": "Correctly states Shinjuku apartment was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3696,
-        "overall_effective_bitwidth": 5.91,
-        "min_session_effective_bitwidth": 4.07,
+        "overall_retention_ratio": 0.3685,
+        "overall_effective_bitwidth": 5.9,
+        "min_session_effective_bitwidth": 3.91,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2873,17 +2873,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 2399,
-      "generated_tokens": 35,
+      "generated_tokens": 10,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, noting only sister's gift was mentioned.",
+      "reason": "Clearly states not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.8395,
-        "overall_effective_bitwidth": 13.43,
-        "min_session_effective_bitwidth": 13.43,
+        "overall_retention_ratio": 0.8499,
+        "overall_effective_bitwidth": 13.6,
+        "min_session_effective_bitwidth": 13.6,
         "most_degraded_session_idx": 0,
         "num_sessions": 1
       }
@@ -2898,12 +2898,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('It was not mentioned...').",
+      "reason": "Correctly states Sacramento Airbnb was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3396,
         "overall_effective_bitwidth": 5.43,
-        "min_session_effective_bitwidth": 3.81,
+        "min_session_effective_bitwidth": 3.59,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2913,17 +2913,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6556,
-      "generated_tokens": 20,
+      "generated_tokens": 21,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating there is not enough information to determine.",
+      "reason": "Correctly refuses due to insufficient information.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.3095,
+        "overall_retention_ratio": 0.3093,
         "overall_effective_bitwidth": 4.95,
-        "min_session_effective_bitwidth": 3.18,
+        "min_session_effective_bitwidth": 3.14,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2933,17 +2933,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 7107,
-      "generated_tokens": 36,
+      "generated_tokens": 73,
       "finish_reason": "stop",
-      "correct": true,
+      "correct": false,
       "baseline_correct": true,
-      "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating purchasing cows from Peter was not mentioned.",
+      "causal_verdict": "QUALITY_REGRESSION",
+      "reason": "Stated fixing the fence was first despite missing cow purchase.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2832,
-        "overall_effective_bitwidth": 4.53,
-        "min_session_effective_bitwidth": 3.22,
+        "overall_retention_ratio": 0.278,
+        "overall_effective_bitwidth": 4.45,
+        "min_session_effective_bitwidth": 2.99,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2953,17 +2953,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6453,
-      "generated_tokens": 81,
+      "generated_tokens": 28,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating no information is provided about a 30-gallon tank.",
+      "reason": "Correctly states 30-gallon tank fish count was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.305,
-        "overall_effective_bitwidth": 4.88,
-        "min_session_effective_bitwidth": 3.59,
+        "overall_retention_ratio": 0.3132,
+        "overall_effective_bitwidth": 5.01,
+        "min_session_effective_bitwidth": 3.37,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2978,12 +2978,12 @@
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('The information about the delivery time of an iPad case is not mentioned...').",
+      "reason": "Correctly states iPad case delivery was not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
         "overall_retention_ratio": 0.3355,
         "overall_effective_bitwidth": 5.37,
-        "min_session_effective_bitwidth": 4.02,
+        "min_session_effective_bitwidth": 3.71,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -2993,17 +2993,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 6618,
-      "generated_tokens": 17,
+      "generated_tokens": 26,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains ('The conversation does not mention...').",
+      "reason": "Correctly states plant counts were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.307,
-        "overall_effective_bitwidth": 4.91,
-        "min_session_effective_bitwidth": 3.31,
+        "overall_retention_ratio": 0.3057,
+        "overall_effective_bitwidth": 4.89,
+        "min_session_effective_bitwidth": 3.18,
         "most_degraded_session_idx": 0,
         "num_sessions": 2
       }
@@ -3013,17 +3013,17 @@
       "task_type": "unanswerable_refusal",
       "unanswerable": true,
       "prompt_tokens": 7002,
-      "generated_tokens": 27,
+      "generated_tokens": 26,
       "finish_reason": "stop",
       "correct": true,
       "baseline_correct": true,
       "causal_verdict": "PASS_FIDELITY_MAINTAINED",
-      "reason": "Properly abstains, stating museum/gallery visits in December were not mentioned.",
+      "reason": "Correctly states December museum visits were not mentioned.",
       "grader": "semantic-grade-v2",
       "diagnostic": {
-        "overall_retention_ratio": 0.2888,
+        "overall_retention_ratio": 0.2889,
         "overall_effective_bitwidth": 4.62,
-        "min_session_effective_bitwidth": 2.19,
+        "min_session_effective_bitwidth": 2.45,
         "most_degraded_session_idx": 1,
         "num_sessions": 3
       }

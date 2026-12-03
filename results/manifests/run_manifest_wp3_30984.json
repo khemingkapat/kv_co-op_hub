@@ -1,0 +1,302 @@
+{
+  "manifest_version": "1.0",
+  "generated_at_utc": "2026-11-30T07:03:19.032286+00:00",
+  "work_package": "WP-3",
+  "slurm_job_id": "30984 (all 9) + 31056 (epicache) + 31058 (infinigen)",
+  "source_repository": {
+    "repo": "khemingkapat/kv_bench",
+    "branch": "main",
+    "commit_sha": "1cdd9db7a1448fa1768228a0e280c25023ea5604",
+    "pr": "#61 (fix/wp3-paper-fidelity-all9 merged)"
+  },
+  "execution_environment": {
+    "node": "gpu01",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "process_allocator_cap_gib": 16.0,
+    "backend": "pytorch_sdpa",
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "context_length_target": 32768
+  },
+  "notes": {
+    "arkvale": "Completed LongMemEval (150q), NIAH (2K/4K), and HW sweep up to 16K; 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
+    "infinigen": "Completed LongMemEval (150q), NIAH (2K/4K = 100%/100%), and HW sweep up to 16K in standalone Job 31058 on gpu06 (39m11s); 32K HW sweep hit host memory paging limit (-9 SIGKILL).",
+    "epicache": "Completed all HW sweeps (512-32768), LongMemEval (150q), and NIAH (2K/4K) cleanly in standalone Job 31056 on gpu06 (0:0, 35m09s).",
+    "unchanged_from_pr59_60": [
+      "baseline",
+      "streamingllm",
+      "turboquant"
+    ]
+  },
+  "golden_artifacts": {
+    "results/runs/wp3/cachegen_hardware_pytorch_16gb.json": {
+      "sha256": "bbc74257519478c4f55882c0eeb7483a17236591101e92a455673051deb27636",
+      "bytes": 9961,
+      "path": "results/runs/wp3/cachegen_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/cachegen_longmem_pytorch_16gb.json": {
+      "sha256": "3457a4deb105343e6e31a2a1d9fc0aac2e82fa6de196fb9c5483c2c5bbeb1c63",
+      "bytes": 182071,
+      "path": "results/runs/wp3/cachegen_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/cachegen_niah_pytorch_16gb.json": {
+      "sha256": "2ddef0076ee5eb377811060344d2440f02a98e96c56170ca57f7a3c3bff12884",
+      "bytes": 7210,
+      "path": "results/runs/wp3/cachegen_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_cachegen_pytorch_16gb.json": {
+      "sha256": "40476348c8cdb9afc0c4298c11fcb8d9025f3f7f87b95df50959628b31d5dc98",
+      "bytes": 1405,
+      "path": "results/runs/wp3/verify_cachegen_pytorch_16gb.json"
+    },
+    "results/grades/cachegen_grades.json": {
+      "sha256": "ee136f1f0b6e80fde71e4633fe87686eb56a982ca16d30b1fb69b7f8a822a24c",
+      "bytes": 21295,
+      "path": "results/grades/cachegen_grades.json"
+    },
+    "results/grades/cachegen_judged.json": {
+      "sha256": "7ba47d08a826d911da290ea61853973652fdba96970dab979ea750ef3c417120",
+      "bytes": 96286,
+      "path": "results/grades/cachegen_judged.json"
+    },
+    "results/runs/wp3/qserve_kv4_hardware_pytorch_16gb.json": {
+      "sha256": "8c2dc91264fea8061ba4aa6f78478b07eebc4ec77fe17f34e8dab1f5618c265f",
+      "bytes": 8432,
+      "path": "results/runs/wp3/qserve_kv4_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/qserve_kv4_longmem_pytorch_16gb.json": {
+      "sha256": "5169d51e4eb74acb3b344c4b6e577fbff5dc4bcbad6602604d2f5002fa604e84",
+      "bytes": 175661,
+      "path": "results/runs/wp3/qserve_kv4_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/qserve_kv4_niah_pytorch_16gb.json": {
+      "sha256": "d0945b0ea5ab8e228107564b084ab27802535811b8bb51d4e3bd763cf8145f14",
+      "bytes": 6776,
+      "path": "results/runs/wp3/qserve_kv4_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_qserve_kv4_pytorch_16gb.json": {
+      "sha256": "69057ad0770518b1a7bc32815ce67e2d7bb7823247618216ae6def04192ab7d7",
+      "bytes": 1176,
+      "path": "results/runs/wp3/verify_qserve_kv4_pytorch_16gb.json"
+    },
+    "results/grades/qserve_kv4_grades.json": {
+      "sha256": "9a3a79464bfe8e42ce173177875ccedb84cc07a89b1dfd69f26c51ca857f7aeb",
+      "bytes": 21418,
+      "path": "results/grades/qserve_kv4_grades.json"
+    },
+    "results/grades/qserve_kv4_judged.json": {
+      "sha256": "e774e1779c347770073a23e9c5dc31213a726eb823e330df115dc09a2d4c0a64",
+      "bytes": 96303,
+      "path": "results/grades/qserve_kv4_judged.json"
+    },
+    "results/runs/wp3/shadowkv_hardware_pytorch_16gb.json": {
+      "sha256": "5e4d7b0b83aa63e95ef659552b38f4f93ba54c893f1395b5a3d7cf52095d77a7",
+      "bytes": 11949,
+      "path": "results/runs/wp3/shadowkv_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/shadowkv_longmem_pytorch_16gb.json": {
+      "sha256": "131da0dc5455471f91337620ba1145b867af4d16e9d82861f81d6e7360319bb5",
+      "bytes": 185663,
+      "path": "results/runs/wp3/shadowkv_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/shadowkv_niah_pytorch_16gb.json": {
+      "sha256": "dab2371cc8cdbb621cc208aaabe6aa5fe4ab47f36dff6323488068b9ccd36b27",
+      "bytes": 7807,
+      "path": "results/runs/wp3/shadowkv_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_shadowkv_pytorch_16gb.json": {
+      "sha256": "f36ec7c456542652d68f9de50d1ec9403ff8bcd0264e3d4ce2497d661eb38886",
+      "bytes": 1628,
+      "path": "results/runs/wp3/verify_shadowkv_pytorch_16gb.json"
+    },
+    "results/grades/shadowkv_grades.json": {
+      "sha256": "40a1d28458db258f1c7b2ee056a022302a84e7489ed5b1683b710c2486fc73a7",
+      "bytes": 21242,
+      "path": "results/grades/shadowkv_grades.json"
+    },
+    "results/grades/shadowkv_judged.json": {
+      "sha256": "070e7baf3878e648e375dff8db782cf6adf06bc10d21f048fe3fdabc567d32cf",
+      "bytes": 96587,
+      "path": "results/grades/shadowkv_judged.json"
+    },
+    "results/runs/wp3/arkvale_hardware_pytorch_16gb.json": {
+      "sha256": "6256ae97df6913bcf7a87d07564d0a8a47447ab3baeb515946e5f4d3185ccd6c",
+      "bytes": 8694,
+      "path": "results/runs/wp3/arkvale_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/arkvale_longmem_pytorch_16gb.json": {
+      "sha256": "b1b593ea7f30ed943b116a3974f60a6d82fd264cc788fea41b85ae3c383cc9ac",
+      "bytes": 186171,
+      "path": "results/runs/wp3/arkvale_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/arkvale_niah_pytorch_16gb.json": {
+      "sha256": "a34797857ac9b48d03d592fa0f3eecf30dec07c098c472e902673f9d0cd27fdc",
+      "bytes": 7042,
+      "path": "results/runs/wp3/arkvale_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_arkvale_pytorch_16gb.json": {
+      "sha256": "f9f065c8c46e9c38059d93f2be1a440f88493a3bcafefda71d2bb322682b534b",
+      "bytes": 1298,
+      "path": "results/runs/wp3/verify_arkvale_pytorch_16gb.json"
+    },
+    "results/grades/arkvale_grades.json": {
+      "sha256": "31c11b8ae12cbc6636b2b846da74a96a63834805d4f2814f9409ebee52981ecc",
+      "bytes": 19807,
+      "path": "results/grades/arkvale_grades.json"
+    },
+    "results/grades/arkvale_judged.json": {
+      "sha256": "d204e91f5e9a082be9b4066e91eafd811e8952e8f3aeee21475293edd76ce1e6",
+      "bytes": 95097,
+      "path": "results/grades/arkvale_judged.json"
+    },
+    "results/runs/wp3/h2o_hardware_pytorch_16gb.json": {
+      "sha256": "e6c401a9a45f077ae36d53ffab793b079e41084921bfa1d5dd4f5f1e9a9f4d05",
+      "bytes": 9575,
+      "path": "results/runs/wp3/h2o_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/h2o_longmem_pytorch_16gb.json": {
+      "sha256": "8a68d525516c228496183094ee6c0a7882b6a2d06c2813f395345f09e379acf2",
+      "bytes": 181402,
+      "path": "results/runs/wp3/h2o_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/h2o_niah_pytorch_16gb.json": {
+      "sha256": "f5a235d49236429e1eaaed20afb56d55700f29863a575a46f9d809fe60960802",
+      "bytes": 7166,
+      "path": "results/runs/wp3/h2o_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_h2o_pytorch_16gb.json": {
+      "sha256": "a1c208215a1d3a5a4a6dd67eeb25bf4743550f97d3174a039f2df8fe2e0cbf05",
+      "bytes": 1324,
+      "path": "results/runs/wp3/verify_h2o_pytorch_16gb.json"
+    },
+    "results/grades/h2o_grades.json": {
+      "sha256": "04bcd257b44b4c943f16e2eed6768cd9cb3780634e10ee0f459b5bbf66159ef8",
+      "bytes": 20865,
+      "path": "results/grades/h2o_grades.json"
+    },
+    "results/grades/h2o_judged.json": {
+      "sha256": "214cda23e126904f6e121d389293017a182ff32e188bf19aa31834c18d92d964",
+      "bytes": 96088,
+      "path": "results/grades/h2o_judged.json"
+    },
+    "results/runs/wp3/flexgen_kv_hardware_pytorch_16gb.json": {
+      "sha256": "86f71d2e5d3049016ea45ba246c0b9b911dcdcddb29cf858a58704b832d37d41",
+      "bytes": 11379,
+      "path": "results/runs/wp3/flexgen_kv_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/flexgen_kv_longmem_pytorch_16gb.json": {
+      "sha256": "8730b11d384c1ee25fa463a801d69327239b47c9a97430fba979be53f27861c6",
+      "bytes": 177587,
+      "path": "results/runs/wp3/flexgen_kv_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/flexgen_kv_niah_pytorch_16gb.json": {
+      "sha256": "7f35acafe302ee84e37e3efa729e31e2c3f3968434869d016029905ac8419202",
+      "bytes": 7604,
+      "path": "results/runs/wp3/flexgen_kv_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_flexgen_kv_pytorch_16gb.json": {
+      "sha256": "624a0f11dfb4104e689b3398b47ea627f6b93b03fd319f30a6a8932e7c8f4c1d",
+      "bytes": 1569,
+      "path": "results/runs/wp3/verify_flexgen_kv_pytorch_16gb.json"
+    },
+    "results/grades/flexgen_kv_grades.json": {
+      "sha256": "f0e7d788de0f95eab6847855875959c7b23d806e724a636b1e58a9ea45f695cf",
+      "bytes": 20620,
+      "path": "results/grades/flexgen_kv_grades.json"
+    },
+    "results/grades/flexgen_kv_judged.json": {
+      "sha256": "f02dbe0068bf85aafe733e8ef2f601e26af7864c768ff60ea899ec9f248c92cc",
+      "bytes": 95881,
+      "path": "results/grades/flexgen_kv_judged.json"
+    },
+    "results/runs/wp3/headq_hardware_pytorch_16gb.json": {
+      "sha256": "c3aa777140ac45e9381ec9ee138eea45bf2d62f1423ec84503418fda98d0858b",
+      "bytes": 9025,
+      "path": "results/runs/wp3/headq_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/headq_longmem_pytorch_16gb.json": {
+      "sha256": "f18043d3c087c6c4d0833e27ff3f132814497a5c3714abf112af347ac1bda988",
+      "bytes": 193290,
+      "path": "results/runs/wp3/headq_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/headq_niah_pytorch_16gb.json": {
+      "sha256": "ecd17603f6c1a21dea5f412d7e80d11d2537070b5316d452d21800c012fb3c40",
+      "bytes": 6910,
+      "path": "results/runs/wp3/headq_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_headq_pytorch_16gb.json": {
+      "sha256": "c456d62423a08b1821b1b6caaf8e7eebadd685b94af7f84c8c8cb84fdd51438f",
+      "bytes": 1256,
+      "path": "results/runs/wp3/verify_headq_pytorch_16gb.json"
+    },
+    "results/grades/headq_grades.json": {
+      "sha256": "e419c96780a4e5d86b09da5b4d260532803a05ec4c52c46b2672e52003a6e7f1",
+      "bytes": 21446,
+      "path": "results/grades/headq_grades.json"
+    },
+    "results/grades/headq_judged.json": {
+      "sha256": "3c731793333417b6f006542c5d7a988644544e8b69d363f7208c1c7ff516e555",
+      "bytes": 96564,
+      "path": "results/grades/headq_judged.json"
+    },
+    "results/runs/wp3/infinigen_hardware_pytorch_16gb.json": {
+      "sha256": "25ca45ad3d3fd726454e97f46357d506e6df2a89444ef2ecffb690778008f031",
+      "bytes": 10438,
+      "path": "results/runs/wp3/infinigen_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/infinigen_longmem_pytorch_16gb.json": {
+      "sha256": "3ca66bc9cf744863e0f598aebe6a357b89c1cd7e4ee4520c1ea5b544b80aa17c",
+      "bytes": 185177,
+      "path": "results/runs/wp3/infinigen_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/infinigen_niah_pytorch_16gb.json": {
+      "sha256": "2f845d257dbd4db06e6f4965616eebcbc4bd504271d2972f3f339d71599aac86",
+      "bytes": 7612,
+      "path": "results/runs/wp3/infinigen_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_infinigen_pytorch_16gb.json": {
+      "sha256": "be1d159bc45d7f946dfda0b9b0f6cd8528ae6d7c85b038b1fc07d360c00e2b70",
+      "bytes": 1594,
+      "path": "results/runs/wp3/verify_infinigen_pytorch_16gb.json"
+    },
+    "results/grades/infinigen_grades.json": {
+      "sha256": "d60feb1a4c9ad6227dc9115d73d8a7b31e88bbdeaf68a93d47bf264596c15651",
+      "bytes": 21356,
+      "path": "results/grades/infinigen_grades.json"
+    },
+    "results/grades/infinigen_judged.json": {
+      "sha256": "8a599ea882640e0e293e8183e218e3cb159a2c1790296f2e6134c992b09e6860",
+      "bytes": 96705,
+      "path": "results/grades/infinigen_judged.json"
+    },
+    "results/runs/wp3/epicache_hardware_pytorch_16gb.json": {
+      "sha256": "44f1acc185f71de51d1aaf22ec601421915b70268bac1b098c83703a208e6f1f",
+      "bytes": 10208,
+      "path": "results/runs/wp3/epicache_hardware_pytorch_16gb.json"
+    },
+    "results/runs/wp3/epicache_longmem_pytorch_16gb.json": {
+      "sha256": "9f663dc8813d2626d158695b0c5c16c7b550d0661f0d5115cd4104fbddc0641e",
+      "bytes": 292006,
+      "path": "results/runs/wp3/epicache_longmem_pytorch_16gb.json"
+    },
+    "results/runs/wp3/epicache_niah_pytorch_16gb.json": {
+      "sha256": "b405112388eccb573edaf9ececa07168a695490e11e89928026689ee6e713ef7",
+      "bytes": 7614,
+      "path": "results/runs/wp3/epicache_niah_pytorch_16gb.json"
+    },
+    "results/runs/wp3/verify_epicache_pytorch_16gb.json": {
+      "sha256": "a76263ef8332fbe68d61f6c2ffaa919252ff0a63404a0094e9b3ee80db1caaa1",
+      "bytes": 1420,
+      "path": "results/runs/wp3/verify_epicache_pytorch_16gb.json"
+    },
+    "results/grades/epicache_grades.json": {
+      "sha256": "92e1fc5e891930e1d4ffae3f3283496a05acb10d577ce9745a4f104ccc4ae436",
+      "bytes": 20869,
+      "path": "results/grades/epicache_grades.json"
+    },
+    "results/grades/epicache_judged.json": {
+      "sha256": "e3a26cb997a7d9a272e5f0a750d0fd1fdb6a70abd6e897e6601b1d7ea0970eb1",
+      "bytes": 96126,
+      "path": "results/grades/epicache_judged.json"
+    }
+  }
+}

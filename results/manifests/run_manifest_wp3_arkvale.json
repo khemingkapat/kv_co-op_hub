@@ -34,37 +34,37 @@
   "golden_artifacts": {
     "arkvale_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/arkvale_hardware_pytorch_16gb.json",
-      "sha256": "8221490b81cebdf46a130185847960d06818483b84a1bcef48432116b485784a",
+      "sha256": "6256ae97df6913bcf7a87d07564d0a8a47447ab3baeb515946e5f4d3185ccd6c",
       "size_bytes": 9404,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "arkvale_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/arkvale_longmem_pytorch_16gb.json",
-      "sha256": "725469d91ad60bf06967c2fd133901ff1c7e4899da6c446e32c05ba260009cad",
+      "sha256": "b1b593ea7f30ed943b116a3974f60a6d82fd264cc788fea41b85ae3c383cc9ac",
       "size_bytes": 181128,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "arkvale_niah_pytorch_16gb": {
       "path": "results/runs/wp3/arkvale_niah_pytorch_16gb.json",
-      "sha256": "71b4ade3511c61942f45117c6e522b7c2dca98aa26252349333c0d317470a2e5",
+      "sha256": "a34797857ac9b48d03d592fa0f3eecf30dec07c098c472e902673f9d0cd27fdc",
       "size_bytes": 7031,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_arkvale_pytorch_16gb": {
       "path": "results/runs/wp3/verify_arkvale_pytorch_16gb.json",
-      "sha256": "b7698a22d83a5b741d8a18e4250d387b0080542635a1311afe2b1b0bf8ddf8dc",
+      "sha256": "f9f065c8c46e9c38059d93f2be1a440f88493a3bcafefda71d2bb322682b534b",
       "size_bytes": 1297,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "arkvale_longmem_grades": {
       "path": "results/grades/arkvale_grades.json",
-      "sha256": "1787a380aeba7abdb2b300c3d1c17883209b4ceff0eed1b8a5a10cc24b6e8b7c",
+      "sha256": "31c11b8ae12cbc6636b2b846da74a96a63834805d4f2814f9409ebee52981ecc",
       "size_bytes": 22659,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "arkvale_longmem_judged": {
       "path": "results/grades/arkvale_judged.json",
-      "sha256": "42fcbfc7c6189b8c86e05ece2dac04a0c1f3258c8470dfe1b6c1bfaba6de19f3",
+      "sha256": "d204e91f5e9a082be9b4066e91eafd811e8952e8f3aeee21475293edd76ce1e6",
       "size_bytes": 97919,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

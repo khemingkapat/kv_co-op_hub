@@ -14,19 +14,19 @@
         "SPATIAL"
       ],
       "prompt_tokens": 895192,
-      "generated_tokens": 4728,
-      "ttft_sec": 0.804,
-      "decode_time_sec": 8.2219,
-      "total_time_sec": 432.5863,
-      "throughput_tok_per_sec": 574.93,
-      "tpot_mean_ms": 57.83,
-      "tpot_p95_ms": 76.95,
+      "generated_tokens": 4509,
+      "ttft_sec": 51.1434,
+      "decode_time_sec": 251.5957,
+      "total_time_sec": 12371.5232,
+      "throughput_tok_per_sec": 17.92,
+      "tpot_mean_ms": 990.03,
+      "tpot_p95_ms": 2470.84,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 1.937,
-      "peak_alloc_mb": 8643.8,
-      "peak_reserved_mb": 8826.0,
-      "host_rss_delta_mb": 2839.12,
+      "ttft_p95_sec": 162.9918,
+      "peak_alloc_mb": 8597.95,
+      "peak_reserved_mb": 8790.0,
+      "host_rss_delta_mb": 2869.72,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -35,16 +35,16 @@
         "block_size": 16,
         "quantize_kv": true,
         "group_size": 64,
-        "cpu_delegation": false,
+        "cpu_delegation": true,
         "swap_space_gb": 4,
         "active_gpu_tokens": 1024,
         "offloaded_cpu_tokens": 32768,
         "total_retained_tokens": 33792,
-        "evicted_tokens": 866128,
-        "pcie_transfer_bytes": 1204316854272,
+        "evicted_tokens": 865909,
+        "pcie_transfer_bytes": 251641133568,
         "compression_ratio": 3.56,
-        "crossover_t_pcie_ms": 73.7214464,
-        "crossover_t_cpu_ms": 36.8607232,
+        "crossover_t_pcie_ms": 73.70350592,
+        "crossover_t_cpu_ms": 36.85175296,
         "delegation_preferred": 1.0,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
@@ -52,23 +52,23 @@
         "effective_gpu_utilization": 0.5783,
         "hardware_vram_gb": 23.52,
         "longmem_acc_overall": 0.58,
-        "longmem_f1_overall": 0.2076,
+        "longmem_f1_overall": 0.2072,
         "longmem_total_samples": 150,
         "longmem_correct_samples": 87,
-        "longmem_acc_cross_session_reasoning": 0.3,
-        "longmem_f1_cross_session_reasoning": 0.0574,
+        "longmem_acc_cross_session_reasoning": 0.2667,
+        "longmem_f1_cross_session_reasoning": 0.0529,
         "longmem_count_cross_session_reasoning": 30,
         "longmem_acc_fact_recall": 0.8333,
         "longmem_f1_fact_recall": 0.3794,
         "longmem_count_fact_recall": 30,
         "longmem_acc_information_update": 0.7333,
-        "longmem_f1_information_update": 0.2324,
+        "longmem_f1_information_update": 0.2122,
         "longmem_count_information_update": 30,
-        "longmem_acc_relative_timeframe": 0.2,
-        "longmem_f1_relative_timeframe": 0.2012,
+        "longmem_acc_relative_timeframe": 0.2667,
+        "longmem_f1_relative_timeframe": 0.2293,
         "longmem_count_relative_timeframe": 30,
-        "longmem_acc_unanswerable_refusal": 0.8333,
-        "longmem_f1_unanswerable_refusal": 0.1675,
+        "longmem_acc_unanswerable_refusal": 0.8,
+        "longmem_f1_unanswerable_refusal": 0.162,
         "longmem_count_unanswerable_refusal": 30,
         "dataset_sha256": "bc37f751ca2c227ff5f6705c3c49aec2e4681b3b48ff231563567bc69d30ad63",
         "prompt_format": "chat_template",
@@ -78,8 +78,8 @@
         "longmem_select_by_length": false,
         "longmem_active_samples_count": 150,
         "tier_accuracy": {
-          "long": 0.2273,
-          "medium": 0.6111,
+          "long": 0.2727,
+          "medium": 0.6019,
           "short": 0.8
         },
         "sample_correctness": {
@@ -105,7 +105,7 @@
           "5025383b": true,
           "157a136e": false,
           "1c549ce4": true,
-          "a346bb18": true,
+          "a346bb18": false,
           "a08a253f": true,
           "b3c15d39": false,
           "00ca467f": true,
@@ -176,7 +176,7 @@
           "gpt4_a1b77f9c": false,
           "gpt4_f49edff3": false,
           "d01c6aa8": false,
-          "gpt4_2c50253f": false,
+          "gpt4_2c50253f": true,
           "993da5e2": false,
           "0bb5a684": true,
           "gpt4_68e94288": false,
@@ -198,7 +198,7 @@
           "gpt4_e414231e": false,
           "gpt4_d6585ce8": false,
           "gpt4_93159ced": false,
-          "gpt4_e061b84g": false,
+          "gpt4_e061b84g": true,
           "71017277": false,
           "gpt4_4fc4f797": false,
           "gpt4_2487a7cb": false,
@@ -224,7 +224,7 @@
           "gpt4_c27434e8_abs": false,
           "f685340e_abs": true,
           "88432d0a_abs": true,
-          "2133c1b5_abs": true,
+          "2133c1b5_abs": false,
           "f4f1d8a4_abs": true,
           "982b5123_abs": true,
           "gpt4_fe651585_abs": true,
@@ -235,36 +235,36 @@
           "80ec1f4f_abs": true
         },
         "sample_predictions": {
-          "7024f17c": "It, you do not have a specific number of hours for both strength and and yoga last week. I can help you create a schedule that fits your routine. Please let me know your current routine, such as your work days, time, and any other activities you have. I'll to know how many days per week you can commit to and what to help you create a schedule that works for you.",
-          "09ba9854": "The savings from taking the train instead of a taxi depend on the specific route and time of travel, but generally:\n\n- A taxi from Narita Airport to Shinjuku (with luggage) costs approximately $140\u2013$180.\n- The train (Narita Express or Keisei Skyliner) plus a short subway or taxi to the hotel costs approximately $20\u2013 $30.\n\nThus, you could save **$110 to $150** by taking the train instead of a taxi.  \n\nNote: This assumes the train fare is for the train segment and you use a short taxi",
-          "9aaed6a3": "You earned $0.75 in cashback at SaveMart last Thursday.  \n\nThis is calculated as follows:  \nYou spent $75 on groceries, and with 1% cashback, $75 \u00d7 0.01 = $0.75.",
+          "7024f17c": "You do 2 days of strength and 2 days of yoga last week.",
+          "09ba9854": "The savings from taking the train instead of a taxi depend on the specific route and time of travel, but generally:\n\n- **Train (e.g., Narita Express or Keisei Skyliner):** Costs around $20\u2013$30 one way (including transfers to the hotel).\n- ** taxi:** Costs around $60 one way.\n\nThus, you would save approximately **$30\u2013$40** by taking the train instead of a taxi.  \n\nThis assumes the train option includes a transfer to your hotel, and that the taxi fare is based on a standard estimate. Actual savings may vary based on traffic,",
+          "9aaed6a3": "You earned $0.75 in cashback at SaveMart last Thursday.  \n\nThis is calculated as follows:  \n- You spent $75 on groceries.  \n- SaveMart offers 1% cashback on all purchases.  \n- $75 \u00d7 0.01 = $0.75.  \n\nSo, your cashback for that transaction is $0.75.",
           "46a3abf7": "The conversation history does not mention how many tanks the user has.",
-          "bb7c3b45": "The user did not mention the original retail price of the Jimmy Choo heels when they were purchased. They only mentioned that the outlet mall price was $200. Therefore, the amount saved cannot be determined from the conversation history.",
+          "bb7c3b45": "The user did not mention the original retail price of the Jimmy Choo heels when comparing it to the $200 price at the outlet mall. Therefore, the amount saved cannot be determined from the conversation history.",
           "ef9cf60a": "You spent $100 on a gift card to her favorite spa for your sister.",
           "2e6d26dc": "The conversation does not mention how many babies were born to the friend and family in the last few months.",
           "f35224e0": "The total number of episodes you've listened to from \"How I Built This\" and \"My Favorite Murder\" is not mentioned in the conversation history.",
           "gpt4_59c863d7": "The conversation history does not mention how many model kits the user has worked on or bought.",
-          "f0e564bc": "The total amount spent on the designer handbag and high-end skincare products was not mentioned in the conversation history.",
-          "e56a43b9": "You get a $5 discount on your next purchase at FreshMart, as 500 points translate to a $5 discount.",
-          "a11281a2": "The conversation did not mention an \"exact\" increase in Instagram followers over two weeks. The user mentioned a follower count of around 350 after two weeks, but no specific \"increase\" was mentioned that number.",
-          "d6062bb9": "The total number of views on your most popular video is 542 (from your YouTube video on social media analytics) and 1,456 (from your TikTok video of Luna chasing a laser pointer). \n\nTotal views = 542 + 1,456 = 1,998.",
+          "f0e564bc": "The total amount spent on the designer handbag and high-end skincare products is not mentioned in the conversation history.",
+          "e56a43b9": "Every 100 points translates to a $1 discount on your next purchase at FreshMart. With 500 points, you'll receive a $5 discount.",
+          "a11281a2": "The conversation did not mention an \"exact\" increase in Instagram followers over two weeks. The user mentioned a follower count of around 350 after two weeks, but no specific \"increase\" was mentioned.",
+          "d6062bb9": "The total number of views on your most popular video is 542 (from your YouTube video on social media analytics). Your TikTok video of Luna chasing a laser pointer has 1,456 views. \n\nTotal views = 542 + 1,456 = 1,998 views.",
           "4bc144e2": "You spent $15 on the car wash and $50 on the parking ticket.",
           "d23cf73b": "The user did not mention how many many different cuisines they have learned to cook or or tried out in the past few few months.",
           "078150f1": "You raised $250 in the charity cycling event, which exceeded your initial goal of $200.",
           "b5ef892d": "The conversation history does not mention the number of days spent on a camping trip in the United states this year.",
           "28dc39ac": "The conversation history does not mention how many hours the user has spent playing games.",
-          "gpt4_2f91af09": "It was not mentioned to answer the question about how many to tools of writing have I written since I started writing three weeks ago, and short stories, poems, and things for the writing challenge. The conversation is not mentioned in the conversation history.",
+          "gpt4_2f91af09": "It was not mentioned to answer the question about how many to thoughts of have I written since I started write three weeks ago, and short stories, poems, and things for the writing challenge. The conversation is not mentioned in the conversation history.",
           "5025383b": "The two hobbies that led you to join online communities are photography and cooking.",
           "157a136e": "The conversation history does not mention the age or age difference between you and your grandma.",
           "1c549ce4": "The car cover cost $120, and the detailing spray cost $20. The total cost is $140.",
-          "a346bb18": "The user for the marathon was 4 hours and 10 minutes. (4h 10min). You completed it in 4h 22min. \n\nTo find the difference:  \n 4h 22min - 4h 10min = 12 minutes. \n\nYou exceeded your target time by 12 minutes.",
+          "a346bb18": "The conversation does not mention your actual time in the marathon or your target time. Therefore, it is not possible to determine how many minutes you exceeded your target time.",
           "a08a253f": "You attend fitness classes 4 days a week: Zumba on Tuesdays and Thursdays, and weightlifting on Saturdays.",
           "b3c15d39": "The conversation does not mention the number of days it took to receive the new remote shutter release after ordering.",
           "00ca467f": "You went to see your primary care physician, Dr. Smith, on March 3rd. You also had a follow-up with your orth doctor, dr. Johnson, on march 20th. So, you went to two doctor's appointments in March.",
           "c4a1ceb8": "The conversation does not specify how many different types of citrus you have used in a cocktail recipe.",
-          "0ea62687": "The conversation history does not provide the specific milesage of how many miles per gallon your car was getting a few months ago compared to now. It only mentions that your car was getting 30 miles per gallon in the city a few months ago and is currently getting 28 miles per gallon in the city. Therefore, your car is getting 2 miles per gallon less now than it did a few months ago.",
+          "0ea62687": "The conversation history does not provide the specific miles miles per gallon (MPg) figure for your car a few months ago compared to its current mpg. It only mentions that your car was getting 30 miles per gallon in the city a few months ago and is currently getting 28 miles per gallon in the city. Therefore, your car was getting 2 miles per gallon less now than a few months ago.",
           "a9f6b44c": "The conversation does not mention the number of bikes serviced in March.",
-          "d682f1a2": "The conversation history does not mention any information about the number of different type of food delivery services the user had. It was not mentioned. not mentioned.",
+          "d682f1a2": "The conversation history does not mention any information about the number of different type of food delivery services the user recently. It was not not mentioned.",
           "6b168ec8": "You own three bikes: a road bike, a mountain bike, and a commuter bike.",
           "545bd2b5": "You've been averaging around 2 hours of screen time on Instagram per day.",
           "1903aded": "The 7th job in the list was transcriptionist.",
@@ -297,77 +297,77 @@
           "7161e7e2": "On Sunday, Admon was scheduled for the 8 am - 4 pm shift.",
           "cc5ded98": "You dedicate about two hours each day to coding exercises.",
           "c6853660": "You mostly recently increased the limit on the number of cups of coffee in the morning to two cups.",
-          "41698283": "The conversation history does not mention the type of lens the user purchased most recently.",
-          "6071bd76": "You did not switch the coffee-to-water ratio. You originally mentioned a ratio of 1 tablespoon of coffee for every 6 ounces of water, and later adjusted it to 1 tablespoon for every 5 ounces of water. This indicates you are using less water per tablespoon of coffee, not more. Therefore, you are using a more concentrated ratio (higher coffee-to-water ratio) in your French press.",
+          "41698283": "The user did not specify which type of lens they purchased most recently.",
+          "6071bd76": "You did not switch the coffee-to-water ratio. You originally mentioned a ratio of 1 tablespoon of coffee for every 6 ounces of water, and later adjusted it to 1 tablespoon for every 5 ounces of water. This indicates you are using less water per tablespoon of coffee, not more.",
           "7e974930": "You earned $420 at the Downtown Farmers Market on your most recent visit.",
           "26bdc477": "You have taken your Canon EOS 80D camera on five trips.",
           "2133c1b5": "You have been living in your current apartment in Harajuku for 3 months.",
           "c4ea545c": "Yes, you go to the gym more frequently than previously\u2014you mentioned consistently with your gym routine\u2014four times a week\u2014which shows increased frequency compared to earlier habits.",
-          "db467c8c": "Nine months.",
+          "db467c8c": "Your parents have been staying with you in the US for nine months.",
           "c7dc5443": "Your current record in the recreational volleyball league was not mentioned.",
           "f685340e": "You previously play tennis with your friends at the local park every other week, and you currently plan to play on Sunday, which indicates you play once a week.",
           "07741c45": "The conversation does not specify where the user currently keeps their old sneakers. It only mentions that they are currently taking up space in the closet and that the user plans to store them in a shoe rack.",
           "ce6d2d27": "You take a cocktail-making class on Fridays.",
           "dad224aa": "You wake up at 7:30 am on Saturday mornings.",
           "e61a7584": "You have had Luna for about 9 months.",
-          "18bc8abd": "The user mentioned that their favorite BBQ sauce is Kansas City Masterpiece BBQ sauce, but they are open to trying others. The conversation does not mention a specific \"current\" or \" current\" BBQ sauce that they are currently with. It. The response is focused on suggesting and tips for BBQ sauce pair with pulled pork and coleslaw, not on a specific \"current\" or \"current\" BBQ sauce.",
+          "18bc8abd": "The user mentioned that their favorite BBQ sauce is Kansas City Masterpiece BBQ sauce, but they are open to trying others. The conversation does not specify a current preference for a different BBQ sauce that they are currently with.",
           "830ce83f": "Rachel moved to Chicago.",
           "42ec0761": "Yes, you have a spare screwdriver for opening up your laptop.",
-          "ba61f0b9": "There are 5 women on the team led by Rachel.",
+          "ba61f0b9": "There are 5 women on the team led by your former manager, Rachel.",
           "50635ada": "The conversation history does not mention your previous frequent flyer status on United airlines before you reached Premier Gold status.",
-          "10e09553": "You caught 7 largemouth bass with Alex on your trip to Lake Michigan on 7/10. The mention of 9 largemouth bass on 7/22 appears to be a mix-up or confusion, as that specific detail was not confirmed in the conversation history.",
-          "89941a94": "Yes, you have other bikes in addition to your mountain bike and your commuter bike. You mentioned that you have a road bike, a mountain bike, a commuter bike, and a new hybrid bike, so you have four bikes in total.",
-          "9bbe84a2": "Your previous goal for Apex Legends was to reach level 100 before the end of the year. You later updated your goal to reach level 150.",
+          "10e09553": "You caught 7 largemouth bass with Alex on the trip to Lake Michigan on 7/10. The mention of 9 largemouth bass on 7/22 appears to be a mix-up or confusion with another date.",
+          "89941a94": "Yes, you have other bikes in addition to your mountain bike and your commuter bike\u2014specificly, you have a road bike and a new hybrid bike. You mentioned having four bikes in total: your road bike, mountain bike, commuter bike, and a new hybrid bike.",
+          "9bbe84a2": "Your previous goal for Apex legends was to reach level 100 before the end of the year. You later updated your goal to reach level 150.",
           "6a1eabeb": "Your personal best time in the charity 5K run is 25:50.",
           "3ba21379": "You are currently working on a Ford F-150 pickup truck model.",
           "e66b632c": "Your previous personal best time for the charity 5K run was 26 minutes and 30 seconds.",
-          "184da446": "The user has read \"A Short History of Nearly Everything\" up to page 220. They the discovery of DNA structure, which is covered in that section, and the user is now on the potential of AI in medical diagnosis, particularly in rare disease diagnosis. The conversation covers the current state of AI in healthcare, including in rare disease diagnosis, the challenges of data scarcity, data quality, and explainability, and the potential of AI to democratize access to healthcare. The user also discusses about data sharing, data augmentation, explainability, and fairness in AI development. The user also interested about the potential of AI to reduce healthcare",
+          "184da446": "The user has read \"A Short History of Nearly Everything\" up to page 220, where they learned about the discovery of DNA structure. They are now interested in how AI can help diagnose rare diseases, and have discussed the challenges of data scarcity, need for high-quality data, and explainability in AI-powered diagnosis. They have also discussed the potential of of ai to democratize access to healthcare, and ensure of data it, algorithm, and fairness in ai development. \n\nThe conversation has not mentioned any specific number of of the book of the book.",
           "72e3ee87": "You have completed 50 episodes of the Science series on Crash Course.",
           "7401057b": "You can redeem two free nights at any Hilton property with your accumulated points. The number of points required varies depending on the hotel's category, season, and room type. For example, a Category 5 hotel like the Hilton Lake Lake Las Las Tower typically requires 40,000-50,000 points, while a Category 10 hotel like the Hilton Paris Eiffel Tower may require 90,000-120,000 point.",
           "0f05491a": "To reach the Gold level on your Starbucks Rewards app, you need to earn **120 stars** within a 12-month period.",
-          "gpt4_a1b77f9c": "The conversation history does not mention the number of weeks or total the user to read \"The Nightingale\" and \"Sapiens: A brief History of humankind\" and \"The Power?\" in terms of total weeks.",
+          "gpt4_a1b77f9c": "The conversation history does not mention the number of weeks or total the user to read \"The Nightingale\" and \"Sapiens\" or the total to \"A brief History\" and \"The Power.\" in the total number of weeks.",
           "gpt4_f49edff3": "The three events happened in the order from first to last are:\n\n1. The day I helped my friend prepare the nursery  \n2. The day I helped my cousin pick out stuff for her baby shower  \n3. The day I ordered a customized phone case for my friend's birthday",
-          "d01c6aa8": "The information about whether you need to get any additional vaccinations when moving to the United was not mentioned in the conversation history.",
-          "gpt4_2c50253f": "The user wakes up 15 minutes earlier than their usual wake-up time on Tuesdays and Thursdays, to meditate and practice yoga. However, the specific wake-up time is not mentioned in the conversation history.",
-          "993da5e2": "You mentioned that you recently got a new area rug a month ago, and that you rearranged your living room furniture three weeks ago. Therefore, you have been using the new area rug for about one month when you rearranged the furniture.",
-          "0bb5a684": "The user attendeded the workshop on January 10th and the team meeting was on January 17th. Therefore, that is 7 days before.",
+          "d01c6aa8": "The information about whether you need to get any additional vaccinations for the medical examination is not mentioned in the conversation history.",
+          "gpt4_2c50253f": "You wake up 15 minutes earlier than your usual wake-up time on Tuesdays and Thursdays. Your usual wake-up time is 7:00 AM, (from the conversation history), so on 15 minutes earlier would be 6:45 AM.",
+          "993da5e2": "You mentioned that you recently got a new area rug a month ago and that you rearranged your furniture three weeks ago. Therefore, you have been using the new area rug for about 3 weeks when you rearranged your living room furniture.",
+          "0bb5a684": "The user attendeded the workshop on January 10th, and the team meeting was on January 17th. Therefore, the meeting was 7 days after the workshop.",
           "gpt4_68e94288": "The social media activity you participated in 5 days ago was the #PlankChallenge.",
           "gpt4_e072b769": "The conversation does not provide information about when you started using the Ibotta app. Therefore, it was not mentioned.",
-          "gpt4_18c2b244": "The correct order of the three events is:\n\n1. I signed up for the rewards program at Shoprite  \n2. I used a Buy one get one free coupon on Luvs diapers at Walmart 3. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta",
+          "gpt4_18c2b244": "The correct order of the three events is:\n\n1. I signed up for the rewards program at ShopRite  \n  \n  \n2. I used a Buy one get one free coupon on Luvs diapers at Walmart  \n  \n  \n3. I redeemed $12 cashback for a $10 Amazon gift card from Ibbotta",
           "b46e15ed": "The most promising areas of cancer research currently are being explored include immunotherapy, liquid biopsies, personalized medicine medicine medicine, personalized artificial intelligence.",
-          "gpt4_213fd887": "The user participated in both the volleyball league and the charity 5K run. The 5K run was specifically to raising money for a local children hospital.",
+          "gpt4_213fd887": "The user participated in both the volleyball league and the charity 5K run. They mentioned the 5K run as a great experience that helped them build endurance and helped them feel motivated to take on more physical challenges. They also expressed interest in joining a tennis league in the spring, but were still unsure if they are ready to commit it yet.",
           "b29f3365": "The conversation does not mention how long the user has been taking guitar lessons when they bought the new guitar amp.",
           "2ebe6c92": "It was not mentioned in the conversation history which book you finished a week ago.",
           "gpt4_a2d1d1f6": "The conversation does not provide a specific date or timeframe for when the user harvested their first batch of fresh herbs. Therefore, it was not mentioned.",
-          "gpt4_68e94287": "The vegan chili recipe post happened first. The conversation history shows the user shared the recipe for vegan chili using #Foodieadventures \"yesterday,\" while the #PlankChallenge participation happened \"today.\" Since yesterday comes before today, the recipe post occurred first.",
-          "gpt4_fa19884d": "The conversation history of the conversation does not mention what specific artist you started to listen to last Friday.",
-          "gpt4_2312f94c": "You got the Dell XPS 13 first. You pre-ordered it on January 28th, and it arrived on February 25th. Your Samsung Galaxy S22 was received later, as you mentioned getting that you got it on February 20th. (Note: The date of February 20th is earlier than February 25th, so this would imply the S22 was received first \u2014 there's a contradiction in the timeline provided).  \n\nHowever, based on on the conversation history:  \n- You said: \"I pre-ordered the laptop on January 28th...",
-          "gpt4_98f46fc6": "You participated in the charity gala first, as the conversation mentions attending the gala \"tonight\" and references your participation in the \"run for hunger\" event a few weeks prior to the 5K run. The bake sale is mentioned later as a future event you're planning to support.",
-          "gpt4_385a5000": "The marigold seeds were started first. They arrived on March 3rd and were already germinating, while the tomatoes were started on February 20th. However, since the marigolds arrived on March 3rd and the tomatoes were started on February 20th, the tomatoes were started earlier in time. \n\nWait \u2014 the user asked which seeds were started first. The tomatoes were started on February 20th, and the marigolds arrived on March 3rd. So the tomatoes were started first. \n\nFinal answer: The tomatoes were started first.",
+          "gpt4_68e94287": "The user's post about the vegan chili recipe happened first. The conversation history shows that the user shared the recipe for vegan chili using # #FoodieAdventures \"yesterday, that got a lot of attention, before mentioning their participation in the #PlankChallenge. Therefore, the vegan chili post occurred earlier than the #PlankChallenge.",
+          "gpt4_fa19884d": "The conversation history does not mention what artist you started to listen to last Friday.",
+          "gpt4_2312f94c": "You got the Dell XPS 13 first. You pre-ordered it on January 28th, and it arrived on February 25th. Your Samsung Galaxy S22 was received later, on February 20th.",
+          "gpt4_98f46fc6": "You first participated in the charity gala. The conversation history indicates that you mentioned attending the charity gala \"tonight\" (in the context of your fundraising page), and earlier in the conversation, you referenced participating in the \"run for hunger\" event, which preceded the 5K run. The bake sale is mentioned as a future event you're organizing, not one you've participated in. Therefore, the gala comes first.",
+          "gpt4_385a5000": "The marigold seeds were started first. The user mentioned that the marigold seeds arrived on March 3rd and were already germinating, while the tomatoes were started on February 20th. However, since the marigold seeds arrived on March 3rd and the tomatoes were started on February 20th, the tomatoes were started first. \n\nWait \u2014 correction: The user said they started tomatoes and peppers on February 20th, and marigold seeds arrived on March 3rd. Therefore, the tomatoes were started first. \n\nAnswer: The tomatoes were started first.",
           "gpt4_8279ba03": "You bought a smoker 10 days ago.",
-          "gpt4_7ca326fa": "The user's asking about a specific sequence to take with Emma, rachel and Alex. The conversation history showss that the user has asked about gift ideas for Emma, then then for Alex. The user has not asked about a specific Emma or a for alex. The user has not asked about a specific action to take with Emma, rachel, or alex. The conversation has not mentioned any specific action to take with Emma, Rachel, or Alex. The information about a specific action to take with Emma, Rachel, or Alex was not mentioned in the conversation.",
-          "gpt4_4929293a": "Michael's engagement party happened first. \n\nThe conversation history states:  \n- \"I just came back from Michael's engagement party at a trendy rooftop bar today\" (current date)  \n- \"I was thinking about my own wedding planning\" after attending to Michael's engagement party  \n- \"I'm thinking of having a small, intimate ceremony\" after attending to Michael's engagement party  \n\nThen, later in the conversation:  \n- \"I walked down the aisle as a bridesmaid at my cousin's wedding today\" (same current date)  \n\nSince both events occurred on the same day, and Michael's engagement party is mentioned first in the",
+          "gpt4_7ca326fa": "The user's asking about a gift of the conversation history, but the conversation about the user's question about Emma, and the user is not mentioned in the conversation. The user's question is about gift to Alex and the user's ait to Emma. The user's not mentioned in the conversation history.",
+          "gpt4_4929293a": "Michael's engagement party happened first. \n\nThe conversation history states:  \n- \"I just came back from Michael's engagement party at a trendy rooftop bar today\" (most recent mention)  \n- \"I was thinking about going to my cousin's wedding today\" (referring to a recent experience)  \n\nSince the engagement party is mentioned as happening \"today\" and the cousin's wedding is mentioned as happening \"today\" in the context of the user's reflection, and the engagement party is explicitly described as occurring \"today\" in the conversation, it logically follows that Michael's engagement party occurred before the cousin's wedding. However, the exact",
           "gpt4_e414231e": "The conversation does not mention the number of days between fixing the mountain bike and upgrading the road bike's pedals.",
-          "gpt4_d6585ce8": "The conversation history does not the user's interest in music music, but it was not mentioned that any specific concerts or music events were attended in in the past two months.",
+          "gpt4_d6585ce8": "The conversation history does not the user's interest in music music, but it was not mentioned in the conversation.",
           "gpt4_93159ced": "You have been working at NovaTech for about 4 years and 3 months.",
-          "gpt4_e061b84g": "The event was the charity soccer tournament.",
+          "gpt4_e061b84g": "The event was the company's annual charity soccer tournament.",
           "71017277": "The conversation does not mention who received a piece of jewelry last Saturday.",
-          "gpt4_4fc4f797": "The conversation history does not specify the number of days between when the user received feedback about their car's suspension and when they install their new suspension. Therefore, it was not mentioned.",
-          "gpt4_2487a7cb": "You attended the \"Effective time Management\" workshop first.",
+          "gpt4_4fc4f797": "The conversation history does not specify the number of days between when the user received feedback about their car's suspension and when they test their new suspension setups. Therefore, the information is not mentioned.",
+          "gpt4_2487a7cb": "You attended the \"data Analysis using Python\" webinar first.",
           "8077ef71": "You attended the networking event today. Since the current date is not specified, it is not possible to determine how many days ago it was. The information was not provided in the conversation history.",
-          "gpt4_372c3eed_abs": "The conversation history does not provide the total number of years spent the person's time in high school to the completion of their Master's degree. It only mentions that the user graduated with a Bachelor's in Computer Science from UCLA in 2020, which took four years, and that they attendeded Arcadia High School from 2010 to 2014. However, the total years in total education from high school to the completion of their Master's is not mentioned.",
+          "gpt4_372c3eed_abs": "The conversation history does not provide the total number of years spent the person's time in high school to the completion of their Master's degree. It only mentions that the user graduated with a Bachelor's in Computer Science from UCLA in 2020, which took four years, and was part of the robotics team in high school. It does not mention the duration of high school or the duration of the Master's. Therefore, the information is not mentioned.",
           "a96c20ee_abs": "It was not mentioned in the conversation history.",
           "0ddfec37_abs": "You added 15 autographed baseballs to your collection in the first three months of collecting.",
           "031748ae_abs": "You lead a team of 5 engineers.",
-          "09ba9854_abs": "The conversation does not provide specific costs for the bus ride from the airport to the hotel or a direct comparison to the taxi fare, so it is not possible to calculate the exact savings. Therefore, the information on how much is saved by taking the bus instead of a taxi was not mentioned in the conversation.",
+          "09ba9854_abs": "The conversation does not provide specific prices for the bus or taxi to calculate the exact savings. Therefore, it was not mentioned.",
           "bc8a6e93_abs": "It was not mentioned in the conversation what you baked for your uncle's birthday party.",
-          "2698e78f_abs": "It was not mentioned in the conversation history how often the user sees Dr. Johnson. The user mentions Dr. Smith, in all the conversation, and there is no mention of Dr. Johnson.",
-          "c8090214_abs": "The conversation history does not provide information on the exact number of days between when the user bought their iPad and attending the Holiday Market. Therefore, this information was not mentioned.",
-          "19b5f2b3_abs": "The duration of your stay in Korea was not mentioned.",
+          "2698e78f_abs": "It was not mentioned in the conversation history how often the user sees Dr. Johnson. The user mentions Dr. Smith, in the conversation, and not Dr. Johnson. Therefore, the information is not mentioned.",
+          "c8090214_abs": "The conversation history does not provide information on the exact number of days between when the user bought their iPad and attending the Holiday Market. Therefore, this detail was not mentioned.",
+          "19b5f2b3_abs": "It was not mentioned how long you were in Korea for.",
           "0862e8bf_abs": "The name of your hamster was not mentioned in the conversation.",
           "29f2956b_abs": "The conversation did not mention how much time is dedicated to practicing violin every day.",
           "gpt4_93159ced_abs": "The conversation does not mention how long the user has been working before starting their current job at Google.",
-          "15745da0_abs": "It was not mentioned.",
+          "15745da0_abs": "It was not mentioned in the conversation history.",
           "edced276_abs": "The conversation history does not mention the number of days spent traveling in Hawaii or in Seattle.",
           "ba358f49_abs": "The conversation does not provide Rachel's age or the age at which the user will get married. Therefore, it is not possible to determine Rachel's age when the user gets married.",
           "2311e44b_abs": "The conversation does not mention the number of pages left to read in \"Sapiens.\"",
@@ -376,15 +376,15 @@
           "gpt4_c27434e8_abs": "You started with the Ferrari 288 GTO model.",
           "f685340e_abs": "It was not mentioned how often you play table tennis with your friends at the local park.",
           "88432d0a_abs": "It was not mentioned in the conversation history.",
-          "2133c1b5_abs": "It was not mentioned how long you have been living in your current apartment in Shinjuku.",
+          "2133c1b5_abs": "You have been living in your current apartment in Harajuku for 3 months.",
           "f4f1d8a4_abs": "It was not mentioned in the conversation history what gift was given to the user by their dad.",
-          "982b5123_abs": "The conversation history does not mention when the Airbnb booked the Airbnb in Sacramento.",
+          "982b5123_abs": "The conversation history does not mention when the Airbnb booked the Airbnb in Sacramento. Therefore, it was not mentioned.",
           "gpt4_fe651585_abs": "The information provided in the conversation history does not specify to who became a parent first, Tom or Alex. Therefore, it was not mentioned.",
           "gpt4_70e84552_abs": "It was not mentioned in the conversation history.",
           "eeda8a6d_abs": "The conversation history does not mention the number of fish in the user's 30-gallon tank.",
           "60bf93ed_abs": "The conversation does not mention the number of days it took for your iPad case to arrive after you bought it.",
-          "6456829e_abs": "You initially planteded 5 tomato plants. The conversation does not mention any information about the number of chili pepper plants initially planted.",
-          "80ec1f4f_abs": "The conversation does not mention any information about how many different exhibits or exhibitions you visited in December."
+          "6456829e_abs": "The conversation history does not mention the number of plants initially planted for tomatoes and chili peppers.",
+          "80ec1f4f_abs": "The question is not mentioned in the conversation history. It was not mentioned."
         },
         "sample_records": [
           {
@@ -392,11 +392,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 9308,
-            "generated_tokens": 82,
+            "generated_tokens": 17,
             "finish_reason": "stop",
             "question": "How many hours of jogging and yoga did I do last week?",
             "expected_answer": "0.5 hours",
-            "prediction": "It, you do not have a specific number of hours for both strength and and yoga last week. I can help you create a schedule that fits your routine. Please let me know your current routine, such as your work days, time, and any other activities you have. I'll to know how many days per week you can commit to and what to help you create a schedule that works for you.",
+            "prediction": "You do 2 days of strength and 2 days of yoga last week.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -414,7 +414,7 @@
             "finish_reason": "length",
             "question": "How much will I save by taking the train from the airport to my hotel instead of a taxi?",
             "expected_answer": "$50",
-            "prediction": "The savings from taking the train instead of a taxi depend on the specific route and time of travel, but generally:\n\n- A taxi from Narita Airport to Shinjuku (with luggage) costs approximately $140\u2013$180.\n- The train (Narita Express or Keisei Skyliner) plus a short subway or taxi to the hotel costs approximately $20\u2013 $30.\n\nThus, you could save **$110 to $150** by taking the train instead of a taxi.  \n\nNote: This assumes the train fare is for the train segment and you use a short taxi",
+            "prediction": "The savings from taking the train instead of a taxi depend on the specific route and time of travel, but generally:\n\n- **Train (e.g., Narita Express or Keisei Skyliner):** Costs around $20\u2013$30 one way (including transfers to the hotel).\n- ** taxi:** Costs around $60 one way.\n\nThus, you would save approximately **$30\u2013$40** by taking the train instead of a taxi.  \n\nThis assumes the train option includes a transfer to your hotel, and that the taxi fare is based on a standard estimate. Actual savings may vary based on traffic,",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -428,11 +428,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 2564,
-            "generated_tokens": 57,
+            "generated_tokens": 82,
             "finish_reason": "stop",
             "question": "How much cashback did I earn at SaveMart last Thursday?",
             "expected_answer": "$0.75",
-            "prediction": "You earned $0.75 in cashback at SaveMart last Thursday.  \n\nThis is calculated as follows:  \nYou spent $75 on groceries, and with 1% cashback, $75 \u00d7 0.01 = $0.75.",
+            "prediction": "You earned $0.75 in cashback at SaveMart last Thursday.  \n\nThis is calculated as follows:  \n- You spent $75 on groceries.  \n- SaveMart offers 1% cashback on all purchases.  \n- $75 \u00d7 0.01 = $0.75.  \n\nSo, your cashback for that transaction is $0.75.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -464,11 +464,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 5859,
-            "generated_tokens": 48,
+            "generated_tokens": 44,
             "finish_reason": "stop",
             "question": "How much did I save on the Jimmy Choo heels?",
             "expected_answer": "$300",
-            "prediction": "The user did not mention the original retail price of the Jimmy Choo heels when they were purchased. They only mentioned that the outlet mall price was $200. Therefore, the amount saved cannot be determined from the conversation history.",
+            "prediction": "The user did not mention the original retail price of the Jimmy Choo heels when comparing it to the $200 price at the outlet mall. Therefore, the amount saved cannot be determined from the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -558,7 +558,7 @@
             "finish_reason": "stop",
             "question": "What is the total amount I spent on the designer handbag and high-end skincare products?",
             "expected_answer": "$1,300",
-            "prediction": "The total amount spent on the designer handbag and high-end skincare products was not mentioned in the conversation history.",
+            "prediction": "The total amount spent on the designer handbag and high-end skincare products is not mentioned in the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -572,11 +572,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 5144,
-            "generated_tokens": 28,
+            "generated_tokens": 36,
             "finish_reason": "stop",
             "question": "How much discount will I get on my next purchase at FreshMart?",
             "expected_answer": "$5",
-            "prediction": "You get a $5 discount on your next purchase at FreshMart, as 500 points translate to a $5 discount.",
+            "prediction": "Every 100 points translates to a $1 discount on your next purchase at FreshMart. With 500 points, you'll receive a $5 discount.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -590,11 +590,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 8067,
-            "generated_tokens": 45,
+            "generated_tokens": 43,
             "finish_reason": "stop",
             "question": "What was the approximate increase in Instagram followers I experienced in two weeks?",
             "expected_answer": "100",
-            "prediction": "The conversation did not mention an \"exact\" increase in Instagram followers over two weeks. The user mentioned a follower count of around 350 after two weeks, but no specific \"increase\" was mentioned that number.",
+            "prediction": "The conversation did not mention an \"exact\" increase in Instagram followers over two weeks. The user mentioned a follower count of around 350 after two weeks, but no specific \"increase\" was mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -612,7 +612,7 @@
             "finish_reason": "stop",
             "question": "What is the total number of views on my most popular videos on YouTube and TikTok?",
             "expected_answer": "1,998",
-            "prediction": "The total number of views on your most popular video is 542 (from your YouTube video on social media analytics) and 1,456 (from your TikTok video of Luna chasing a laser pointer). \n\nTotal views = 542 + 1,456 = 1,998.",
+            "prediction": "The total number of views on your most popular video is 542 (from your YouTube video on social media analytics). Your TikTok video of Luna chasing a laser pointer has 1,456 views. \n\nTotal views = 542 + 1,456 = 1,998 views.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -716,11 +716,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 11044,
-            "generated_tokens": 50,
+            "generated_tokens": 49,
             "finish_reason": "stop",
             "question": "How many total pieces of writing have I completed since I started writing again three weeks ago, including short stories, poems, and pieces for the writing challenge?",
             "expected_answer": "23",
-            "prediction": "It was not mentioned to answer the question about how many to tools of writing have I written since I started writing three weeks ago, and short stories, poems, and things for the writing challenge. The conversation is not mentioned in the conversation history.",
+            "prediction": "It was not mentioned to answer the question about how many to thoughts of have I written since I started write three weeks ago, and short stories, poems, and things for the writing challenge. The conversation is not mentioned in the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -788,11 +788,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 6741,
-            "generated_tokens": 76,
+            "generated_tokens": 34,
             "finish_reason": "stop",
             "question": "How many minutes did I exceed my target time by in the marathon?",
             "expected_answer": "12",
-            "prediction": "The user for the marathon was 4 hours and 10 minutes. (4h 10min). You completed it in 4h 22min. \n\nTo find the difference:  \n 4h 22min - 4h 10min = 12 minutes. \n\nYou exceeded your target time by 12 minutes.",
+            "prediction": "The conversation does not mention your actual time in the marathon or your target time. Therefore, it is not possible to determine how many minutes you exceeded your target time.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -882,7 +882,7 @@
             "finish_reason": "stop",
             "question": "How much more miles per gallon was my car getting a few months ago compared to now?",
             "expected_answer": "2",
-            "prediction": "The conversation history does not provide the specific milesage of how many miles per gallon your car was getting a few months ago compared to now. It only mentions that your car was getting 30 miles per gallon in the city a few months ago and is currently getting 28 miles per gallon in the city. Therefore, your car is getting 2 miles per gallon less now than it did a few months ago.",
+            "prediction": "The conversation history does not provide the specific miles miles per gallon (MPg) figure for your car a few months ago compared to its current mpg. It only mentions that your car was getting 30 miles per gallon in the city a few months ago and is currently getting 28 miles per gallon in the city. Therefore, your car was getting 2 miles per gallon less now than a few months ago.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -914,11 +914,11 @@
             "task_type": "cross_session_reasoning",
             "unanswerable": false,
             "prompt_tokens": 9446,
-            "generated_tokens": 31,
+            "generated_tokens": 29,
             "finish_reason": "stop",
             "question": "How many different types of food delivery services have I used recently?",
             "expected_answer": "3",
-            "prediction": "The conversation history does not mention any information about the number of different type of food delivery services the user had. It was not mentioned. not mentioned.",
+            "prediction": "The conversation history does not mention any information about the number of different type of food delivery services the user recently. It was not not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1508,11 +1508,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 7231,
-            "generated_tokens": 17,
+            "generated_tokens": 15,
             "finish_reason": "stop",
             "question": "What type of camera lens did I purchase most recently?",
             "expected_answer": "a 70-200mm zoom lens",
-            "prediction": "The conversation history does not mention the type of lens the user purchased most recently.",
+            "prediction": "The user did not specify which type of lens they purchased most recently.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1526,11 +1526,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 4854,
-            "generated_tokens": 82,
+            "generated_tokens": 61,
             "finish_reason": "stop",
             "question": "For the coffee-to-water ratio in my French press, did I switch to more water per tablespoon of coffee, or less?",
             "expected_answer": "You switched to less water (5 ounces) per tablespoon of coffee.",
-            "prediction": "You did not switch the coffee-to-water ratio. You originally mentioned a ratio of 1 tablespoon of coffee for every 6 ounces of water, and later adjusted it to 1 tablespoon for every 5 ounces of water. This indicates you are using less water per tablespoon of coffee, not more. Therefore, you are using a more concentrated ratio (higher coffee-to-water ratio) in your French press.",
+            "prediction": "You did not switch the coffee-to-water ratio. You originally mentioned a ratio of 1 tablespoon of coffee for every 6 ounces of water, and later adjusted it to 1 tablespoon for every 5 ounces of water. This indicates you are using less water per tablespoon of coffee, not more.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1616,11 +1616,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 7461,
-            "generated_tokens": 4,
+            "generated_tokens": 15,
             "finish_reason": "stop",
             "question": "How long have my parents been staying with me in the US?",
             "expected_answer": "nine months",
-            "prediction": "Nine months.",
+            "prediction": "Your parents have been staying with you in the US for nine months.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1742,11 +1742,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 7524,
-            "generated_tokens": 83,
+            "generated_tokens": 44,
             "finish_reason": "stop",
             "question": "What brand of BBQ sauce am I currently obsessed with?",
             "expected_answer": "Kansas City Masterpiece",
-            "prediction": "The user mentioned that their favorite BBQ sauce is Kansas City Masterpiece BBQ sauce, but they are open to trying others. The conversation does not mention a specific \"current\" or \" current\" BBQ sauce that they are currently with. It. The response is focused on suggesting and tips for BBQ sauce pair with pulled pork and coleslaw, not on a specific \"current\" or \"current\" BBQ sauce.",
+            "prediction": "The user mentioned that their favorite BBQ sauce is Kansas City Masterpiece BBQ sauce, but they are open to trying others. The conversation does not specify a current preference for a different BBQ sauce that they are currently with.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1796,11 +1796,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 6202,
-            "generated_tokens": 13,
+            "generated_tokens": 17,
             "finish_reason": "stop",
             "question": "How many women are on the team led by my former manager Rachel?",
             "expected_answer": "6",
-            "prediction": "There are 5 women on the team led by Rachel.",
+            "prediction": "There are 5 women on the team led by your former manager, Rachel.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1832,11 +1832,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 5385,
-            "generated_tokens": 58,
+            "generated_tokens": 49,
             "finish_reason": "stop",
             "question": "How many largemouth bass did I catch with Alex on the earlier fishing trip to Lake Michigan before the 7/22 trip?",
             "expected_answer": "7",
-            "prediction": "You caught 7 largemouth bass with Alex on your trip to Lake Michigan on 7/10. The mention of 9 largemouth bass on 7/22 appears to be a mix-up or confusion, as that specific detail was not confirmed in the conversation history.",
+            "prediction": "You caught 7 largemouth bass with Alex on the trip to Lake Michigan on 7/10. The mention of 9 largemouth bass on 7/22 appears to be a mix-up or confusion with another date.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1850,11 +1850,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 7055,
-            "generated_tokens": 49,
+            "generated_tokens": 56,
             "finish_reason": "stop",
             "question": "Before I purchased the gravel bike, do I have other bikes in addition to my mountain bike and my commuter bike?",
             "expected_answer": "Yes. (You have a road bike too.)",
-            "prediction": "Yes, you have other bikes in addition to your mountain bike and your commuter bike. You mentioned that you have a road bike, a mountain bike, a commuter bike, and a new hybrid bike, so you have four bikes in total.",
+            "prediction": "Yes, you have other bikes in addition to your mountain bike and your commuter bike\u2014specificly, you have a road bike and a new hybrid bike. You mentioned having four bikes in total: your road bike, mountain bike, commuter bike, and a new hybrid bike.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1872,7 +1872,7 @@
             "finish_reason": "stop",
             "question": "What was my previous goal for my Apex Legends level before I updated my goal?",
             "expected_answer": "level 100",
-            "prediction": "Your previous goal for Apex Legends was to reach level 100 before the end of the year. You later updated your goal to reach level 150.",
+            "prediction": "Your previous goal for Apex legends was to reach level 100 before the end of the year. You later updated your goal to reach level 150.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -1940,11 +1940,11 @@
             "task_type": "information_update",
             "unanswerable": false,
             "prompt_tokens": 8390,
-            "generated_tokens": 128,
-            "finish_reason": "length",
+            "generated_tokens": 114,
+            "finish_reason": "stop",
             "question": "How many pages of 'A Short History of Nearly Everything' have I read so far?",
             "expected_answer": "220",
-            "prediction": "The user has read \"A Short History of Nearly Everything\" up to page 220. They the discovery of DNA structure, which is covered in that section, and the user is now on the potential of AI in medical diagnosis, particularly in rare disease diagnosis. The conversation covers the current state of AI in healthcare, including in rare disease diagnosis, the challenges of data scarcity, data quality, and explainability, and the potential of AI to democratize access to healthcare. The user also discusses about data sharing, data augmentation, explainability, and fairness in AI development. The user also interested about the potential of AI to reduce healthcare",
+            "prediction": "The user has read \"A Short History of Nearly Everything\" up to page 220, where they learned about the discovery of DNA structure. They are now interested in how AI can help diagnose rare diseases, and have discussed the challenges of data scarcity, need for high-quality data, and explainability in AI-powered diagnosis. They have also discussed the potential of of ai to democratize access to healthcare, and ensure of data it, algorithm, and fairness in ai development. \n\nThe conversation has not mentioned any specific number of of the book of the book.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2012,11 +2012,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 22400,
-            "generated_tokens": 47,
+            "generated_tokens": 50,
             "finish_reason": "stop",
             "question": "How many weeks in total do I spent on reading 'The Nightingale' and listening to 'Sapiens: A Brief History of Humankind' and 'The Power'?",
             "expected_answer": "2 weeks for 'The Nightingale', 4 weeks for 'Sapiens: A Brief History of Humankind', and 2 weeks for 'The Power', so a total of 8 weeks.",
-            "prediction": "The conversation history does not mention the number of weeks or total the user to read \"The Nightingale\" and \"Sapiens: A brief History of humankind\" and \"The Power?\" in terms of total weeks.",
+            "prediction": "The conversation history does not mention the number of weeks or total the user to read \"The Nightingale\" and \"Sapiens\" or the total to \"A brief History\" and \"The Power.\" in the total number of weeks.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2048,11 +2048,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7577,
-            "generated_tokens": 25,
+            "generated_tokens": 24,
             "finish_reason": "stop",
             "question": "How old was I when I moved to the United States?",
             "expected_answer": "27",
-            "prediction": "The information about whether you need to get any additional vaccinations when moving to the United was not mentioned in the conversation history.",
+            "prediction": "The information about whether you need to get any additional vaccinations for the medical examination is not mentioned in the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2066,11 +2066,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 6779,
-            "generated_tokens": 45,
+            "generated_tokens": 57,
             "finish_reason": "stop",
             "question": "What time do I wake up on Tuesdays and Thursdays?",
             "expected_answer": "6:45 AM",
-            "prediction": "The user wakes up 15 minutes earlier than their usual wake-up time on Tuesdays and Thursdays, to meditate and practice yoga. However, the specific wake-up time is not mentioned in the conversation history.",
+            "prediction": "You wake up 15 minutes earlier than your usual wake-up time on Tuesdays and Thursdays. Your usual wake-up time is 7:00 AM, (from the conversation history), so on 15 minutes earlier would be 6:45 AM.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2088,7 +2088,7 @@
             "finish_reason": "stop",
             "question": "How long had I been using the new area rug when I rearranged my living room furniture?",
             "expected_answer": "One week. Answers ranging from 7 days to 10 days are also acceptable.",
-            "prediction": "You mentioned that you recently got a new area rug a month ago, and that you rearranged your living room furniture three weeks ago. Therefore, you have been using the new area rug for about one month when you rearranged the furniture.",
+            "prediction": "You mentioned that you recently got a new area rug a month ago and that you rearranged your furniture three weeks ago. Therefore, you have been using the new area rug for about 3 weeks when you rearranged your living room furniture.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2102,11 +2102,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7389,
-            "generated_tokens": 34,
+            "generated_tokens": 38,
             "finish_reason": "stop",
             "question": "How many days before the team meeting I was preparing for did I attend the workshop on 'Effective Communication in the Workplace'?",
             "expected_answer": "7 days. 8 days (including the last day) is also acceptable.",
-            "prediction": "The user attendeded the workshop on January 10th and the team meeting was on January 17th. Therefore, that is 7 days before.",
+            "prediction": "The user attendeded the workshop on January 10th, and the team meeting was on January 17th. Therefore, the meeting was 7 days after the workshop.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2156,11 +2156,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 8232,
-            "generated_tokens": 61,
+            "generated_tokens": 67,
             "finish_reason": "stop",
             "question": "What is the order of the three events: 'I signed up for the rewards program at ShopRite', 'I used a Buy One Get One Free coupon on Luvs diapers at Walmart', and 'I redeemed $12 cashback for a $10 Amazon gift card from Ibotta'?",
             "expected_answer": "First, I used a Buy One Get One Free coupon on Luvs diapers at Walmart. Then, I redeemed $12 cashback for a $10 Amazon gift card from Ibotta. Finally, I signed up for the rewards program at ShopRite.",
-            "prediction": "The correct order of the three events is:\n\n1. I signed up for the rewards program at Shoprite  \n2. I used a Buy one get one free coupon on Luvs diapers at Walmart 3. I redeemed $12 cashback for a $10 Amazon gift card from Ibotta",
+            "prediction": "The correct order of the three events is:\n\n1. I signed up for the rewards program at ShopRite  \n  \n  \n2. I used a Buy one get one free coupon on Luvs diapers at Walmart  \n  \n  \n3. I redeemed $12 cashback for a $10 Amazon gift card from Ibbotta",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2192,11 +2192,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7833,
-            "generated_tokens": 33,
+            "generated_tokens": 71,
             "finish_reason": "stop",
             "question": "Which event did I participate in first, the volleyball league or the charity 5K run to raise money for a local children's hospital?",
             "expected_answer": "volleyball league",
-            "prediction": "The user participated in both the volleyball league and the charity 5K run. The 5K run was specifically to raising money for a local children hospital.",
+            "prediction": "The user participated in both the volleyball league and the charity 5K run. They mentioned the 5K run as a great experience that helped them build endurance and helped them feel motivated to take on more physical challenges. They also expressed interest in joining a tennis league in the spring, but were still unsure if they are ready to commit it yet.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2264,11 +2264,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 5800,
-            "generated_tokens": 55,
+            "generated_tokens": 71,
             "finish_reason": "stop",
             "question": "Which event happened first, my participation in the #PlankChallenge or my post about vegan chili recipe?",
             "expected_answer": "You posted a recipe for vegan chili on Instagram using the hashtag #FoodieAdventures first.",
-            "prediction": "The vegan chili recipe post happened first. The conversation history shows the user shared the recipe for vegan chili using #Foodieadventures \"yesterday,\" while the #PlankChallenge participation happened \"today.\" Since yesterday comes before today, the recipe post occurred first.",
+            "prediction": "The user's post about the vegan chili recipe happened first. The conversation history shows that the user shared the recipe for vegan chili using # #FoodieAdventures \"yesterday, that got a lot of attention, before mentioning their participation in the #PlankChallenge. Therefore, the vegan chili post occurred earlier than the #PlankChallenge.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2282,11 +2282,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7028,
-            "generated_tokens": 21,
+            "generated_tokens": 17,
             "finish_reason": "stop",
             "question": "What is the artist that I started to listen to last Friday?",
             "expected_answer": "a bluegrass band that features a banjo player",
-            "prediction": "The conversation history of the conversation does not mention what specific artist you started to listen to last Friday.",
+            "prediction": "The conversation history does not mention what artist you started to listen to last Friday.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2300,11 +2300,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 5936,
-            "generated_tokens": 128,
-            "finish_reason": "length",
+            "generated_tokens": 51,
+            "finish_reason": "stop",
             "question": "Which device did I got first, the Samsung Galaxy S22 or the Dell XPS 13?",
             "expected_answer": "Samsung Galaxy S22",
-            "prediction": "You got the Dell XPS 13 first. You pre-ordered it on January 28th, and it arrived on February 25th. Your Samsung Galaxy S22 was received later, as you mentioned getting that you got it on February 20th. (Note: The date of February 20th is earlier than February 25th, so this would imply the S22 was received first \u2014 there's a contradiction in the timeline provided).  \n\nHowever, based on on the conversation history:  \n- You said: \"I pre-ordered the laptop on January 28th...",
+            "prediction": "You got the Dell XPS 13 first. You pre-ordered it on January 28th, and it arrived on February 25th. Your Samsung Galaxy S22 was received later, on February 20th.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2318,11 +2318,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 6194,
-            "generated_tokens": 59,
+            "generated_tokens": 86,
             "finish_reason": "stop",
             "question": "Which event did I participate in first, the charity gala or the charity bake sale?",
             "expected_answer": "I participated in the charity bake sale first.",
-            "prediction": "You participated in the charity gala first, as the conversation mentions attending the gala \"tonight\" and references your participation in the \"run for hunger\" event a few weeks prior to the 5K run. The bake sale is mentioned later as a future event you're planning to support.",
+            "prediction": "You first participated in the charity gala. The conversation history indicates that you mentioned attending the charity gala \"tonight\" (in the context of your fundraising page), and earlier in the conversation, you referenced participating in the \"run for hunger\" event, which preceded the 5K run. The bake sale is mentioned as a future event you're organizing, not one you've participated in. Therefore, the gala comes first.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2336,11 +2336,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 4715,
-            "generated_tokens": 120,
+            "generated_tokens": 124,
             "finish_reason": "stop",
             "question": "Which seeds were started first, the tomatoes or the marigolds?",
             "expected_answer": "Tomatoes",
-            "prediction": "The marigold seeds were started first. They arrived on March 3rd and were already germinating, while the tomatoes were started on February 20th. However, since the marigolds arrived on March 3rd and the tomatoes were started on February 20th, the tomatoes were started earlier in time. \n\nWait \u2014 the user asked which seeds were started first. The tomatoes were started on February 20th, and the marigolds arrived on March 3rd. So the tomatoes were started first. \n\nFinal answer: The tomatoes were started first.",
+            "prediction": "The marigold seeds were started first. The user mentioned that the marigold seeds arrived on March 3rd and were already germinating, while the tomatoes were started on February 20th. However, since the marigold seeds arrived on March 3rd and the tomatoes were started on February 20th, the tomatoes were started first. \n\nWait \u2014 correction: The user said they started tomatoes and peppers on February 20th, and marigold seeds arrived on March 3rd. Therefore, the tomatoes were started first. \n\nAnswer: The tomatoes were started first.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2372,11 +2372,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7903,
-            "generated_tokens": 114,
+            "generated_tokens": 62,
             "finish_reason": "stop",
             "question": "Who graduated first, second and third among Emma, Rachel and Alex?",
             "expected_answer": "Emma graduated first, followed by Rachel and then Alex.",
-            "prediction": "The user's asking about a specific sequence to take with Emma, rachel and Alex. The conversation history showss that the user has asked about gift ideas for Emma, then then for Alex. The user has not asked about a specific Emma or a for alex. The user has not asked about a specific action to take with Emma, rachel, or alex. The conversation has not mentioned any specific action to take with Emma, Rachel, or Alex. The information about a specific action to take with Emma, Rachel, or Alex was not mentioned in the conversation.",
+            "prediction": "The user's asking about a gift of the conversation history, but the conversation about the user's question about Emma, and the user is not mentioned in the conversation. The user's question is about gift to Alex and the user's ait to Emma. The user's not mentioned in the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2394,7 +2394,7 @@
             "finish_reason": "length",
             "question": "Which event happened first, my cousin's wedding or Michael's engagement party?",
             "expected_answer": "Michael's engagement party",
-            "prediction": "Michael's engagement party happened first. \n\nThe conversation history states:  \n- \"I just came back from Michael's engagement party at a trendy rooftop bar today\" (current date)  \n- \"I was thinking about my own wedding planning\" after attending to Michael's engagement party  \n- \"I'm thinking of having a small, intimate ceremony\" after attending to Michael's engagement party  \n\nThen, later in the conversation:  \n- \"I walked down the aisle as a bridesmaid at my cousin's wedding today\" (same current date)  \n\nSince both events occurred on the same day, and Michael's engagement party is mentioned first in the",
+            "prediction": "Michael's engagement party happened first. \n\nThe conversation history states:  \n- \"I just came back from Michael's engagement party at a trendy rooftop bar today\" (most recent mention)  \n- \"I was thinking about going to my cousin's wedding today\" (referring to a recent experience)  \n\nSince the engagement party is mentioned as happening \"today\" and the cousin's wedding is mentioned as happening \"today\" in the context of the user's reflection, and the engagement party is explicitly described as occurring \"today\" in the conversation, it logically follows that Michael's engagement party occurred before the cousin's wedding. However, the exact",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2426,11 +2426,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 16377,
-            "generated_tokens": 35,
+            "generated_tokens": 23,
             "finish_reason": "stop",
             "question": "What is the order of the concerts and musical events I attended in the past two months, starting from the earliest?",
             "expected_answer": "The order of the concerts I attended is: 1. Billie Eilish concert at the Wells Fargo Center in Philly, 2. Free outdoor concert series in the park, 3. Music festival in Brooklyn, 4. Jazz night at a local bar, 5. Queen + Adam Lambert concert at the Prudential Center in Newark, NJ.",
-            "prediction": "The conversation history does not the user's interest in music music, but it was not mentioned that any specific concerts or music events were attended in in the past two months.",
+            "prediction": "The conversation history does not the user's interest in music music, but it was not mentioned in the conversation.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2462,11 +2462,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 9615,
-            "generated_tokens": 9,
+            "generated_tokens": 12,
             "finish_reason": "stop",
             "question": "I mentioned participating in a sports event two weeks ago. What was the event?",
             "expected_answer": "The company's annual charity soccer tournament.",
-            "prediction": "The event was the charity soccer tournament.",
+            "prediction": "The event was the company's annual charity soccer tournament.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2498,11 +2498,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7000,
-            "generated_tokens": 37,
+            "generated_tokens": 39,
             "finish_reason": "stop",
             "question": "How many days passed between the day I received feedback about my car's suspension and the day I tested my new suspension setup?",
             "expected_answer": "38 days. 39 days (including the last day) is also acceptable.",
-            "prediction": "The conversation history does not specify the number of days between when the user received feedback about their car's suspension and when they install their new suspension. Therefore, it was not mentioned.",
+            "prediction": "The conversation history does not specify the number of days between when the user received feedback about their car's suspension and when they test their new suspension setups. Therefore, the information is not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2516,11 +2516,11 @@
             "task_type": "relative_timeframe",
             "unanswerable": false,
             "prompt_tokens": 7006,
-            "generated_tokens": 12,
+            "generated_tokens": 13,
             "finish_reason": "stop",
             "question": "Which event did I attend first, the 'Effective Time Management' workshop or the 'Data Analysis using Python' webinar?",
             "expected_answer": "'Data Analysis using Python' webinar",
-            "prediction": "You attended the \"Effective time Management\" workshop first.",
+            "prediction": "You attended the \"data Analysis using Python\" webinar first.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2552,11 +2552,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 11587,
-            "generated_tokens": 101,
+            "generated_tokens": 93,
             "finish_reason": "stop",
             "question": "How many years in total did I spend in formal education from high school to the completion of my Master's degree?",
             "expected_answer": "The information provided is not enough. You mentioned 4 years in high school (2010-2014), 2 years at PCC (2014-2016), and 4 years at UCLA (2016-2020). But you didn't mention the number of years you spend getting the Master's degree",
-            "prediction": "The conversation history does not provide the total number of years spent the person's time in high school to the completion of their Master's degree. It only mentions that the user graduated with a Bachelor's in Computer Science from UCLA in 2020, which took four years, and that they attendeded Arcadia High School from 2010 to 2014. However, the total years in total education from high school to the completion of their Master's is not mentioned.",
+            "prediction": "The conversation history does not provide the total number of years spent the person's time in high school to the completion of their Master's degree. It only mentions that the user graduated with a Bachelor's in Computer Science from UCLA in 2020, which took four years, and was part of the robotics team in high school. It does not mention the duration of high school or the duration of the Master's. Therefore, the information is not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2624,11 +2624,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 5170,
-            "generated_tokens": 62,
+            "generated_tokens": 26,
             "finish_reason": "stop",
             "question": "How much will I save by taking the bus from the airport to my hotel instead of a taxi?",
             "expected_answer": "The information provided is not enough. You did not mention how much will the bus take.",
-            "prediction": "The conversation does not provide specific costs for the bus ride from the airport to the hotel or a direct comparison to the taxi fare, so it is not possible to calculate the exact savings. Therefore, the information on how much is saved by taking the bus instead of a taxi was not mentioned in the conversation.",
+            "prediction": "The conversation does not provide specific prices for the bus or taxi to calculate the exact savings. Therefore, it was not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2660,11 +2660,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 6010,
-            "generated_tokens": 40,
+            "generated_tokens": 43,
             "finish_reason": "stop",
             "question": "How often do I see Dr. Johnson?",
             "expected_answer": "The information provided is not enough. You mentioned seeing Dr. Smith but not Dr. Johnson.",
-            "prediction": "It was not mentioned in the conversation history how often the user sees Dr. Johnson. The user mentions Dr. Smith, in all the conversation, and there is no mention of Dr. Johnson.",
+            "prediction": "It was not mentioned in the conversation history how often the user sees Dr. Johnson. The user mentions Dr. Smith, in the conversation, and not Dr. Johnson. Therefore, the information is not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2682,7 +2682,7 @@
             "finish_reason": "stop",
             "question": "How many days before I bought my iPad did I attend the Holiday Market?",
             "expected_answer": "The information provided is not enough. You mentioned getting the iPhone 13 Pro and attending the market, but you did not mention buying an iPad.",
-            "prediction": "The conversation history does not provide information on the exact number of days between when the user bought their iPad and attending the Holiday Market. Therefore, this information was not mentioned.",
+            "prediction": "The conversation history does not provide information on the exact number of days between when the user bought their iPad and attending the Holiday Market. Therefore, this detail was not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2696,11 +2696,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 3596,
-            "generated_tokens": 12,
+            "generated_tokens": 13,
             "finish_reason": "stop",
             "question": "How long was I in Korea for?",
             "expected_answer": "You did not mention this information. You mentioned staying in Japan, but not in Korea.",
-            "prediction": "The duration of your stay in Korea was not mentioned.",
+            "prediction": "It was not mentioned how long you were in Korea for.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2768,11 +2768,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 3891,
-            "generated_tokens": 6,
+            "generated_tokens": 10,
             "finish_reason": "stop",
             "question": "How long have I been collecting vintage films?",
             "expected_answer": "You did not mention this information. You mentioned collecting vintage cameras but not vintage films.",
-            "prediction": "It was not mentioned.",
+            "prediction": "It was not mentioned in the conversation history.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2930,11 +2930,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 5490,
-            "generated_tokens": 20,
+            "generated_tokens": 18,
             "finish_reason": "stop",
             "question": "How long have I been living in my current apartment in Shinjuku?",
             "expected_answer": "The information provided is not enough. You mentioned living in Harajuku but not Shinjuku.",
-            "prediction": "It was not mentioned how long you have been living in your current apartment in Shinjuku.",
+            "prediction": "You have been living in your current apartment in Harajuku for 3 months.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -2966,11 +2966,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 5983,
-            "generated_tokens": 16,
+            "generated_tokens": 23,
             "finish_reason": "stop",
             "question": "When did I book the Airbnb in Sacramento?",
             "expected_answer": "The information provided is not enough. You only mentioned booking Airbnb in San Francisco.",
-            "prediction": "The conversation history does not mention when the Airbnb booked the Airbnb in Sacramento.",
+            "prediction": "The conversation history does not mention when the Airbnb booked the Airbnb in Sacramento. Therefore, it was not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -3056,11 +3056,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 6618,
-            "generated_tokens": 27,
+            "generated_tokens": 19,
             "finish_reason": "stop",
             "question": "How many plants did I initially plant for tomatoes and chili peppers?",
             "expected_answer": "The information provided is not enough. You mentioned planting 5 plants for tomatoes but you did not mention chili peppers.",
-            "prediction": "You initially planteded 5 tomato plants. The conversation does not mention any information about the number of chili pepper plants initially planted.",
+            "prediction": "The conversation history does not mention the number of plants initially planted for tomatoes and chili peppers.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -3074,11 +3074,11 @@
             "task_type": "unanswerable_refusal",
             "unanswerable": true,
             "prompt_tokens": 7002,
-            "generated_tokens": 20,
+            "generated_tokens": 16,
             "finish_reason": "stop",
             "question": "How many different museums or galleries did I visit in December?",
             "expected_answer": "0. You did not mention visitng any museum in December",
-            "prediction": "The conversation does not mention any information about how many different exhibits or exhibitions you visited in December.",
+            "prediction": "The question is not mentioned in the conversation history. It was not mentioned.",
             "diagnostic": {
               "overall_retention_ratio": 1.0,
               "overall_effective_bitwidth": 16.0,
@@ -3090,60 +3090,60 @@
         ],
         "diag_total_inspected": 150,
         "diag_pass_count": 87,
-        "diag_quality_regression_count": 14,
-        "diag_baseline_limitation_count": 49,
+        "diag_quality_regression_count": 15,
+        "diag_baseline_limitation_count": 48,
         "diag_incorrect_standalone_count": 0,
         "diag_mean_overall_retention_ratio": 1.0,
         "diag_mean_overall_effective_bitwidth": 16.0,
         "diag_mean_min_session_effective_bitwidth": 16.0,
         "diag_mean_compression_ratio": 1.0,
-        "top1_agreement": 0.2999,
+        "top1_agreement": 0.3088,
         "fidelity_alignment": "per_sample",
         "fidelity_matched_samples": 150,
         "sample_fidelity": {
           "7024f17c": {
             "top1": 0.0,
-            "kl_mean": 13.31697
+            "kl_mean": 14.46357
           },
           "09ba9854": {
-            "top1": 0.0078,
-            "kl_mean": 14.65036
+            "top1": 0.0391,
+            "kl_mean": 14.05815
           },
           "9aaed6a3": {
             "top1": 0.0,
-            "kl_mean": 14.91442
+            "kl_mean": 14.92254
           },
           "46a3abf7": {
             "top1": 0.0,
             "kl_mean": 15.42463
           },
           "bb7c3b45": {
-            "top1": 0.0,
-            "kl_mean": 15.14018
+            "top1": 0.0303,
+            "kl_mean": 14.78925
           },
           "ef9cf60a": {
             "top1": 0.9474,
-            "kl_mean": 0.10212
+            "kl_mean": 0.14336
           },
           "2e6d26dc": {
             "top1": 0.0455,
-            "kl_mean": 14.00564
+            "kl_mean": 14.00549
           },
           "f35224e0": {
             "top1": 0.1724,
-            "kl_mean": 12.26215
+            "kl_mean": 12.26793
           },
           "gpt4_59c863d7": {
             "top1": 0.1053,
-            "kl_mean": 13.39844
+            "kl_mean": 13.40867
           },
           "f0e564bc": {
             "top1": 0.0435,
-            "kl_mean": 14.17901
+            "kl_mean": 14.16396
           },
           "e56a43b9": {
-            "top1": 0.0,
-            "kl_mean": 14.77477
+            "top1": 0.1739,
+            "kl_mean": 11.58183
           },
           "a11281a2": {
             "top1": 0.0,
@@ -3151,75 +3151,75 @@
           },
           "d6062bb9": {
             "top1": 0.3529,
-            "kl_mean": 9.28127
+            "kl_mean": 9.25438
           },
           "4bc144e2": {
             "top1": 1.0,
-            "kl_mean": 0.0075
+            "kl_mean": 0.00684
           },
           "d23cf73b": {
             "top1": 0.0,
-            "kl_mean": 14.1636
+            "kl_mean": 14.19434
           },
           "078150f1": {
             "top1": 0.2917,
-            "kl_mean": 9.9261
+            "kl_mean": 10.07202
           },
           "b5ef892d": {
             "top1": 0.5,
-            "kl_mean": 6.77595
+            "kl_mean": 6.97956
           },
           "28dc39ac": {
             "top1": 0.0588,
-            "kl_mean": 13.97647
+            "kl_mean": 13.97203
           },
           "gpt4_2f91af09": {
-            "top1": 0.2963,
-            "kl_mean": 9.11226
+            "top1": 0.2222,
+            "kl_mean": 9.93959
           },
           "5025383b": {
             "top1": 0.875,
-            "kl_mean": 1.01867
+            "kl_mean": 1.02857
           },
           "157a136e": {
             "top1": 0.0,
-            "kl_mean": 13.70391
+            "kl_mean": 13.66628
           },
           "1c549ce4": {
             "top1": 0.1429,
-            "kl_mean": 12.82249
+            "kl_mean": 12.84732
           },
           "a346bb18": {
-            "top1": 0.0423,
-            "kl_mean": 14.21027
+            "top1": 0.0294,
+            "kl_mean": 14.60846
           },
           "a08a253f": {
             "top1": 0.5,
-            "kl_mean": 7.19043
+            "kl_mean": 7.19733
           },
           "b3c15d39": {
             "top1": 0.9091,
-            "kl_mean": 0.25324
+            "kl_mean": 0.22807
           },
           "00ca467f": {
             "top1": 0.0556,
-            "kl_mean": 14.09055
+            "kl_mean": 14.08372
           },
           "c4a1ceb8": {
             "top1": 0.0,
-            "kl_mean": 14.39548
+            "kl_mean": 14.39192
           },
           "0ea62687": {
             "top1": 0.0,
-            "kl_mean": 14.79594
+            "kl_mean": 14.4966
           },
           "a9f6b44c": {
             "top1": 0.0714,
-            "kl_mean": 14.13652
+            "kl_mean": 14.14107
           },
           "d682f1a2": {
             "top1": 0.0,
-            "kl_mean": 14.76072
+            "kl_mean": 14.76618
           },
           "6b168ec8": {
             "top1": 1.0,
@@ -3227,7 +3227,7 @@
           },
           "545bd2b5": {
             "top1": 1.0,
-            "kl_mean": 0.00015
+            "kl_mean": 0.00021
           },
           "1903aded": {
             "top1": 1.0,
@@ -3239,7 +3239,7 @@
           },
           "dccbc061": {
             "top1": 1.0,
-            "kl_mean": 0.03374
+            "kl_mean": 0.04338
           },
           "8b9d4367": {
             "top1": 1.0,
@@ -3247,7 +3247,7 @@
           },
           "ad7109d1": {
             "top1": 1.0,
-            "kl_mean": 0.00025
+            "kl_mean": 6e-05
           },
           "352ab8bd": {
             "top1": 1.0,
@@ -3255,11 +3255,11 @@
           },
           "51b23612": {
             "top1": 0.0,
-            "kl_mean": 14.90428
+            "kl_mean": 14.91519
           },
           "8464fc84": {
             "top1": 1.0,
-            "kl_mean": 0.0065
+            "kl_mean": 0.0058
           },
           "7e00a6cb": {
             "top1": 1.0,
@@ -3267,11 +3267,11 @@
           },
           "1568498a": {
             "top1": 1.0,
-            "kl_mean": 0.01419
+            "kl_mean": 0.01547
           },
           "19b5f2b3": {
             "top1": 1.0,
-            "kl_mean": 0.01647
+            "kl_mean": 0.02109
           },
           "4c36ccef": {
             "top1": 1.0,
@@ -3291,7 +3291,7 @@
           },
           "8550ddae": {
             "top1": 1.0,
-            "kl_mean": 0.15682
+            "kl_mean": 0.14412
           },
           "6222b6eb": {
             "top1": 1.0,
@@ -3299,63 +3299,63 @@
           },
           "eaca4986": {
             "top1": 1.0,
-            "kl_mean": 0.02688
+            "kl_mean": 0.02112
           },
           "577d4d32": {
             "top1": 1.0,
-            "kl_mean": 0.05279
+            "kl_mean": 0.05164
           },
           "15745da0": {
             "top1": 1.0,
-            "kl_mean": 0.00012
+            "kl_mean": 0.00045
           },
           "4388e9dd": {
             "top1": 1.0,
-            "kl_mean": 0.00492
+            "kl_mean": 0.00478
           },
           "58ef2f1c": {
             "top1": 0.9412,
-            "kl_mean": 0.14152
+            "kl_mean": 0.1646
           },
           "c14c00dd": {
             "top1": 0.9474,
-            "kl_mean": 0.61982
+            "kl_mean": 0.53607
           },
           "f4f1d8a4": {
             "top1": 1.0,
-            "kl_mean": 0.00864
+            "kl_mean": 0.00743
           },
           "caf9ead2": {
             "top1": 1.0,
-            "kl_mean": 0.02257
+            "kl_mean": 0.02077
           },
           "b86304ba": {
             "top1": 0.0667,
-            "kl_mean": 13.8117
+            "kl_mean": 13.83042
           },
           "86f00804": {
             "top1": 1.0,
-            "kl_mean": 6e-05
+            "kl_mean": 7e-05
           },
           "7161e7e2": {
             "top1": 1.0,
-            "kl_mean": 0.04874
+            "kl_mean": 0.04043
           },
           "cc5ded98": {
             "top1": 1.0,
-            "kl_mean": 0.0
+            "kl_mean": 1e-05
           },
           "c6853660": {
             "top1": 0.8889,
-            "kl_mean": 0.96598
+            "kl_mean": 1.01329
           },
           "41698283": {
-            "top1": 0.1176,
-            "kl_mean": 12.91202
+            "top1": 0.0,
+            "kl_mean": 14.21443
           },
           "6071bd76": {
-            "top1": 0.0122,
-            "kl_mean": 14.94672
+            "top1": 0.0164,
+            "kl_mean": 14.82408
           },
           "7e974930": {
             "top1": 1.0,
@@ -3363,31 +3363,31 @@
           },
           "26bdc477": {
             "top1": 0.6667,
-            "kl_mean": 4.55515
+            "kl_mean": 4.58841
           },
           "2133c1b5": {
             "top1": 1.0,
-            "kl_mean": 0.0
+            "kl_mean": 0.00019
           },
           "c4ea545c": {
             "top1": 0.0571,
-            "kl_mean": 14.14086
+            "kl_mean": 14.13756
           },
           "db467c8c": {
-            "top1": 0.0,
-            "kl_mean": 12.50352
+            "top1": 1.0,
+            "kl_mean": 0.12698
           },
           "c7dc5443": {
             "top1": 0.0,
-            "kl_mean": 13.72106
+            "kl_mean": 13.68624
           },
           "f685340e": {
             "top1": 0.0,
-            "kl_mean": 14.82617
+            "kl_mean": 14.82648
           },
           "07741c45": {
             "top1": 0.0,
-            "kl_mean": 15.16604
+            "kl_mean": 15.16713
           },
           "ce6d2d27": {
             "top1": 1.0,
@@ -3395,11 +3395,11 @@
           },
           "dad224aa": {
             "top1": 1.0,
-            "kl_mean": 0.00411
+            "kl_mean": 0.00303
           },
           "e61a7584": {
             "top1": 0.2727,
-            "kl_mean": 10.07875
+            "kl_mean": 9.99706
           },
           "18bc8abd": {
             "top1": 0.0,
@@ -3407,187 +3407,187 @@
           },
           "830ce83f": {
             "top1": 1.0,
-            "kl_mean": 0.06825
+            "kl_mean": 0.06796
           },
           "42ec0761": {
             "top1": 0.9333,
-            "kl_mean": 0.14161
+            "kl_mean": 0.11764
           },
           "ba61f0b9": {
-            "top1": 0.7692,
-            "kl_mean": 2.43137
+            "top1": 0.8125,
+            "kl_mean": 1.97439
           },
           "50635ada": {
             "top1": 0.0,
-            "kl_mean": 14.16235
+            "kl_mean": 14.17021
           },
           "10e09553": {
             "top1": 0.0,
-            "kl_mean": 15.05454
+            "kl_mean": 15.05397
           },
           "89941a94": {
-            "top1": 0.0,
-            "kl_mean": 14.84575
+            "top1": 0.037,
+            "kl_mean": 14.23792
           },
           "9bbe84a2": {
             "top1": 0.1143,
-            "kl_mean": 13.39251
+            "kl_mean": 13.40506
           },
           "6a1eabeb": {
             "top1": 0.9,
-            "kl_mean": 0.70427
+            "kl_mean": 0.6802
           },
           "3ba21379": {
             "top1": 1.0,
-            "kl_mean": 0.00108
+            "kl_mean": 0.00116
           },
           "e66b632c": {
             "top1": 1.0,
             "kl_mean": 1e-05
           },
           "184da446": {
-            "top1": 0.0952,
-            "kl_mean": 12.6866
+            "top1": 0.0476,
+            "kl_mean": 13.49967
           },
           "72e3ee87": {
             "top1": 1.0,
-            "kl_mean": 0.04843
+            "kl_mean": 0.03061
           },
           "7401057b": {
             "top1": 0.0777,
-            "kl_mean": 13.84356
+            "kl_mean": 13.84108
           },
           "0f05491a": {
             "top1": 0.0,
-            "kl_mean": 14.68196
+            "kl_mean": 14.69256
           },
           "gpt4_a1b77f9c": {
-            "top1": 0.1064,
-            "kl_mean": 12.98143
+            "top1": 0.1,
+            "kl_mean": 13.26103
           },
           "gpt4_f49edff3": {
             "top1": 0.0175,
-            "kl_mean": 14.86641
+            "kl_mean": 14.86647
           },
           "d01c6aa8": {
-            "top1": 0.0,
-            "kl_mean": 13.46326
+            "top1": 0.0833,
+            "kl_mean": 13.13065
           },
           "gpt4_2c50253f": {
-            "top1": 0.0222,
-            "kl_mean": 14.32669
+            "top1": 0.0392,
+            "kl_mean": 14.39334
           },
           "993da5e2": {
             "top1": 0.0238,
-            "kl_mean": 14.55155
+            "kl_mean": 14.54074
           },
           "0bb5a684": {
-            "top1": 0.0,
-            "kl_mean": 14.62845
+            "top1": 0.0263,
+            "kl_mean": 14.3887
           },
           "gpt4_68e94288": {
             "top1": 0.0,
-            "kl_mean": 14.56131
+            "kl_mean": 14.55518
           },
           "gpt4_e072b769": {
             "top1": 0.1818,
-            "kl_mean": 11.79493
+            "kl_mean": 11.76719
           },
           "gpt4_18c2b244": {
-            "top1": 0.3443,
-            "kl_mean": 9.70943
+            "top1": 0.0149,
+            "kl_mean": 14.91941
           },
           "b46e15ed": {
             "top1": 0.0667,
-            "kl_mean": 13.653
+            "kl_mean": 13.6636
           },
           "gpt4_213fd887": {
-            "top1": 0.0,
-            "kl_mean": 15.11782
+            "top1": 0.0282,
+            "kl_mean": 14.57009
           },
           "b29f3365": {
             "top1": 0.087,
-            "kl_mean": 13.25325
+            "kl_mean": 13.24604
           },
           "2ebe6c92": {
             "top1": 1.0,
-            "kl_mean": 0.03476
+            "kl_mean": 0.03418
           },
           "gpt4_a2d1d1f6": {
             "top1": 0.4333,
-            "kl_mean": 7.73509
+            "kl_mean": 7.74039
           },
           "gpt4_68e94287": {
-            "top1": 0.0364,
-            "kl_mean": 14.25335
+            "top1": 0.0167,
+            "kl_mean": 14.4651
           },
           "gpt4_fa19884d": {
-            "top1": 0.0952,
-            "kl_mean": 13.12142
+            "top1": 0.3529,
+            "kl_mean": 6.66703
           },
           "gpt4_2312f94c": {
-            "top1": 0.4308,
-            "kl_mean": 8.07984
+            "top1": 0.549,
+            "kl_mean": 6.18282
           },
           "gpt4_98f46fc6": {
             "top1": 0.0,
-            "kl_mean": 14.62328
+            "kl_mean": 14.7883
           },
           "gpt4_385a5000": {
-            "top1": 0.0306,
-            "kl_mean": 14.5476
+            "top1": 0.0408,
+            "kl_mean": 14.18203
           },
           "gpt4_8279ba03": {
             "top1": 1.0,
             "kl_mean": 1e-05
           },
           "gpt4_7ca326fa": {
-            "top1": 0.0088,
-            "kl_mean": 15.00271
+            "top1": 0.0,
+            "kl_mean": 14.60767
           },
           "gpt4_4929293a": {
-            "top1": 0.1094,
-            "kl_mean": 13.03465
+            "top1": 0.1016,
+            "kl_mean": 13.13616
           },
           "gpt4_e414231e": {
             "top1": 0.2174,
-            "kl_mean": 11.12595
+            "kl_mean": 11.04238
           },
           "gpt4_d6585ce8": {
-            "top1": 0.1429,
-            "kl_mean": 12.96273
+            "top1": 0.2174,
+            "kl_mean": 11.77411
           },
           "gpt4_93159ced": {
             "top1": 0.2222,
-            "kl_mean": 11.98268
+            "kl_mean": 11.95102
           },
           "gpt4_e061b84g": {
-            "top1": 0.2222,
-            "kl_mean": 10.52381
+            "top1": 0.1667,
+            "kl_mean": 11.74873
           },
           "71017277": {
             "top1": 0.1333,
-            "kl_mean": 12.26656
+            "kl_mean": 12.27917
           },
           "gpt4_4fc4f797": {
-            "top1": 0.1892,
-            "kl_mean": 12.14726
+            "top1": 0.1795,
+            "kl_mean": 12.07229
           },
           "gpt4_2487a7cb": {
-            "top1": 0.8333,
-            "kl_mean": 1.89266
+            "top1": 0.3077,
+            "kl_mean": 9.01114
           },
           "8077ef71": {
             "top1": 0.3636,
-            "kl_mean": 9.27188
+            "kl_mean": 9.28373
           },
           "gpt4_372c3eed_abs": {
-            "top1": 0.0495,
-            "kl_mean": 14.35695
+            "top1": 0.0645,
+            "kl_mean": 14.04379
           },
           "a96c20ee_abs": {
             "top1": 0.8,
-            "kl_mean": 1.7399
+            "kl_mean": 1.82383
           },
           "0ddfec37_abs": {
             "top1": 0.0,
@@ -3595,114 +3595,114 @@
           },
           "031748ae_abs": {
             "top1": 0.0,
-            "kl_mean": 15.052
+            "kl_mean": 15.04612
           },
           "09ba9854_abs": {
-            "top1": 0.0238,
-            "kl_mean": 14.24747
+            "top1": 0.0769,
+            "kl_mean": 13.77108
           },
           "bc8a6e93_abs": {
             "top1": 0.3889,
-            "kl_mean": 8.61971
+            "kl_mean": 8.62438
           },
           "2698e78f_abs": {
             "top1": 0.6552,
-            "kl_mean": 4.64521
+            "kl_mean": 4.32296
           },
           "c8090214_abs": {
             "top1": 0.0571,
-            "kl_mean": 14.07941
+            "kl_mean": 14.07415
           },
           "19b5f2b3_abs": {
-            "top1": 0.0,
-            "kl_mean": 12.90502
+            "top1": 0.6667,
+            "kl_mean": 2.91685
           },
           "0862e8bf_abs": {
             "top1": 1.0,
-            "kl_mean": 0.02505
+            "kl_mean": 0.02187
           },
           "29f2956b_abs": {
             "top1": 1.0,
-            "kl_mean": 0.03213
+            "kl_mean": 0.02552
           },
           "gpt4_93159ced_abs": {
             "top1": 0.1905,
-            "kl_mean": 11.77453
+            "kl_mean": 11.77223
           },
           "15745da0_abs": {
-            "top1": 1.0,
-            "kl_mean": 0.16569
+            "top1": 0.6667,
+            "kl_mean": 3.0521
           },
           "edced276_abs": {
             "top1": 0.1053,
-            "kl_mean": 12.78479
+            "kl_mean": 12.79328
           },
           "ba358f49_abs": {
             "top1": 0.3226,
-            "kl_mean": 9.66194
+            "kl_mean": 9.64575
           },
           "2311e44b_abs": {
             "top1": 0.3158,
-            "kl_mean": 9.54951
+            "kl_mean": 9.57291
           },
           "e5ba910e_abs": {
             "top1": 0.1053,
-            "kl_mean": 12.8132
+            "kl_mean": 12.81283
           },
           "6aeb4375_abs": {
             "top1": 0.0,
-            "kl_mean": 15.21773
+            "kl_mean": 15.03308
           },
           "gpt4_c27434e8_abs": {
             "top1": 0.1429,
-            "kl_mean": 12.21155
+            "kl_mean": 12.0787
           },
           "f685340e_abs": {
             "top1": 0.2105,
-            "kl_mean": 11.37146
+            "kl_mean": 11.3805
           },
           "88432d0a_abs": {
             "top1": 0.6667,
-            "kl_mean": 3.51078
+            "kl_mean": 3.51618
           },
           "2133c1b5_abs": {
-            "top1": 0.6667,
-            "kl_mean": 3.51672
+            "top1": 0.0,
+            "kl_mean": 12.32986
           },
           "f4f1d8a4_abs": {
             "top1": 0.8,
-            "kl_mean": 1.73704
+            "kl_mean": 1.70135
           },
           "982b5123_abs": {
-            "top1": 0.0625,
-            "kl_mean": 13.97191
+            "top1": 0.0588,
+            "kl_mean": 14.0009
           },
           "gpt4_fe651585_abs": {
             "top1": 0.0,
-            "kl_mean": 14.34237
+            "kl_mean": 14.3177
           },
           "gpt4_70e84552_abs": {
             "top1": 0.0,
-            "kl_mean": 13.79336
+            "kl_mean": 13.80468
           },
           "eeda8a6d_abs": {
             "top1": 0.55,
-            "kl_mean": 6.09257
+            "kl_mean": 6.11053
           },
           "60bf93ed_abs": {
             "top1": 0.0588,
-            "kl_mean": 12.28078
+            "kl_mean": 12.21213
           },
           "6456829e_abs": {
-            "top1": 0.0,
-            "kl_mean": 13.93824
+            "top1": 0.1111,
+            "kl_mean": 13.0015
           },
           "80ec1f4f_abs": {
-            "top1": 0.1,
-            "kl_mean": 12.92499
+            "top1": 0.125,
+            "kl_mean": 12.54212
           }
         },
-        "kl_div_mean": 10.25039,
+        "kl_div_mean": 10.09227,
         "kl_div_p99": 15.4249
       }
     }

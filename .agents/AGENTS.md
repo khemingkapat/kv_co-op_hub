@@ -43,6 +43,7 @@ Agents operating in this repository act as **Research & Data Repository Managers
 
 ### D. Academic Deliverables
 * Maintain presentation decks, progress reports, and Senior Project thesis documents in `deliverables/`.
+* **External Google Docs:** When working on reports or deliverables in Google Docs, check `deliverables/.gdoc.local` (if present on the local machine) for the document ID/URL and use the `gdocs` skill. Never commit Google Doc links or IDs to the repository.
 
 ---
 

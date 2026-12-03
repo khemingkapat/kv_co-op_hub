@@ -34,37 +34,37 @@
   "golden_artifacts": {
     "epicache_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/epicache_hardware_pytorch_16gb.json",
-      "sha256": "5edcd4e31c8b28bc9349087045c2b4a879d9711dcaf59a695c1ff13f0fc6c8aa",
+      "sha256": "44f1acc185f71de51d1aaf22ec601421915b70268bac1b098c83703a208e6f1f",
       "size_bytes": 9564,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "epicache_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/epicache_longmem_pytorch_16gb.json",
-      "sha256": "5ebd5782d5314258e0fbb3971ea77abdfb669d163f9088b4a1969199e5b3f780",
+      "sha256": "9f663dc8813d2626d158695b0c5c16c7b550d0661f0d5115cd4104fbddc0641e",
       "size_bytes": 284717,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "epicache_niah_pytorch_16gb": {
       "path": "results/runs/wp3/epicache_niah_pytorch_16gb.json",
-      "sha256": "191f46248b2aee3da3ff43056a20b5099db8d95ab27ba85a95f975bc63962c14",
+      "sha256": "b405112388eccb573edaf9ececa07168a695490e11e89928026689ee6e713ef7",
       "size_bytes": 7339,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_epicache_pytorch_16gb": {
       "path": "results/runs/wp3/verify_epicache_pytorch_16gb.json",
-      "sha256": "6c3ee474649fcbe4f4644fddec43c5199b7c8ac0a5e18483a4622b6ed39a6c75",
+      "sha256": "a76263ef8332fbe68d61f6c2ffaa919252ff0a63404a0094e9b3ee80db1caaa1",
       "size_bytes": 1344,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "epicache_longmem_grades": {
       "path": "results/grades/epicache_grades.json",
-      "sha256": "259b13161cc13177316777dc3e8ff78fe25c5bdf46eab407c8dcec72b9e54e7c",
+      "sha256": "92e1fc5e891930e1d4ffae3f3283496a05acb10d577ce9745a4f104ccc4ae436",
       "size_bytes": 23261,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "epicache_longmem_judged": {
       "path": "results/grades/epicache_judged.json",
-      "sha256": "a965e13b5577dfe8d357e632eda8e487a61fe70f42a8c8a2188c5647ff74ee4b",
+      "sha256": "e3a26cb997a7d9a272e5f0a750d0fd1fdb6a70abd6e897e6601b1d7ea0970eb1",
       "size_bytes": 98575,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

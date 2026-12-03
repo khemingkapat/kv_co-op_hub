@@ -13,18 +13,18 @@
       ],
       "prompt_tokens": 20480,
       "generated_tokens": 160,
-      "ttft_sec": 0.1824,
-      "decode_time_sec": 0.4733,
-      "total_time_sec": 8.2056,
-      "throughput_tok_per_sec": 335.94,
-      "tpot_mean_ms": 28.11,
-      "tpot_p95_ms": 30.11,
+      "ttft_sec": 0.1823,
+      "decode_time_sec": 0.3998,
+      "total_time_sec": 7.5744,
+      "throughput_tok_per_sec": 397.7,
+      "tpot_mean_ms": 25.19,
+      "tpot_p95_ms": 26.16,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.2891,
-      "peak_alloc_mb": 8359.99,
-      "peak_reserved_mb": 8390.0,
-      "host_rss_delta_mb": 1148.88,
+      "ttft_p95_sec": 0.2457,
+      "peak_alloc_mb": 8368.99,
+      "peak_reserved_mb": 8398.0,
+      "host_rss_delta_mb": 1026.81,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -32,7 +32,7 @@
         "quant_group_size": 32,
         "smooth_attention_alpha": 0.5,
         "block_size": 16,
-        "quantized_cache_bytes": 855567360,
+        "quantized_cache_bytes": 950630400,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -57,25 +57,25 @@
             "depth": 0.0,
             "needle_distance": 2048,
             "retrieved": 1.0,
-            "generated_text": "849204. This is mentioned in the text as a"
+            "generated_text": "849204. This code is used to verify the authenticity"
           },
           {
             "depth": 0.1,
             "needle_distance": 1847,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This is explicitly mentioned in the text"
           },
           {
             "depth": 0.2,
             "needle_distance": 1646,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This code is mentioned in the \""
+            "generated_text": "**849204**. However, there is a discrepancy in"
           },
           {
             "depth": 0.3,
             "needle_distance": 1445,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "849204. However, in the text provided, the"
           },
           {
             "depth": 0.4,
@@ -87,25 +87,25 @@
             "depth": 0.5,
             "needle_distance": 1043,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This code is mentioned in the text"
+            "generated_text": "**849204**. This is directly stated in the text"
           },
           {
             "depth": 0.6,
             "needle_distance": 842,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This information is explicitly stated in the"
           },
           {
             "depth": 0.7,
             "needle_distance": 641,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This code is mentioned in the text"
+            "generated_text": "**849204**. This code is explicitly mentioned in the"
           },
           {
             "depth": 0.8,
             "needle_distance": 440,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This code is mentioned in the text"
+            "generated_text": "849204. This information is explicitly stated in the text"
           },
           {
             "depth": 0.9,
@@ -126,18 +126,18 @@
       ],
       "prompt_tokens": 40959,
       "generated_tokens": 160,
-      "ttft_sec": 0.3799,
-      "decode_time_sec": 0.4679,
-      "total_time_sec": 10.241,
-      "throughput_tok_per_sec": 339.82,
-      "tpot_mean_ms": 27.8,
-      "tpot_p95_ms": 29.61,
+      "ttft_sec": 0.3853,
+      "decode_time_sec": 0.3978,
+      "total_time_sec": 9.6786,
+      "throughput_tok_per_sec": 399.7,
+      "tpot_mean_ms": 25.1,
+      "tpot_p95_ms": 26.06,
       "cold_ttft_sec": 0.0,
       "cold_total_sec": 0.0,
-      "ttft_p95_sec": 0.4846,
-      "peak_alloc_mb": 8441.0,
-      "peak_reserved_mb": 8690.0,
-      "host_rss_delta_mb": 1151.53,
+      "ttft_p95_sec": 0.4479,
+      "peak_alloc_mb": 8459.0,
+      "peak_reserved_mb": 8698.0,
+      "host_rss_delta_mb": 1029.93,
       "memcpy_bytes_per_token": 0.0,
       "error": null,
       "extra": {
@@ -145,7 +145,7 @@
         "quant_group_size": 32,
         "smooth_attention_alpha": 0.5,
         "block_size": 16,
-        "quantized_cache_bytes": 1704872448,
+        "quantized_cache_bytes": 1894302720,
         "engine": "pytorch",
         "attn_implementation": "sdpa",
         "max_vram_gb": 16.0,
@@ -170,31 +170,31 @@
             "depth": 0.0,
             "needle_distance": 4096,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This information is explicitly stated in the"
           },
           {
             "depth": 0.1,
             "needle_distance": 3690,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. \n\n(Note: The text provided in"
           },
           {
             "depth": 0.2,
             "needle_distance": 3284,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This code is mentioned in the text"
           },
           {
             "depth": 0.3,
             "needle_distance": 2879,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This is directly stated in the text"
           },
           {
             "depth": 0.4,
             "needle_distance": 2473,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is directly stated in the text"
+            "generated_text": "**849204**. This code is mentioned in the text"
           },
           {
             "depth": 0.5,
@@ -206,25 +206,25 @@
             "depth": 0.6,
             "needle_distance": 1661,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is directly stated in the text"
+            "generated_text": "**849204**. This is explicitly stated in the text"
           },
           {
             "depth": 0.7,
             "needle_distance": 1255,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is directly stated in the text"
+            "generated_text": "849204. This information is explicitly stated in the text"
           },
           {
             "depth": 0.8,
             "needle_distance": 850,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "**849204**. This information is explicitly stated in the"
           },
           {
             "depth": 0.9,
             "needle_distance": 444,
             "retrieved": 1.0,
-            "generated_text": "**849204**. This is explicitly stated in the text"
+            "generated_text": "849204. This is directly stated in the text:"
           }
         ],
         "niah_retrieved_count": 10,

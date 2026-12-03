@@ -49,37 +49,37 @@
   "golden_artifacts": {
     "h2o_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/h2o_hardware_pytorch_16gb.json",
-      "sha256": "5f68bae50d66ba0e0ce64c78cd25632b575476fdb632a857cf493e92eded50a0",
+      "sha256": "e6c401a9a45f077ae36d53ffab793b079e41084921bfa1d5dd4f5f1e9a9f4d05",
       "size_bytes": 9577,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "h2o_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/h2o_longmem_pytorch_16gb.json",
-      "sha256": "b4b0348ec14616f53fbc6b130ab595a41a86b3adcafaef98d891cad610e0935b",
+      "sha256": "8a68d525516c228496183094ee6c0a7882b6a2d06c2813f395345f09e379acf2",
       "size_bytes": 182958,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "h2o_niah_pytorch_16gb": {
       "path": "results/runs/wp3/h2o_niah_pytorch_16gb.json",
-      "sha256": "d1eb472c3852ae56ee2c8dfb939d6b97d4e0748d69b74f868d3ca1f4b35edcb4",
+      "sha256": "f5a235d49236429e1eaaed20afb56d55700f29863a575a46f9d809fe60960802",
       "size_bytes": 7136,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_h2o_pytorch_16gb": {
       "path": "results/runs/wp3/verify_h2o_pytorch_16gb.json",
-      "sha256": "59b885d5fe565951d181cc5925b70489f1fd8ddfa0c7051a730c607ca7f85ee1",
+      "sha256": "a1c208215a1d3a5a4a6dd67eeb25bf4743550f97d3174a039f2df8fe2e0cbf05",
       "size_bytes": 1325,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "h2o_longmem_grades": {
       "path": "results/grades/h2o_grades.json",
-      "sha256": "ab664c214aae6976e07e371a4f4f584f5e4bb0ee12b80f82ec2ae262e66331c5",
+      "sha256": "04bcd257b44b4c943f16e2eed6768cd9cb3780634e10ee0f459b5bbf66159ef8",
       "size_bytes": 22256,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "h2o_longmem_judged": {
       "path": "results/grades/h2o_judged.json",
-      "sha256": "22c41f7658cad401a60e54683d804e3d0e5176bc231c70b8c94b77103f9e2ed8",
+      "sha256": "214cda23e126904f6e121d389293017a182ff32e188bf19aa31834c18d92d964",
       "size_bytes": 97447,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

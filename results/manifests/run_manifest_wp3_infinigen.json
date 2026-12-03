@@ -36,37 +36,37 @@
   "golden_artifacts": {
     "infinigen_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/infinigen_hardware_pytorch_16gb.json",
-      "sha256": "0ed09bb4df2889ea8d5f38f06e9583195fa2af2b7275ebd9048e684722bb23f8",
+      "sha256": "25ca45ad3d3fd726454e97f46357d506e6df2a89444ef2ecffb690778008f031",
       "size_bytes": 11387,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "infinigen_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/infinigen_longmem_pytorch_16gb.json",
-      "sha256": "cf32b604556a3c86c76b2210bf7aa8328c5b3a4e51cb07112b41d198baab3fc5",
+      "sha256": "3ca66bc9cf744863e0f598aebe6a357b89c1cd7e4ee4520c1ea5b544b80aa17c",
       "size_bytes": 186015,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "infinigen_niah_pytorch_16gb": {
       "path": "results/runs/wp3/infinigen_niah_pytorch_16gb.json",
-      "sha256": "e6d2638c3408e69997d9e7b7c8a965ca35bfd989a6d6480e3fecb4075ddf1968",
+      "sha256": "2f845d257dbd4db06e6f4965616eebcbc4bd504271d2972f3f339d71599aac86",
       "size_bytes": 7611,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_infinigen_pytorch_16gb": {
       "path": "results/runs/wp3/verify_infinigen_pytorch_16gb.json",
-      "sha256": "6cf94ed191ef08c6625b5652389e8a8201af32d8ad54fae0306539f91f00a010",
+      "sha256": "be1d159bc45d7f946dfda0b9b0f6cd8528ae6d7c85b038b1fc07d360c00e2b70",
       "size_bytes": 1594,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "infinigen_longmem_grades": {
       "path": "results/grades/infinigen_grades.json",
-      "sha256": "6615b75875ec576cd697c6bc21e350b0c8eb39d6b99057a643cb1cdf58f9be78",
+      "sha256": "d60feb1a4c9ad6227dc9115d73d8a7b31e88bbdeaf68a93d47bf264596c15651",
       "size_bytes": 21781,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "infinigen_longmem_judged": {
       "path": "results/grades/infinigen_judged.json",
-      "sha256": "bb70ca0410b36015c3ec6492de33a9e9113a7d409c8a005abf3af922e508587c",
+      "sha256": "8a599ea882640e0e293e8183e218e3cb159a2c1790296f2e6134c992b09e6860",
       "size_bytes": 97134,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }
