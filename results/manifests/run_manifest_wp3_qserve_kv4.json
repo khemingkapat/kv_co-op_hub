@@ -33,37 +33,37 @@
   "golden_artifacts": {
     "qserve_kv4_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/qserve_kv4_hardware_pytorch_16gb.json",
-      "sha256": "2bc98aac89f2f51a6473dc29a36dd48a831cd34cf56722461770edc99be0b07d",
+      "sha256": "8c2dc91264fea8061ba4aa6f78478b07eebc4ec77fe17f34e8dab1f5618c265f",
       "size_bytes": 8433,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "qserve_kv4_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/qserve_kv4_longmem_pytorch_16gb.json",
-      "sha256": "04d7745f4faa5f55679bfea9c2156f86e3402831daf8fbb94c9535d232f7a20a",
+      "sha256": "5169d51e4eb74acb3b344c4b6e577fbff5dc4bcbad6602604d2f5002fa604e84",
       "size_bytes": 179860,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "qserve_kv4_niah_pytorch_16gb": {
       "path": "results/runs/wp3/qserve_kv4_niah_pytorch_16gb.json",
-      "sha256": "045c20250ecb72449ae98d73f62b5d2b71869f63e8979d96dbdf417e7c1746d4",
+      "sha256": "d0945b0ea5ab8e228107564b084ab27802535811b8bb51d4e3bd763cf8145f14",
       "size_bytes": 6736,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_qserve_kv4_pytorch_16gb": {
       "path": "results/runs/wp3/verify_qserve_kv4_pytorch_16gb.json",
-      "sha256": "ad7b799b6cec10b1f9a1305bf61e010dfd87ba7eff0ea104fc3bc04242005ebb",
+      "sha256": "69057ad0770518b1a7bc32815ce67e2d7bb7823247618216ae6def04192ab7d7",
       "size_bytes": 1174,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "qserve_kv4_longmem_grades": {
       "path": "results/grades/qserve_kv4_grades.json",
-      "sha256": "b8e866350a4d498d3457dcf026697e1518f04075a75a4438804789c313a5cec9",
+      "sha256": "9a3a79464bfe8e42ce173177875ccedb84cc07a89b1dfd69f26c51ca857f7aeb",
       "size_bytes": 23059,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "qserve_kv4_longmem_judged": {
       "path": "results/grades/qserve_kv4_judged.json",
-      "sha256": "1a657c37723795003025a4aeb1aef161c9cdc146e707ed20a29fa76dfb8d6446",
+      "sha256": "e774e1779c347770073a23e9c5dc31213a726eb823e330df115dc09a2d4c0a64",
       "size_bytes": 98057,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

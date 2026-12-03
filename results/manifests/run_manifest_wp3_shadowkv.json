@@ -41,37 +41,37 @@
   "golden_artifacts": {
     "shadowkv_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/shadowkv_hardware_pytorch_16gb.json",
-      "sha256": "82e4137ecf2923c0c43c28c1c835aee3af0522087f9b05712c1a299f3ad808ad",
+      "sha256": "5e4d7b0b83aa63e95ef659552b38f4f93ba54c893f1395b5a3d7cf52095d77a7",
       "size_bytes": 11942,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "shadowkv_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/shadowkv_longmem_pytorch_16gb.json",
-      "sha256": "e63772119060adc27640eae525160ad595fbc8f2090918ffc64e102d7652bc48",
+      "sha256": "131da0dc5455471f91337620ba1145b867af4d16e9d82861f81d6e7360319bb5",
       "size_bytes": 185549,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "shadowkv_niah_pytorch_16gb": {
       "path": "results/runs/wp3/shadowkv_niah_pytorch_16gb.json",
-      "sha256": "a7d23d421aa4d025ba0fd65a74488649205b564db5ac7478c01faf9af9afe268",
+      "sha256": "dab2371cc8cdbb621cc208aaabe6aa5fe4ab47f36dff6323488068b9ccd36b27",
       "size_bytes": 7801,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_shadowkv_pytorch_16gb": {
       "path": "results/runs/wp3/verify_shadowkv_pytorch_16gb.json",
-      "sha256": "4e3ca616f8eec5b1ef55d8bb50ab10ddf93000c0d5eaca02e2765615e336ea4a",
+      "sha256": "f36ec7c456542652d68f9de50d1ec9403ff8bcd0264e3d4ce2497d661eb38886",
       "size_bytes": 1627,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "shadowkv_longmem_grades": {
       "path": "results/grades/shadowkv_grades.json",
-      "sha256": "9c5c41eb08816a79fa5324e748b9a064ab244d2f8745e2eac6bb7e50761fada6",
+      "sha256": "40a1d28458db258f1c7b2ee056a022302a84e7489ed5b1683b710c2486fc73a7",
       "size_bytes": 22738,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "shadowkv_longmem_judged": {
       "path": "results/grades/shadowkv_judged.json",
-      "sha256": "cf2d39be775ba40cbdbfabaaeed911768f8b0466c61fb6d02aa7ca2111db4d3a",
+      "sha256": "070e7baf3878e648e375dff8db782cf6adf06bc10d21f048fe3fdabc567d32cf",
       "size_bytes": 98089,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

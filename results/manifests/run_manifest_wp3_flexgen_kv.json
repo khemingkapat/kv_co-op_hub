@@ -37,37 +37,37 @@
   "golden_artifacts": {
     "flexgen_kv_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/flexgen_kv_hardware_pytorch_16gb.json",
-      "sha256": "bd79f1dd9965a48064da778921df20967d26d1de1ca99c420714fe435c4fc7d9",
+      "sha256": "86f71d2e5d3049016ea45ba246c0b9b911dcdcddb29cf858a58704b832d37d41",
       "size_bytes": 11359,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "flexgen_kv_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/flexgen_kv_longmem_pytorch_16gb.json",
-      "sha256": "513a8a4e922c665e27a71acd3f4fe1d2e87f5696c82b688d6c9b84157e713653",
+      "sha256": "8730b11d384c1ee25fa463a801d69327239b47c9a97430fba979be53f27861c6",
       "size_bytes": 179290,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "flexgen_kv_niah_pytorch_16gb": {
       "path": "results/runs/wp3/flexgen_kv_niah_pytorch_16gb.json",
-      "sha256": "6ff0ae38d44b386b15b6a439812d2d4842f09a9748cca2265a10e7540e5f1d45",
+      "sha256": "7f35acafe302ee84e37e3efa729e31e2c3f3968434869d016029905ac8419202",
       "size_bytes": 7607,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_flexgen_kv_pytorch_16gb": {
       "path": "results/runs/wp3/verify_flexgen_kv_pytorch_16gb.json",
-      "sha256": "8850c517fcaf52a6bd2622a66ff01198e9bb2960d68b231981bacdd402fb17af",
+      "sha256": "624a0f11dfb4104e689b3398b47ea627f6b93b03fd319f30a6a8932e7c8f4c1d",
       "size_bytes": 1570,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "flexgen_kv_longmem_grades": {
       "path": "results/grades/flexgen_kv_grades.json",
-      "sha256": "a60778daab23f5a34e101889ab952aff2d9db76741b2eb7581ce2523f98f8865",
+      "sha256": "f0e7d788de0f95eab6847855875959c7b23d806e724a636b1e58a9ea45f695cf",
       "size_bytes": 22040,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "flexgen_kv_longmem_judged": {
       "path": "results/grades/flexgen_kv_judged.json",
-      "sha256": "2a8118336d39730e66380de88c3bfbb07e7f1e35ca0104b0475481994aff7440",
+      "sha256": "f02dbe0068bf85aafe733e8ef2f601e26af7864c768ff60ea899ec9f248c92cc",
       "size_bytes": 97308,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }

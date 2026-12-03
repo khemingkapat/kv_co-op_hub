@@ -35,37 +35,37 @@
   "golden_artifacts": {
     "cachegen_hardware_pytorch_16gb": {
       "path": "results/runs/wp3/cachegen_hardware_pytorch_16gb.json",
-      "sha256": "68dda9c309380f69af6b99200ef0409a28ef32fe7a226d8fc5c72f0cfc18f884",
+      "sha256": "bbc74257519478c4f55882c0eeb7483a17236591101e92a455673051deb27636",
       "size_bytes": 9292,
       "description": "Unified PyTorch context scaling sweep (512 to 32,768 tokens) on 16.0 GiB VRAM cap"
     },
     "cachegen_longmem_pytorch_16gb": {
       "path": "results/runs/wp3/cachegen_longmem_pytorch_16gb.json",
-      "sha256": "091c170d27730abf8a31408155126cfb7978ddb48f931f6fed91db96a37dd00b",
+      "sha256": "3457a4deb105343e6e31a2a1d9fc0aac2e82fa6de196fb9c5483c2c5bbeb1c63",
       "size_bytes": 271785,
       "description": "Single-pass 150-question native-length LongMemEval run (ctx=32768, max_tokens=128, Qwen chat template, per-sample KL/Top-1)"
     },
     "cachegen_niah_pytorch_16gb": {
       "path": "results/runs/wp3/cachegen_niah_pytorch_16gb.json",
-      "sha256": "8d002218b3c268d5a2d4c2d8a36513c595368278372cdfa86f03bae81b6cd3fe",
+      "sha256": "2ddef0076ee5eb377811060344d2440f02a98e96c56170ca57f7a3c3bff12884",
       "size_bytes": 6981,
       "description": "Needle-in-a-Haystack exact retrieval stress test across 2K and 4K context lengths"
     },
     "verify_cachegen_pytorch_16gb": {
       "path": "results/runs/wp3/verify_cachegen_pytorch_16gb.json",
-      "sha256": "4bae2242e93e5fced9e7bb1c110773b6dcc441b788c6c8358f3dd8bddaa2b990",
+      "sha256": "40476348c8cdb9afc0c4298c11fcb8d9025f3f7f87b95df50959628b31d5dc98",
       "size_bytes": 1310,
       "description": "Fast verification reference check (128 ctx, 16 tokens) against uncompressed PyTorch reference"
     },
     "cachegen_longmem_grades": {
       "path": "results/grades/cachegen_grades.json",
-      "sha256": "449d7f1cf65099b172b0b1cd811481636c7b08698e19b95ae4f51baad7e39ea8",
+      "sha256": "ee136f1f0b6e80fde71e4633fe87686eb56a982ca16d30b1fb69b7f8a822a24c",
       "size_bytes": 22682,
       "description": "Offline semantic grading sidecar for all 150 LongMemEval questions"
     },
     "cachegen_longmem_judged": {
       "path": "results/grades/cachegen_judged.json",
-      "sha256": "0cee14ebd5b29329d8329dad9dc4faf731fbdff6bc8cf14366875dc3065f5e18",
+      "sha256": "7ba47d08a826d911da290ea61853973652fdba96970dab979ea750ef3c417120",
       "size_bytes": 98154,
       "description": "Merged 150-question semantic-judged LongMemEval summary with baseline-controlled causal verdicts"
     }
