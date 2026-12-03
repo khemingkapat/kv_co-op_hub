@@ -84,3 +84,9 @@ These items are intentionally left open (`[OPEN_DECISION]` / `[NEEDS_VERIFICATIO
 4. **Administrative & Formatting Details (`00`, `01`):** Confirm Examination Committee member names, exact CPE401 credits & program track, CE vs. B.E. Academic Year string (`2026–2027` vs. `B.E. 2568 / 2569–2570`), CITI Program Ethics Exam completion across all 4 members, LaTeX vs. Word/Docs toolchain, and final team role / WP ownership wording (`Table 1.3`).
 5. **Repo Housekeeping (`01`, `03`, `04`, `06`):** Sync GitHub Project #9 `WP-3` board status (`WORK_PACKAGES.md` `WP-1`–`WP-3` badges and Issue #3's 5 deliverables are now synced/checked); reconcile `docs/METRICS_AND_AXES.md` minor schema/count drifts (`50` vs. `150` LongMemEval prompts, `longmem_macro_f1` vs. `longmem_f1_overall`, top-level vs. `extra` `memcpy_*` keys).
 
+
+---
+
+## 7. Semester 2 Follow-Up Notes (Harvested from Review Comments)
+
+- **Appendix A (`LongMemEval` 150-Question Sample):** Consider adding `PG-19` coverage/details and explicitly documenting the rationale for selecting the 150-question sample size in the Semester 2 thesis.

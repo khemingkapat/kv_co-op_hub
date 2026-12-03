@@ -45,6 +45,10 @@ In-depth technical dissections of specific eviction, quantization, and offloadin
 | **SnapKV (2024)** | Structural (Clustering in Window) | *(Web / ArXiv)* | `techniques/snapkv.md` | ⚪ Planned |
 | **PyramidKV (2024)** | Structural (Pyramidal Layer Budget) | *(Web / ArXiv)* | `techniques/pyramidkv.md` | ⚪ Planned |
 | **KIVI (ICML 2024)** | Structural (2-bit Per-Channel/Token) | *(Web / ArXiv)* | `techniques/kivi.md` | ⚪ Planned |
+| **Neo (MLSys 2025)** | Spatial + Temporal (CPU Attention & KV Offload, `arXiv:2411.01142`) | *(Web / ArXiv)* | `techniques/neo.md` | ⚪ Planned |
+| **FastDecode (2024)** | Spatial (Token-wise CPU-GPU Split, `arXiv:2403.11421`) | *(Web / ArXiv)* | `techniques/fastdecode.md` | ⚪ Planned |
+| **AsyncKV (2025)** | Temporal (Asynchronous Prefetch Overlap, `arXiv:2504.06319`) | *(Web / ArXiv)* | `techniques/asynckv.md` | ⚪ Planned |
+| **KVPR (ACL 2025)** | Spatial vs. Compute (PCIe Reload vs. Recompute, `arXiv:2411.17376`) | *(Web / ArXiv)* | `techniques/kvpr.md` | ⚪ Planned |
 
 ---
 
