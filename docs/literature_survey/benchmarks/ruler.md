@@ -102,7 +102,7 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2 & 3.3.4)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2 & 3.3.4)
 
 - **Role:** **Diagnostic Metric — Positional Retrieval & Effective Context Verifier**
   - As defined in Proposal Section 3.3.4, RULER is not run for every routine profiling iteration. Instead, it serves as our targeted **Diagnostic Metric** to explain and isolate quality regressions flagged by our primary metrics.

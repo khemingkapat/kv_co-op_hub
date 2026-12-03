@@ -100,10 +100,10 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 
 - **Role:** **Diagnostic Metric — Positional Retrieval & Eviction Blind-Spot Falsification**
-  - In [`docs/proposal.md`](../../proposal.md) Section 3.3.4, **Positional Retrieval** is defined as an isolated diagnostic metric triggered when a primary quality metric (such as Long-Term Memory Adherence on LongMemEval or Logit Divergence) flags degradation.
+  - In [`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.4, **Positional Retrieval** is defined as an isolated diagnostic metric triggered when a primary quality metric (such as Long-Term Memory Adherence on LongMemEval or Logit Divergence) flags degradation.
   - Used in `WP-3` (micro-benchmarking eviction and pruning heuristics) and `WP-6` (evaluating co-optimized serving under vLLM and LMCache) to verify whether our 3-axis policies create spatial "blind spots" (e.g., dropping early dialogue context or intermediate conversation turns).
   - Contrasts directly with generic perplexity ($\Delta\text{PPL}$): as demonstrated by the Infini-Transformer collapse in Table 1, a system can exhibit low training perplexity while failing to retrieve facts located at $0\%\text{--}50\%$ context depth.
 

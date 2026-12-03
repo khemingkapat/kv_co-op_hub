@@ -124,7 +124,7 @@
 
 ---
 
-## 3. Role in Senior Project ([`docs/proposal.md`](../../proposal.md) Section 3.3.2)
+## 3. Role in Senior Project ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2)
 
 - **Role:** **Final Report Metric & Real-World Conversational Stress Test (`WP-7`)**
   - Serves as our primary real-world conversational evaluation workload to benchmark multi-session chat retention in `WP-7`.

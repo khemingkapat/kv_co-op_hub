@@ -134,7 +134,7 @@
      - Because $\text{BF16}$ has an $8\times$ coarser machine epsilon than $\text{FP16}$, non-associative accumulation errors during attention dot products are significantly amplified on consumer hardware running native $\text{BF16}$.
      - Furthermore, all our pinned models utilize aggressive Grouped-Query Attention ($4:1$ or $8:1 \text{ GQA}$), which systematically broadcasts initial KV rounding errors across 4 to 8 query heads simultaneously, replicating the sharp layer-1 decorrelation observed in Mistral.
 
-  3. **Diagnostic Metric Suite Alignment ([`docs/proposal.md`](../../proposal.md) Section 3.3.2):**
+  3. **Diagnostic Metric Suite Alignment ([`deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md`](../../../deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md) Section 3.3.2):**
      - Section 3.3.2 requires measuring three fidelity dimensions:
        1. **Per-Token Final-Logit $\text{KL}$ Divergence:** Validated by Chodavarapu et al. as the superior continuous metric for tracking probability mass redistribution prior to argmax sampling.
        2. **Top-1 Token Agreement Rate:** Captures hard behavioral flips. Chodavarapu et al. demonstrate that Top-1 flips occur primarily at high-entropy decision boundaries (median flip index $= 0$). A drop in Top-1 agreement must be cross-analyzed with model output entropy before attributing it to policy failure.
