@@ -84,7 +84,7 @@ The WP-3 results establish a clear trilemma across **VRAM Capacity (`STRUCTURAL`
 
 To resolve the 3-axis trilemma within consumer hardware limits (`<= 16 GiB` VRAM, `<= 16 GiB` Host RAM), WP-4 composes four modular architectures from the strongest WP-3 primitives:
 
-1. **`TriCache`:** Combines a GPU-resident BF16 hot tier (`StreamingLLM` / `H2O` sinks + recent window) with a `QServe KV4` / `CacheGen`-style quantized warm tier and asynchronous `TEMPORAL` prefetching, eliminating permanent middle-token amnesia without full BF16 VRAM cost.
+1. **`TriCache-CG`:** Combines a GPU-resident BF16 hot tier (`StreamingLLM` / `H2O` sinks + recent window) with a `CacheGen` (`8/4/4` layer-tiered anchor-delta, `6.392 b/scalar`) warm/CPU tier, `ArkVale` `query_states` AABB page digests, and asynchronous `TEMPORAL` delta prefetching, eliminating permanent middle-token amnesia without `QServe KV4`'s `48.7%` fidelity drop.
 2. **`EpiCache-3Axis`:** Extends `EpiCache`'s `829 MiB` GPU hot tier with multi-episode clustering, layer-wise sensitivity allocation, and quantized CPU episode paging to recover `cross_session_reasoning` while preserving low VRAM.
 3. **`ShadowKV-Q4`:** Replaces `ShadowKV`'s uncompressed BF16 CPU Value store (`6.49 GiB` Host RSS delta, `197.00 MB/tok` PCIe) with 4-bit group-quantized CPU Values, cutting host RAM and PCIe bandwidth by `~3.5x–4x` while retaining SVD-indexed landmark recall.
 4. **`SpecCache-Q4`:** Pairs `InfiniGen`-style speculative query-aware token selection with 4-bit quantized CPU backing and fused dequantization/prefetch overlap to reduce `InfiniGen`'s `375.48 ms` TPOT and `8.22 GiB` Host RSS delta.

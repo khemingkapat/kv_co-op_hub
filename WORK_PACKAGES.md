@@ -12,8 +12,8 @@
 | 1 | Testbed Setup & Native Reference Baseline | Sem 1 / Phase 1: Environment & Baselines 🛠️ | 🟢 Completed |
 | 2 | Hardware & System Bottleneck Profiling | Sem 1 / Phase 1: Environment & Baselines 🛠️ | 🟢 Completed |
 | 3 | Literature Candidate Exploration & Micro-Benchmarking | Sem 1 / Phase 2: Exploration & Co-Design 🔬 | 🟢 Completed |
-| 4 | 3-Axis Co-Optimization Policy Design & Prototype Architecture | Sem 1 / Phase 2: Exploration & Co-Design 🔬 | 🔴 Not started |
-| 5 | Semester 1 Milestones, Sanity Checks & Progress Defense | Sem 1 / Phase 3: S1 Milestones & Defense 📋 | 🔴 Not started |
+| 4 | 3-Axis Co-Optimization Policy Design & Candidate Proposals | Sem 1 / Phase 2: Exploration & Co-Design 🔬 | 🟢 Completed |
+| 5 | Semester 1 Milestones, Sanity Checks & Progress Defense | Sem 1 / Phase 3: S1 Milestones & Defense 📋 | 🟡 In Progress |
 | 6 | Runtime Engine Integration & Output Correctness Verification | Sem 2 / Phase 4: Runtime Integration ⚙️ | 🔴 Not started |
 | 7 | End-to-End Stress & Long-Context Quality Benchmarking | Sem 2 / Phase 5: Comprehensive Evaluation 📊 | 🔴 Not started |
 | 8 | Ablation Studies & Performance Bottleneck Tuning | Sem 2 / Phase 5: Comprehensive Evaluation 📊 | 🔴 Not started |
@@ -52,11 +52,11 @@ Survey and micro-benchmark candidate algorithms from published literature organi
 - Offloading & Tiering: Evaluate data movement models and offload granularities (e.g., FlexGen uniform swapping, InfiniGen prefetching, ShadowKV value-only offloading).
 - Comparative trade-off matrix synthesizing candidates against PCIe and compute constraints.
 
-#### WP-4: 3-Axis Co-Optimization Policy Design & Prototype Architecture
-Design and implement the unified policy coordination layer that manages cache entries across multiple memory and representation tiers.
-- State-machine design for KV-cache tier transitions (GPU Active $\rightarrow$ GPU Compressed $\rightarrow$ Host RAM Offload).
-- Asynchronous transfer scheduling pipeline overlapping host-to-device PCIe copy with GPU decode execution.
-- Prototype KV-cache manager integration and initial functional smoke tests.
+#### WP-4: 3-Axis Co-Optimization Policy Design & Candidate Proposals
+Design the unified policy coordination layer that manages cache entries across multiple memory and representation tiers, synthesizing WP-3 empirical findings into falsifiable candidate specifications.
+- White-box synthesis of WP-3 candidate evaluations (`analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md`).
+- State-machine design for KV-cache tier transitions (GPU Active $\rightarrow$ GPU Compressed $\rightarrow$ Host RAM Offload) and asynchronous transfer scheduling policy.
+- Unified 5-document WP-4 candidate proposal suite (`analysis/wp4_proposals/`: `TriCache-CG`, `EpiCache-3Axis`, `ShadowKV-Q4`, `SpecCache-Q4`, plus superseded `TriCache` lineage).
 
 ---
 
@@ -77,6 +77,7 @@ Consolidate Semester 1 experimental findings, complete institutional milestones,
 
 #### WP-6: Runtime Engine Integration & Output Correctness Verification
 Integrate the co-optimized policy layer into a production-grade inference engine and verify output fidelity.
+- Prototype screening and initial functional smoke tests for WP-4 candidate policies prior to full runtime integration.
 - Deep integration with open-source runtime engine (e.g., vLLM PagedAttention architecture).
 - Numerical output correctness verification: Mean and P99 KL-divergence against uncompressed FP16.
 - Top-1 token agreement and perplexity delta verification under varying context lengths.

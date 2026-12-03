@@ -35,17 +35,21 @@ Every chapter blueprint in this directory follows the same 4-block structure per
 
 ---
 
-## 3. Master Chapter Map & Verification Status
+## 3. Master Chapter Map & Verification Status (Locked-In v2 Canonical Structure)
 
-| File | Report Scope | KMUTT Baseline Mapping | Primary Repo Sources | Audit Status |
-| :--- | :--- | :--- | :--- | :--- |
-| [`00_front_matter.md`](00_front_matter.md) | Cover, Approval, Abstract, ToC, Lists of Tables/Figures/Symbols/Abbreviations | Front Matter (`i`–`ix`) | `deliverables/s1_proposal_defense/`, `docs/METRICS_AND_AXES.md`, `docs/MODELS.md` | ✅ Verified (`pro` Audit PASS) |
-| [`01_introduction_and_timeline.md`](01_introduction_and_timeline.md) | Ch. 1: Problem, RQs/Objectives, Scope, WBS, Updated Gantt (Sem 1 & 2), Team Workload, Risks, Deliverables | Chapter 1 (`1.1`–`1.2`) | `WORK_PACKAGES.md`, GitHub Project #9 (35 items), `docs/proposal.md` | ✅ Verified (`pro` Audit PASS) |
-| [`02_related_works.md`](02_related_works.md) | Ch. 2: Background, Core Theory, Tech Stack, Related Research (3 Axes + Benchmarks), Limitations, Design Rationale | Chapter 2 (`2.1`–`2.7`) | `docs/literature_survey/` (20 completed reviews across `foundations/`, `techniques/`, `benchmarks/`) | ✅ Verified (`pro` Audit PASS) |
-| [`03_methodology_and_design.md`](03_methodology_and_design.md) | Ch. 3: Two-Tier Repo & Harness Design, 3-Axis Framework, Controlled Models & Hardware Caps, Evaluation Plan, Datasets | Chapter 3 (`3.1`–`3.4`) | `docs/MODELS.md`, `docs/METRICS_AND_AXES.md`, `docs/WORKFLOW_SPEC.md`, `workloads/download_datasets.py` | ✅ Verified (`pro` Audit PASS) |
-| [`04_algorithms_and_implementation.md`](04_algorithms_and_implementation.md) | Ch. 4: Dual-Backend Harness Architecture, Metric Math, Post-Hoc Diagnostic Inspector, 11 Candidate Formulations, WP-4 Policy State-Machine Direction | Chapter 4 (`4.1`–`4.11`) | `docs/METRICS_AND_AXES.md`, `docs/WORKFLOW_SPEC.md`, `docs/literature_survey/techniques/`, `results/manifests/` | ✅ Verified (`pro` Audit PASS) |
-| [`05_preliminary_results_and_followup.md`](05_preliminary_results_and_followup.md) | Ch. 5: Testbed & WP-3 Implementation Status, WP-1/WP-2 Baselines, WP-3 11-Method Comparative Snapshot, Sem 2 Full Eval & Ablation Plan, Next Steps | Chapter 5 (`5.1`–`5.4`) | `results/baselines/`, `results/runs/wp3/`, `results/grades/`, `results/manifests/`, `analysis/wp3/`, `analysis/figures/wp3/` | ✅ Verified (`pro` Audit PASS) |
-| [`06_references_and_appendices.md`](06_references_and_appendices.md) | Complete Bibliography Inventory + Appendix A (Algorithms/Configs), B (Sample Provenance Manifests & Output Schemas), C (Hyperparameter & Ablation Matrix) | References & Appendices A–C | `docs/literature_survey/`, `results/manifests/`, `results/baselines/`, `results/runs/wp3/` | ✅ Verified (`pro` Audit PASS) |
+> **Status:** **Locked In** — Consolidated report: [`SEMESTER_1_PROGRESS_REPORT.md`](SEMESTER_1_PROGRESS_REPORT.md) | DOCX formatter: [`format_docx_thsarabun.py`](format_docx_thsarabun.py)
+
+| File | Report Scope | Primary Repo Sources | Status |
+| :--- | :--- | :--- | :--- |
+| [`00_front_matter.md`](00_front_matter.md) | Cover, Approval, Abstract, ToC, Lists of Tables/Figures/Symbols/Abbreviations | `deliverables/s1_proposal_defense/`, `docs/METRICS_AND_AXES.md`, `docs/MODELS.md` | ✅ Locked In |
+| [`01_introduction.md`](01_introduction.md) | Ch. 1: Problem Statement, Objectives, Scope, Contributions | `WORK_PACKAGES.md`, `deliverables/s1_proposal_defense/PROPOSAL_DEFENCE_DOCUMENT.md` | ✅ Locked In |
+| [`02_theoretical_background_and_related_work.md`](02_theoretical_background_and_related_work.md) | Ch. 2: Background, Core Theory, Tech Stack, Related Research (3 Axes + Benchmarks) | `docs/literature_survey/` (20 completed reviews) | ✅ Locked In |
+| [`03_methodology_and_workflow.md`](03_methodology_and_workflow.md) | Ch. 3: Two-Tier Repo & Dual-Backend Harness, Controlled Models & Hardware Caps, Metrics | `docs/MODELS.md`, `docs/METRICS_AND_AXES.md`, `docs/WORKFLOW_SPEC.md` | ✅ Locked In |
+| [`04_empirical_characterization.md`](04_empirical_characterization.md) | Ch. 4: WP-1/WP-2 Baselines & WP-3 11-Candidate Empirical Characterization | `results/baselines/`, `results/runs/wp3/`, `analysis/wp3/`, `analysis/figures/wp3/` | ✅ Locked In |
+| [`05_proposed_framework.md`](05_proposed_framework.md) | Ch. 5: Proposed 3-Axis Co-Optimization Framework (WP-4 Candidate Shortlist) | `analysis/wp4_proposals/`, `analysis/wp3/CONSOLIDATED_PATTERN_REPORT.md` | ✅ Locked In |
+| [`06_evaluation_plan.md`](06_evaluation_plan.md) | Ch. 6: Semester 2 Evaluation & Validation Plan (WP-6 – WP-8) | `WORK_PACKAGES.md`, `analysis/wp4_proposals/` | ✅ Locked In |
+| [`07_progress_and_future_work.md`](07_progress_and_future_work.md) | Ch. 7: Project Progress, Roadmap, Team Responsibilities & Risk Management | `WORK_PACKAGES.md`, GitHub Project #9 | ✅ Locked In |
+| [`08_references_and_appendices.md`](08_references_and_appendices.md) | References & Appendices A–C (Provenance Manifests, Schemas, Hyperparameters) | `docs/literature_survey/`, `results/manifests/`, `results/runs/wp3/` | ✅ Locked In |
 
 ---
 

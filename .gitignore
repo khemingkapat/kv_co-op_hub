@@ -12,3 +12,7 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+
+# Local private bindings (never commit links/IDs for editable external docs)
+*.local
+deliverables/.gdoc.local
