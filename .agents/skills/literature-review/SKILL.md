@@ -10,34 +10,18 @@ description: >-
 
 # Literature Review Skill (`kv_co-op_hub`)
 
-This skill defines the workflow and standardized templates for producing literature reviews in `docs/literature_survey/`. Every review uses a **Two-Layer Design**:
-1. **Top Half (Plain-English Intuition & Brainstorming):** Written in clear, conversational English with **zero math symbols and zero unexplained academic jargon** so any team member can grasp how the paper works and what ideas we can steal in 30 seconds.
-2. **Bottom Half (Technical & Engineering Reference):** Contains the exact algorithms, equations (with every symbol explained in plain words), empirical numbers from the paper's tables, and `kv_bench` implementation feasibility on our 8–16 GB consumer GPUs.
+This skill layers `kv_co-op_hub`'s 3-tier directory taxonomy and KV-cache feasibility rubric on top of the global **`paper-review`** Two-Layer workflow.
 
 ---
 
 ## 1. Execution Workflow
 
-### Step 1: Source Ingestion & Grounding
-1. **List & Read Local PDFs First (Ground Truth):**
-   - Run `ls -la papers/` (or check [`papers/`](../../../papers/)) to see all available PDFs (files may be named by raw arXiv IDs like `2410.10813v2.pdf`, `2509.17396v4.pdf`, or by article title).
-   - Call `view_file` on the target PDF file. **CRITICAL TOOL RULE:** When calling `view_file` on a `.pdf` file, **DO NOT provide `StartLine` or `EndLine` arguments** (binary files always return the entire file and will error if line numbers are passed).
-   - The PDF is your **ground truth**. Extract how the method works, its exact equations, architecture diagrams, and empirical tables directly from the PDF.
-2. **Check [`manual_reviews.md`](../../../manual_reviews.md) for Team Context (Verify, Do NOT Trust Blindly):**
-   - Check [`manual_reviews.md`](../../../manual_reviews.md) to see if the team already has skimming notes or brainstorming ideas for this paper.
-   - **WARNING — HUMAN ERROR CHECK:** [`manual_reviews.md`](../../../manual_reviews.md) was written during quick manual skimming and may contain human errors, incomplete impressions, or misunderstandings. **NEVER trust [`manual_reviews.md`](../../../manual_reviews.md) solely.** Verify every point against the PDF. Preserve and expand on the team's good brainstorming angles, and gently clarify or correct any inaccuracies using the PDF ground truth.
-3. **Cross-Check Official Codebase (When Needed):** If the PDF links an official GitHub repository and implementation details need verification, use `read_url_content` / `search_web` to check its codebase structure.
-4. **Zero-Hallucination Rule:** Never guess numbers. If a paper does not report tail latency (P95/P99), $\Delta\text{PPL}$, or PCIe transfer volume, explicitly write `Not reported in paper (mean throughput only)`—as that absence is itself a key finding for our Trilemma analysis.
+### Step 1: Core Review Method (Global `paper-review` + Repo Grounding)
+- Follow the global **`paper-review`** skill for source ingestion, zero-hallucination reporting, Two-Layer writing rules (jargon/math-free Top Half + explained-equation Bottom Half), and subagent fan-out on batches.
+- **Repo-local sources:** Check [`papers/`](../../../papers/) first for local gitignored PDFs (call `read_file` without `StartLine`/`EndLine`), and cross-check any team skimming notes in [`manual_reviews.md`](../../../manual_reviews.md) against the PDF ground truth—never trust manual notes blindly.
+- **Implementation handoff:** Before turning a reviewed technique into WP-3/WP-4 code in `kv_bench`, pass the review through global `/decompose-spec`.
 
-### Step 2: Writing Style Rules (CRITICAL)
-- **No Unexplained Jargon in the Top Half (`Sections 0 & 1`):**
-  - Do **NOT** copy-paste dense abstract sentences from the paper into the TL;DR.
-  - Do **NOT** put raw LaTeX variables (like $S_{\text{medoid}}^{(e)}$ or $\sigma_\ell$) in `Section 0` or `Section 1`.
-  - If a paper invents a fancy term (e.g., *"medoid patched prompt"*, *"page bounding-box digest"*, *"rehearsal prefetching"*), explain what it actually is in simple, everyday English first (e.g., *"uses the most typical conversation chunk from that topic as a 'fake question' to test which tokens the model pays attention to"*).
-- **Explain Every Equation in the Bottom Half (`Section 3`):**
-  - When writing a mathematical formula in `Section 3`, always add a 1–2 line plain-English translation right below it explaining what each variable means and what the formula is actually doing.
-
-### Step 3: Classify Target Tier & Semantic Output Path
+### Step 2: Classify Target Tier & Semantic Output Path
 Always save the output using a **clean, lowercase semantic slug** (`<slug>.md`), **never** the raw arXiv ID filename:
 - **Tier 1 — Systems & Architecture Foundations:** `docs/literature_survey/foundations/<slug>.md`
   *(e.g., `nvidia_inference_optimization.md`, `flashattention.md`, `pagedattention_vllm.md`, `kv_survey_jiang2026.md`)*
