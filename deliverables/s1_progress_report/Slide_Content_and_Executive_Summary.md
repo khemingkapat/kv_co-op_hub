@@ -187,7 +187,7 @@
   * **Card 1 (`TWO-TIER REPOSITORY ARCHITECTURE`):** Hub (`kv_co-op_hub`): specs, 20 lit reviews, 13 manifests, 20 golden JSONs. Execution (`kv_bench`): Slurm runner (`gpu01–06`), `Qwen3-4B` SHA `cdbee75f`, `16 GiB` cap.
   * **Card 2 (`S1 EXECUTION MILESTONES (100% DONE)`):** Testbed & Deterministic Instrumentation (`Done`); Baseline Profiling (`vLLM V1`) & 11-Method Reproduction (`Done`); Modular 3-Axis Co-Design Spec (`S1 Design Complete`).
   * **Card 3 (`AUTOMATED CI GATES (.github/workflows/hub-ci.yml)`):** Blocks `>10 MB` files, binaries, and raw `*_ref.json` bloat; verifies every manifest SHA256 matches staged JSONs.
-* **Embedded Visual:** `figures/s08_manifest_ci_card.png` (*Verbatim excerpt of `run_manifest_wp3_30984.json` and `.github/workflows/hub-ci.yml` SHA256 integrity checks.*)
+* **Embedded Visual:** `figures/s08_manifest_ci_card.png` (*Verbatim excerpt of `run_manifest_wp3_30984.json` (CI gates summarized at bottom-left).*)
 * **Bottom-of-Slide Reference Footer:** `Provenance Artifacts: run_manifest_wp3_30984.json (kv_bench commit 1cdd9db7), .github/workflows/hub-ci.yml.`
 * **Timed Speaker Notes (~100 words):**
   > To keep experiments reproducible across four teammates, we split our codebase into two repos: kv_co-op_hub as the coordination plane, and kv_bench for Slurm GPU runs. Every Semester 1 execution milestone—testbed setup, vLLM profiling, and the 11-method reproduction—is 100% complete, alongside our Semester 2 design spec. As the manifest card on the right shows, every run pins exact model and git SHAs, the 16 GiB cap, and Slurm job IDs, while GitHub CI rejects any PR with broken SHA256 checksums or raw logprob bloat.
@@ -215,11 +215,11 @@
 * **Guideline Section & Allocated Time:** `6. Current Implementation & Progress` · `1:00` (Cumulative: `8:30`)
 * **Eyebrow:** `IMPLEMENTATION · 3 OF 3`
 * **Headline:** `Standardized Telemetry & Post-Hoc Causal Diagnostics`
-* **On-Slide 3 Stacked Cards (Left) + Dual Telemetry Card (Right):**
+* **On-Slide 3 Stacked Cards (Left) + Telemetry JSON Card (Right):**
   * **Card 1 (`HARDWARE & PCIE TELEMETRY`):** Logs `peak_alloc_mb` (minus `7,738.8 MiB` PyTorch floor), `host_rss_delta_mb`, `tpot_mean_ms`, and `memcpy_bytes_per_token`.
   * **Card 2 (`MICRO LOGIT FIDELITY (NO RAW BLOAT)`):** Records summary `top1_agreement`, `kl_div_mean`, and `kl_div_p99` only—raw `*_ref.json` files stay out of sweep logs.
   * **Card 3 (`CAUSAL REGRESSION ATTRIBUTION (diagnostic.py)`):** Tags LongMemEval failures where BF16 passed as `QUALITY_REGRESSION`, pairing retention ratio & bitwidth to separate amnesia from distortion.
-* **Embedded Visual:** `figures/s10_telemetry_causal_card.png` (*Standardized telemetry record (`cachegen_hardware_pytorch_16gb.json`) and causal regression classifier (`src/core/diagnostic.py`).*)
+* **Embedded Visual:** `figures/s10_telemetry_causal_card.png` (*Verbatim `ResultEntry` telemetry schema from `cachegen_hardware_pytorch_16gb.json` (`diagnostic.py` rules at bottom-left).*)
 * **Bottom-of-Slide Reference Footer:** `Telemetry Schema & Causal Classifier: kv_bench (src/core/diagnostic.py), results/runs/wp3/cachegen_hardware_pytorch_16gb.json.`
 * **Timed Speaker Notes (~95 words):**
   > Every run emits one standardized ResultEntry JSON record, shown on the right. Alongside decode latency and net KV VRAM—after subtracting the 7.7 GiB PyTorch floor—it tracks Host RAM growth, PCIe bytes per token, and summary KL divergence and Top-1 agreement. For LongMemEval, diagnostic.py compares each answer against the BF16 baseline, flagging regressions and pairing them with retention ratio and bitwidth so we can tell eviction amnesia apart from quantization distortion. Now let's look at what the 11 methods actually scored.
