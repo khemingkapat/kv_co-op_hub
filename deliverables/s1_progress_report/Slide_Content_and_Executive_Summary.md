@@ -4,7 +4,7 @@
 **Course / Term:** CPE401 Senior Project I (3 Credits) · Academic Year 2026–2027 (B.E. 2568–2569)  
 **Department:** Department of Computer Engineering, Faculty of Engineering, King Mongkut's University of Technology Thonburi (KMUTT)  
 **Canva Design ID:** `DAHclQx0OxE`  
-**Total Slides:** 16 Presented Slides (`15:00` exact) + Slide 17 References Backup (`0:00`, Not Presented)  
+**Total Slides:** 17 Presented Slides (`15:00` exact) + Slide 18 Q&A & Selected References (`0:00`, Not Presented)  
 **Advisors:** Dr. Aye Hninn Khine, Ph.D. · Dr. Boonyarit Changaival, Ph.D.  
 **Project Members:**
 1. Kantawich Limwilai (Student ID: `66070503406`) — Quality Evaluation & Benchmark Toolchains
@@ -37,10 +37,10 @@
 | **5a. Proposed Methodology** | Slide 07 | `1:00` | `5:30` | **S07:** 2×2 Engine Boundary (`vLLM V1` vs. `PyTorch SDPA`) & Two Primary Quality Pillars (PPL demoted). |
 | **6. Current Implementation & Progress** | Slides 08–10 | `3:00` | `8:30` | **S08:** Two-tier governance, S1 milestones, & SHA256 CI (`s08_manifest_ci_card.png`). **S09:** White-box PyTorch SDPA harness (`s09_sdpa_harness_code_card.png`). **S10:** Telemetry & causal diagnostics (`s10_telemetry_causal_card.png`). |
 | **7. Preliminary Results & Discussion** | Slides 11–12 | `2:30` | `11:00` | **S11:** 4 Group cards + Pareto/TPOT charts. **S12:** 3 Verdict cards + empirical `1+1 != 2` matrix (`s12_stacking_nonlinearity_card.png`). |
-| **5b. Evidence-Driven System Design** | Slides 13–14 | `2:00` | `13:00` | **S13:** 3 Tier cards + 3-axis architecture diagram (`s13_wp4_framework.png`). **S14:** 4 modular candidates & pre-registered S2 gates (native table). |
-| **8. Challenges & Remaining Work** | Slide 15 | `1:00` | `14:00` | 4 verified S1 bottlenecks $\rightarrow$ S2 mitigations (native table). |
-| **9. Timeline & Conclusion** | Slide 16 | `1:00` | `15:00` | 3 numbered Verdict cards (`01–03`) + S1-Done / S2-Planned Gantt (`s16_s1_s2_roadmap_gantt.png`). |
-| **Backup (Not Presented)** | Slide 17 | `0:00` | `15:00` | Compact 2-card selected bibliography for committee reference. *(Added backup slide beyond 15:00 presentation)* |
+| **5b. Evidence-Driven System Design** | Slides 13–15 | `2:00` | `13:00` | **S13:** 3 Tier cards + 3-axis architecture diagram (`s13_wp4_framework.png`). **S14:** 2×2 parent-to-fix rationale cards for all 4 candidates. **S15:** Parent-anchored guidelines & compositional exploration Onion Diagram (`s15_guideline_onion_diagram.png`). |
+| **8. Challenges & Remaining Work** | Slide 16 | `1:00` | `14:00` | 4 verified S1 bottlenecks $\rightarrow$ S2 mitigations (native table). |
+| **9. Timeline & Conclusion** | Slide 17 | `1:00` | `15:00` | 3 numbered Verdict cards (`01–03`) + S1-Done / S2-Planned Gantt (`s16_s1_s2_roadmap_gantt.png`). |
+| **Q&A & References** | Slide 18 | `0:00` | `15:00` | Q&A card + compact 2-card selected bibliography for committee reference. *(Added Q&A/reference slide beyond 15:00 presentation)* |
 
 ---
 
@@ -278,28 +278,49 @@
 
 ---
 
-### Slide 14 — Evidence-Driven Proposed System Design (2/2): 4 Modular Candidates
+### Slide 14 — Evidence-Driven Proposed System Design (2/3): 4 Modular Candidates Rationale
 
-* **Guideline Section & Allocated Time:** `5b. Evidence-Driven System Design` · `1:00` (Cumulative: `13:00`)
+* **Guideline Section & Allocated Time:** `5b. Evidence-Driven System Design` · `0:35` (Cumulative: `12:35`)
 * **Eyebrow:** `PROPOSED SYSTEM DESIGN · UNTESTED S2 TARGETS`
-* **Headline:** `Four Modular 3-Axis Candidates & Pre-Registered Gates`
-* **Italic Subtitle:** *All four variants share the `block_size=16` skeleton and must pass these quantitative Semester 2 gates before full integration.*
-* **Native Table (`[PROPOSED / UNTESTED S2 TARGETS]`):**
-
-| Candidate | Mechanism & CPU Format | 32K Net KV Gate | 32K RSS $\Delta$ Gate | 32K TPOT / PCIe Gate | LME / Regs Gate |
-|---|---|---:|---:|---:|---:|
-| **A: `TriCache-CG`** | `query_states` AABB + `CacheGen 8/4/4` (`6.392 b`) | `<= 1,600 MiB` *(reject `>2,000`)* | `<= 4.5 GiB` | `<= 40–55 ms` / `<= 100 MB/tok` | `>= 62.7%`, `<= 5–7` regs |
-| **B: `EpiCache-3Axis`** | Centroid turn routing + composable Top-2 INT4 | `<= 1,300 MiB` | `<= 2.5 GiB` | `<= 1.15×` vLLM / `0` decode | `>= 60.0%`, `<= 10` regs |
-| **C: `ShadowKV-Q4`** | Pre-RoPE SVD Keys (`r=160`) + INT4 CPU V-only | `<= 1,800 MiB` | `<= 3.5 GiB` | `<= 55 ms` / `<= 40 MB/tok` | `>= 63.3%`, `<= 4` regs |
-| **D: `SpecCache-Q4`** | Layer $\ell-1\to\ell$ SVD Key proxy + INT4 K+V | `<= 1,400 MiB` | `<= 4.5 GiB` | `<= 45 ms` / `<= 180 MB/tok` | `>= 63.3%`, `<= 4` regs |
-
+* **Headline:** `Four Modular 3-Axis Candidates: Parent Bottlenecks & Fixes`
+* **Italic Subtitle:** *Each candidate inherits a measured S1 parent, targets its verified failure mode, and plugs into our shared 3-axis skeleton.*
+* **On-Slide 2×2 Rationale Cards (`[PROPOSED / UNTESTED S2 TARGETS]`):**
+  * **A · BALANCED RECALL — `TriCache-CG` (from `CacheGen` + `ArkVale`):**
+    * *Parent S1:* Strong multi-session recall, but full-32K decoding stalls latency and uncompressed CPU paging hits Host RAM OOM.
+    * *Our Fix:* Store compressed `CacheGen` pages in CPU + selective AABB page recall & async prefetch $\rightarrow$ decode only needed pages.
+  * **B · LATENCY-FIRST — `EpiCache-3Axis` (from `EpiCache`):**
+    * *Parent S1:* Promising turn-level episode architecture, but single-episode swaps cause severe multi-turn amnesia.
+    * *Our Fix:* Pin BF16 Sinks + local window to cure amnesia; load composable `INT4` episodes asynchronously during prefill.
+  * **C · QUALITY-FIRST — `ShadowKV-Q4` (from `ShadowKV`):**
+    * *Parent S1:* Nearly matches BF16 baseline quality, but uncompressed CPU pools bloat Host RAM and trigger PCIe stalls.
+    * *Our Fix:* Keep compressed pre-RoPE SVD Keys on GPU + quantize offloaded CPU Values to `INT4` to cut RAM bloat & PCIe delay.
+  * **D · SPECULATIVE PREFETCH — `SpecCache-Q4` (from `InfiniGen`):**
+    * *Parent S1:* Layer-ahead prefetching exceeds BF16 accuracy at 16K, but uncompressed CPU pools hit Host RAM OOM at 32K.
+    * *Our Fix:* Retain skewed-SVD layer-ahead prefetch + compress cold CPU K+V to `INT4` with a pinned BF16 hot window to unlock 32K+.
 * **Bottom-of-Slide Reference Footer:** `CacheGen: Liu et al. (2024); ArkVale: Chen et al. (2024); EpiCache: Kim et al. (2026); ShadowKV: Sun et al. (2025); InfiniGen: Lee et al. (2024).`
-* **Timed Speaker Notes (~105 words):**
-  > Rather than betting on one heuristic, we designed four modular variants on our shared skeleton. TriCache-CG pairs bounding-box page recall with CacheGen's 6.4-bit codec—chosen because CacheGen kept 64% LongMemEval. EpiCache-3Axis adds a BF16 local window and composable Top-2 episodes to fix EpiCache's drop. ShadowKV-Q4 and SpecCache-Q4 compress CPU pools to 4-bit while keeping high-precision SVD key proxies on GPU. Every variant has strict Semester 2 pass-fail gates for VRAM, Host RAM, latency, and LongMemEval regressions, and all four remain untested design targets.
+* **Timed Speaker Notes (~95 words):**
+  > Each of our four candidates starts from an empirical S1 parent and directly fixes its measured bottleneck. TriCache-CG builds on CacheGen's strong recall and ArkVale's paging, decoding only selectively recalled compressed pages. EpiCache-3Axis preserves EpiCache's turn-level architecture while pinning BF16 sinks and a local window to cure multi-turn amnesia. ShadowKV-Q4 keeps ShadowKV's near-BF16 SVD key proxies on GPU while quantizing CPU values to relieve memory and PCIe stalls. SpecCache-Q4 extends InfiniGen's high-recall prefetching with a quantized CPU pool so 32K no longer OOMs Host RAM.
 
 ---
 
-### Slide 15 — Challenges & Remaining Work
+### Slide 15 — Evidence-Driven Proposed System Design (3/3): Guidelines & Compositional Strategy
+
+* **Guideline Section & Allocated Time:** `5b. Evidence-Driven System Design` · `0:25` (Cumulative: `13:00`)
+* **Eyebrow:** `PROPOSED SYSTEM DESIGN · S2 VALIDATION STRATEGY`
+* **Headline:** `Parent-Anchored Guidelines & Compositional Exploration`
+* **Italic Subtitle:** *S1 parent results act as directional sanity-check guidelines at the core—never working blindly, while exploring combinations outward.*
+* **On-Slide 3 Stacked Ring Cards (Left) + Concentric Onion Diagram (Right):**
+  * **CORE · PARENT-ANCHORED GUIDELINES:** Measured S1 parent results serve as directional sanity checks—ensuring our fixes work without relying on rigid hard cutoffs or blind acceptance.
+  * **MIDDLE · 4 STANDALONE 3-AXIS FIXES:** All four variants share one paged `block_size=16` skeleton, so each parent fix is validated fairly before any cross-technique combination.
+  * **OUTER · COMPOSITIONAL EXPLORATION:** We test standalone variants and complementary combinations (`A+B`, `A+B+C`, or all four)—grounded in `1 + 1 != 2`, the goal is the best efficiency frontier, not blind stacking.
+* **Embedded Visual:** `figures/s15_guideline_onion_diagram.png` (*Concentric S2 Validation & Exploration Model showing S1 Parent Guidelines at the core, 4 Standalone Variants in the middle ring, and Complementary Multi-Variant Combos in the outer ring.*)
+* **Bottom-of-Slide Reference Footer:** `Design & Compositional Evaluation Strategy: deliverables/s1_progress_report/05_proposed_framework.md (Sections 5.2–5.3).`
+* **Timed Speaker Notes (~70 words):**
+  > Rather than implementing blindly and accepting arbitrary outputs, we anchor our Semester 2 evaluation core to our measured S1 parent results as directional sanity-check guidelines. From that core, we validate all four standalone variants fairly on the same skeleton, then expand outward to test complementary combinations—A+B, A+B+C, or even all four—not to stack everything blindly, but to find the most effective and efficient consumer-GPU frontier.
+
+---
+
+### Slide 16 — Challenges & Remaining Work
 
 * **Guideline Section & Allocated Time:** `8. Challenges & Remaining Work` · `1:00` (Cumulative: `14:00`)
 * **Eyebrow:** `CHALLENGES & REMAINING WORK`
@@ -320,7 +341,7 @@
 
 ---
 
-### Slide 16 — Timeline & Conclusion
+### Slide 17 — Timeline & Conclusion
 
 * **Guideline Section & Allocated Time:** `9. Timeline & Conclusion` · `1:00` (Cumulative: `15:00`)
 * **Eyebrow:** `TIMELINE & CONCLUSION`
@@ -336,7 +357,7 @@
 
 ---
 
-### Slide 17 — Selected References *(Not Presented — Reference Backup Only)*
+### Slide 18 — Thank You, Q&A & Selected References
 
 * **Guideline Section & Allocated Time:** `Backup (References)` · `0:00` (Not Presented)
 * **Eyebrow:** `APPENDIX · SELECTED REFERENCES (NOT PRESENTED)`
