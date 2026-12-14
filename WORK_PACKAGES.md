@@ -13,7 +13,7 @@
 | 2 | Hardware & System Bottleneck Profiling | Sem 1 / Phase 1: Environment & Baselines 🛠️ | 🟢 Completed |
 | 3 | Literature Candidate Exploration & Micro-Benchmarking | Sem 1 / Phase 2: Exploration & Co-Design 🔬 | 🟢 Completed |
 | 4 | 3-Axis Co-Optimization Policy Design & Candidate Proposals | Sem 1 / Phase 2: Exploration & Co-Design 🔬 | 🟢 Completed |
-| 5 | Semester 1 Milestones, Sanity Checks & Progress Defense | Sem 1 / Phase 3: S1 Milestones & Defense 📋 | 🟡 In Progress |
+| 5 | Semester 1 Milestones, Sanity Checks & Progress Defense | Sem 1 / Phase 3: S1 Milestones & Defense 📋 | 🟢 Completed |
 | 6 | Runtime Engine Integration & Output Correctness Verification | Sem 2 / Phase 4: Runtime Integration ⚙️ | 🔴 Not started |
 | 7 | End-to-End Stress & Long-Context Quality Benchmarking | Sem 2 / Phase 5: Comprehensive Evaluation 📊 | 🔴 Not started |
 | 8 | Ablation Studies & Performance Bottleneck Tuning | Sem 2 / Phase 5: Comprehensive Evaluation 📊 | 🔴 Not started |
@@ -32,7 +32,7 @@ Establish stable consumer hardware environments, dataset ingestion, and executio
 - Evaluation dataset ingestion and staging (LongMemEval multi-turn chat, PG-19 long context, WikiText-2 reference).
 - Unified metrics harness instrumentation (Hardware VRAM/TTFT/TPOT/PCIe + Quality logit reference and LongMemEval adherence).
 - Empirical uncompressed reference baseline run (standard native vLLM FP16/BF16).
-- Local testbed adaptation (RTX 4060 8GB, 16GB RAM, standard PCIe with downscaled 3B model profile).
+- *(Deferred to Semester 2 — WP-7 / WP-8)* Local 8 GiB consumer VRAM cap adaptation and downscaled `1.7B` / `8B` cross-model profiles.
 
 #### WP-2: Hardware & System Bottleneck Profiling
 Push native vLLM to the limit across scaling context lengths and concurrent workloads on consumer hardware to map exact saturation points.
@@ -88,18 +88,20 @@ Integrate the co-optimized policy layer into a production-grade inference engine
 ### Phase 5: Comprehensive Evaluation 📊
 
 #### WP-7: End-to-End Stress & Long-Context Quality Benchmarking
-Perform full-spectrum system and model-quality evaluation under scaled and realistic operational workloads.
-- Long-context scaling benchmarks up to 32K context window.
+Perform full-spectrum system and model-quality evaluation under scaled and realistic operational workloads, including the extended stress envelopes deferred from Semester 1 (WP-1 / WP-3).
+- Long-context scaling benchmarks from 32K up to 64K–128K context windows *(extended scaling transferred from WP-3)*.
+- Dual consumer VRAM envelope stress testing under both 16.00 GiB and 8.00 GiB caps *(8 GiB consumer cap transferred from WP-1 / WP-3)*.
 - Multi-user concurrency simulation: 10–15 concurrent SME users with bursty conversation histories.
 - Tail latency evaluation (P95/P99 TTFT and TPOT).
-- Task quality evaluation using LongMemEval across 5 core conversational capabilities.
+- Full-suite task quality evaluation using 500q LongMemEval across 5 core conversational capabilities.
 - Diagnostic positional retrieval evaluation using RULER suite for anomaly analysis.
 
 #### WP-8: Ablation Studies & Performance Bottleneck Tuning
-Isolate contributions of individual axes and optimize critical path kernels.
-- Isolation of performance gains: priority scoring vs. offloading vs. compression.
+Isolate contributions of individual axes, optimize critical path kernels, and validate cross-model generalization (transferred from Semester 1 WP-1 / WP-3).
+- Isolation of performance gains: 3-axis ablation (Structural vs. Spatial vs. Temporal) and complementary multi-variant exploration.
+- Cross-model & parameter-count generalization validation across `Qwen3-1.7B` and `Llama-3.1-8B` *(transferred from WP-1 / WP-3)*.
 - Trade-off analysis: CPU delegation overhead vs. PCIe transfer savings.
-- Kernel-level optimizations and stream pipelining refinements based on profiling data.
+- Kernel-level optimizations (fused Triton/CUDA dequantization) and async CUDA stream pipelining refinements based on profiling data.
 
 ---
 
